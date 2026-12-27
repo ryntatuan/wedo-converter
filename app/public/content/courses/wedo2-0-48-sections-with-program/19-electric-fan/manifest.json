@@ -1,7 +1,7 @@
 {
   "id": "19-electric-fan",
   "courseId": "wedo2-0-48-sections-with-program",
-  "title": "19 Electric fan",
+  "title": "19. Quạt điện",
   "sourceFile": "19 Electric fan",
   "splitMode": "images",
   "needsReview": false,
@@ -22,8 +22,8 @@
       "kind": "step",
       "image": "slides/002.webp",
       "thumb": "thumbs/002.webp",
-      "width": 1600,
-      "height": 2082,
+      "width": 1383,
+      "height": 1800,
       "caption": ""
     }
   ]

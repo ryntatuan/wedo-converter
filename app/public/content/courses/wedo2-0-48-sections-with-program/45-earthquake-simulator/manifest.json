@@ -1,7 +1,7 @@
 {
   "id": "45-earthquake-simulator",
   "courseId": "wedo2-0-48-sections-with-program",
-  "title": "45 Earthquake Simulator",
+  "title": "45. Máy mô phỏng động đất",
   "sourceFile": "45 Earthquake Simulator",
   "splitMode": "images",
   "needsReview": false,
@@ -13,7 +13,7 @@
       "image": "slides/001.webp",
       "thumb": "thumbs/001.webp",
       "width": 1600,
-      "height": 1230,
+      "height": 1227,
       "caption": ""
     }
   ]

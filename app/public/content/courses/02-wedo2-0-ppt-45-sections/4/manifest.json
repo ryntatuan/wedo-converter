@@ -1,7 +1,7 @@
 {
   "id": "4",
   "courseId": "02-wedo2-0-ppt-45-sections",
-  "title": "海豚",
+  "title": "Cá heo lắc lư",
   "sourceFile": "海豚",
   "splitMode": "images",
   "needsReview": false,
@@ -22,8 +22,8 @@
       "kind": "step",
       "image": "slides/002.webp",
       "thumb": "thumbs/002.webp",
-      "width": 614,
-      "height": 518,
+      "width": 535,
+      "height": 444,
       "caption": ""
     },
     {
@@ -32,8 +32,8 @@
       "kind": "step",
       "image": "slides/003.webp",
       "thumb": "thumbs/003.webp",
-      "width": 648,
-      "height": 524,
+      "width": 644,
+      "height": 518,
       "caption": ""
     },
     {
@@ -42,7 +42,7 @@
       "kind": "step",
       "image": "slides/004.webp",
       "thumb": "thumbs/004.webp",
-      "width": 648,
+      "width": 647,
       "height": 495,
       "caption": ""
     },
@@ -52,8 +52,8 @@
       "kind": "step",
       "image": "slides/005.webp",
       "thumb": "thumbs/005.webp",
-      "width": 652,
-      "height": 692,
+      "width": 650,
+      "height": 666,
       "caption": ""
     },
     {
@@ -83,7 +83,7 @@
       "image": "slides/008.webp",
       "thumb": "thumbs/008.webp",
       "width": 648,
-      "height": 622,
+      "height": 547,
       "caption": ""
     }
   ]

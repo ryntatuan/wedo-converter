@@ -1,52 +1,387 @@
 {
   "courses": {
-    "wedo2-0-american-course-22-lessons": {
-      "title": "Khóa học Mỹ (WeDo 2.0)",
-      "splitMode": "split-2-rows"
+    "02-wedo2-0-ppt-45-sections": {
+      "title": "Bộ 45 Bài giảng PPT (WeDo 2.0)"
+    },
+    "18th-bionic-engineering-building-diagram": {
+      "title": "Kỹ thuật Mô phỏng Sinh học (Khóa 18)"
+    },
+    "wedo2-0-48-sections-with-program": {
+      "title": "48 Bài Lắp ráp & Lập trình"
+    },
+    "wedo2-0-construction-manual-section-27": {
+      "title": "Sổ tay Lắp ráp (27 Bài)"
     },
     "wedo2-0-early-course-12": {
-      "title": "Khóa học Nhập môn (Early Course)"
+      "title": "Khóa học Nhập môn (12 Bài)"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code": {
+      "title": "Khóa học Nâng cao (100 Bài)"
+    },
+    "wedo2-0-american-course-22-lessons": {
+      "title": "Khóa học Mỹ (22 Bài)"
+    },
+    "wedo2-0-dinosaur-series-12-lessons": {
+      "title": "Thế giới Khủng long (12 Bài)"
     },
     "wedo2-0-engineering-and-animals-10-lessons": {
-      "title": "Kỹ thuật & Động vật"
+      "title": "Kỹ thuật & Động vật (10 Bài)"
     },
     "wedo2-0-latest-official-course-24-lessons-including-program": {
-      "title": "Khóa học Chính thức mới nhất"
-    },
-    "wedo2-0-phoenix-robot-12-lesson": {
-      "title": "Robot Phoenix"
+      "title": "Khóa học Chính thức Mới nhất (24 Bài)"
     },
     "wedo2-0-nature-engineers-12-lessons": {
-      "title": "Kỹ sư Thiên nhiên"
+      "title": "Kỹ sư Thiên nhiên (12 Bài)"
+    },
+    "wedo2-0-phoenix-robot-12-lesson": {
+      "title": "Robot Phoenix (12 Bài)"
     },
     "wedo2-0-self-developed-course-13-lessons": {
-      "title": "Khóa học Tự phát triển"
+      "title": "Khóa học Sáng tạo Tự phát triển (13 Bài)"
     }
   },
   "lessons": {
+    "02-wedo2-0-ppt-45-sections/4": {
+      "title": "Cá heo lắc lư"
+    },
+    "02-wedo2-0-ppt-45-sections/4-2": {
+      "title": "Cá bơi lội"
+    },
+    "02-wedo2-0-ppt-45-sections/4a": {
+      "title": "Chú ếch xanh 4A"
+    },
+
+    "18th-bionic-engineering-building-diagram/9-harvester": {
+      "title": "9. Máy gặt"
+    },
+    "18th-bionic-engineering-building-diagram/10forklift": {
+      "title": "10. Xe nâng hàng"
+    },
+    "18th-bionic-engineering-building-diagram/11-fixed-point-drawing-machine": {
+      "title": "11. Máy vẽ cố định"
+    },
+    "18th-bionic-engineering-building-diagram/13-goalkeeper": {
+      "title": "13. Thủ môn robot"
+    },
+    "18th-bionic-engineering-building-diagram/20-christmas-carriage": {
+      "title": "20. Xe ngựa Giáng sinh"
+    },
+
+    "wedo2-0-48-sections-with-program/02intelligent-voice-robot": {
+      "title": "02. Robot điều khiển giọng nói"
+    },
+    "wedo2-0-48-sections-with-program/05football-shooter": {
+      "title": "05. Máy sút bóng"
+    },
+    "wedo2-0-48-sections-with-program/06-puppy": {
+      "title": "06. Chú cún con"
+    },
+    "wedo2-0-48-sections-with-program/07-mousetrap": {
+      "title": "07. Bẫy chuột thông minh"
+    },
+    "wedo2-0-48-sections-with-program/08-turtle": {
+      "title": "08. Chú rùa bò"
+    },
+    "wedo2-0-48-sections-with-program/10-crocodile": {
+      "title": "10. Cá sấu há miệng"
+    },
+    "wedo2-0-48-sections-with-program/11-plant-pollination": {
+      "title": "11. Thụ phấn cho hoa"
+    },
+    "wedo2-0-48-sections-with-program/12-venus-flytrap": {
+      "title": "12. Cây bắt ruồi"
+    },
+    "wedo2-0-48-sections-with-program/13-lunar-rover": {
+      "title": "13. Xe thám hiểm Mặt Trăng"
+    },
+    "wedo2-0-48-sections-with-program/14-car-tug-of-war": {
+      "title": "14. Xe kéo co"
+    },
+    "wedo2-0-48-sections-with-program/18-gyro-launcher": {
+      "title": "18. Máy phóng con quay"
+    },
+    "wedo2-0-48-sections-with-program/19-electric-fan": {
+      "title": "19. Quạt điện"
+    },
+    "wedo2-0-48-sections-with-program/22-food-delivery-robot": {
+      "title": "22. Robot giao đồ ăn"
+    },
+    "wedo2-0-48-sections-with-program/26-prosthetic-manipulator": {
+      "title": "26. Cánh tay robot"
+    },
+    "wedo2-0-48-sections-with-program/27-monorail": {
+      "title": "27. Tàu một ray"
+    },
+    "wedo2-0-48-sections-with-program/29-dump-truck": {
+      "title": "29. Xe ben đổ đất"
+    },
+    "wedo2-0-48-sections-with-program/30forklift": {
+      "title": "30. Xe nâng hàng"
+    },
+    "wedo2-0-48-sections-with-program/31-garbage-truck": {
+      "title": "31. Xe chở rác"
+    },
+    "wedo2-0-48-sections-with-program/32-helicopters": {
+      "title": "32. Máy bay trực thăng"
+    },
+    "wedo2-0-48-sections-with-program/33-elevator": {
+      "title": "33. Thang máy tự động"
+    },
+    "wedo2-0-48-sections-with-program/34car-crane": {
+      "title": "34. Xe cần cẩu"
+    },
+    "wedo2-0-48-sections-with-program/35-tower-crane": {
+      "title": "35. Cần cẩu tháp (Mẫu 1)"
+    },
+    "wedo2-0-48-sections-with-program/35tower-crane": {
+      "title": "35. Cần cẩu tháp (Mẫu 2)"
+    },
+    "wedo2-0-48-sections-with-program/37-big-bird-feeding": {
+      "title": "37. Chim mẹ bón mồi"
+    },
+    "wedo2-0-48-sections-with-program/39-corsair": {
+      "title": "39. Thuyền cướp biển lắc lư"
+    },
+    "wedo2-0-48-sections-with-program/41-rotating-flying-chair": {
+      "title": "41. Đu quay ghế bay"
+    },
+    "wedo2-0-48-sections-with-program/42-shooting-machine-count": {
+      "title": "42. Máy bắn bóng đếm điểm"
+    },
+    "wedo2-0-48-sections-with-program/43-money-counting-machine": {
+      "title": "43. Máy đếm tiền"
+    },
+    "wedo2-0-48-sections-with-program/44-automatic-target-drone": {
+      "title": "44. Bia ngắm tự động"
+    },
+    "wedo2-0-48-sections-with-program/45-earthquake-simulator": {
+      "title": "45. Máy mô phỏng động đất"
+    },
+    "wedo2-0-48-sections-with-program/47vending-machines": {
+      "title": "47. Máy bán hàng tự động"
+    },
+    "wedo2-0-48-sections-with-program/48-bipedal-robot": {
+      "title": "48. Robot đi bằng hai chân"
+    },
+
+    "wedo2-0-construction-manual-section-27/lesson-3-mobile-satellite": {
+      "title": "Bài 3: Vệ tinh di động"
+    },
+    "wedo2-0-construction-manual-section-27/lesson-16-joystick": {
+      "title": "Bài 16: Cần điều khiển (Joystick)"
+    },
+    "wedo2-0-construction-manual-section-27/lesson-27-driving": {
+      "title": "Bài 27: Xe tự lái"
+    },
+
     "wedo2-0-early-course-12/conver": {
       "title": "Băng chuyền tự động"
     },
+    "wedo2-0-early-course-12/small-glasses-robot": {
+      "title": "Robot đeo kính nhỏ"
+    },
+    "wedo2-0-early-course-12/the-bus": {
+      "title": "Xe buýt"
+    },
+    "wedo2-0-early-course-12/walking-robot": {
+      "title": "Robot biết đi"
+    },
+
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/t-rex": {
+      "title": "3. Khủng long bạo chúa T-Rex"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/17-suspension-bridge": {
+      "title": "17. Cầu treo"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/19-rotating-plane": {
+      "title": "19. Máy bay xoay vòng"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/20-parasaurolophus": {
+      "title": "20. Khủng long mào Parasaurolophus"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/31-sheep-drawing-string-waves": {
+      "title": "31. Cừu kéo sóng dây"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/39-arthrithorax": {
+      "title": "39. Bọ chân đốt cổ đại"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/41-pull-car": {
+      "title": "41. Xe kéo hàng"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/42-the-donkey-pulling-the-mill": {
+      "title": "42. Chú lừa kéo cối xay"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/43-rudolph-santa-claus": {
+      "title": "43. Tuần lộc Rudolph & Ông già Noel"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/54-robot-vacuum-cleaner": {
+      "title": "54. Robot hút bụi"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/56-snowplow-turning": {
+      "title": "56. Xe ủi tuyết rẽ hướng"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/57-plesiosaur": {
+      "title": "57. Thằn lằn cổ dài Plesiosaur"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/61-tower-crane-full-rotation-version": {
+      "title": "61. Cần cẩu tháp xoay toàn phần"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/71-pteranodon": {
+      "title": "71. Thằn lằn bay Pteranodon"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/74-small-plane": {
+      "title": "74. Máy bay nhỏ"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/77-train": {
+      "title": "77. Tàu hỏa"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/84-mobile-robot-wall-e-version": {
+      "title": "84. Robot di chuyển (Phiên bản Wall-E)"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/87-lunar-rover-steering": {
+      "title": "87. Xe thám hiểm Mặt Trăng (Bẻ lái)"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/90-smart-trash-can": {
+      "title": "90. Thùng rác thông minh"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/92-simple-car": {
+      "title": "92. Ô tô đơn giản"
+    },
+    "wedo2-0-advanced-course-100-lessons-pdf-source-code/96-the-little-man-in-the-car": {
+      "title": "96. Chú bé lái ô tô"
+    },
+
+    "wedo2-0-american-course-22-lessons/6": {
+      "title": "Bài tập lắp ráp 06"
+    },
+    "wedo2-0-american-course-22-lessons/7": {
+      "title": "Bài tập lắp ráp 07"
+    },
+    "wedo2-0-american-course-22-lessons/8": {
+      "title": "Bài tập lắp ráp 08"
+    },
+    "wedo2-0-american-course-22-lessons/lao-maozi-course-1": {
+      "title": "Khóa Lao Maozi — Bài 1"
+    },
+    "wedo2-0-american-course-22-lessons/lao-maozi-course-3": {
+      "title": "Khóa Lao Maozi — Bài 3"
+    },
+    "wedo2-0-american-course-22-lessons/lao-maozi-course-6": {
+      "title": "Khóa Lao Maozi — Bài 6"
+    },
+    "wedo2-0-american-course-22-lessons/lao-maozi-course-7": {
+      "title": "Khóa Lao Maozi — Bài 7"
+    },
+    "wedo2-0-american-course-22-lessons/lao-maozi-course-8": {
+      "title": "Khóa Lao Maozi — Bài 8"
+    },
+
+    "wedo2-0-dinosaur-series-12-lessons/dino-x-67-page": {
+      "title": "Khủng long Dino X"
+    },
+    "wedo2-0-dinosaur-series-12-lessons/meganeura-page-152": {
+      "title": "Chuồn chuồn khổng lồ Meganeura"
+    },
+    "wedo2-0-dinosaur-series-12-lessons/parasaurolophus-page-142": {
+      "title": "Khủng long mào Parasaurolophus"
+    },
+    "wedo2-0-dinosaur-series-12-lessons/plesiosaur-page-134": {
+      "title": "Thằn lằn cổ dài Plesiosaur"
+    },
+    "wedo2-0-dinosaur-series-12-lessons/stegosaurus-page-135": {
+      "title": "Khủng long vây kiếm Stegosaurus"
+    },
+
     "wedo2-0-engineering-and-animals-10-lessons/crocodile": {
       "title": "Cá sấu"
     },
+
     "wedo2-0-latest-official-course-24-lessons-including-program/1-pata": {
-      "title": "Bọ Pata Pata"
+      "title": "1. Bọ Pata Pata"
     },
-    "wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7": {
-      "title": "Vòng đu quay"
+    "wedo2-0-latest-official-course-24-lessons-including-program/5-sphinx-automatic-turning": {
+      "title": "5. Nhân sư tự động xoay"
     },
+    "wedo2-0-latest-official-course-24-lessons-including-program/15-toushiji": {
+      "title": "15. Máy bắn đá"
+    },
+    "wedo2-0-latest-official-course-24-lessons-including-program/19-model-no-a088-walk-along-the-wall": {
+      "title": "19. Robot dò tường (A088)"
+    },
+
     "wedo2-0-nature-engineers-12-lessons/bird": {
       "title": "Chim xây tổ"
     },
-    "wedo2-0-american-course-22-lessons/6": {
-      "title": "Bài tập lắp ráp 06"
+    "wedo2-0-nature-engineers-12-lessons/frog": {
+      "title": "Vòng đời của ếch"
+    },
+    "wedo2-0-nature-engineers-12-lessons/turtle": {
+      "title": "Chú rùa biển"
+    },
+
+    "wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7": {
+      "title": "Bài 7: Vòng đu quay"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/10automatic-hospital-bed": {
+      "title": "10. Giường bệnh tự động"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/12-money-counting-machine": {
+      "title": "12. Máy đếm tiền"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/13-mousetrap": {
+      "title": "13. Bẫy chuột"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/14-sensor-trash-can": {
+      "title": "14. Thùng rác cảm ứng"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/wedo-construction-picture-card-27": {
+      "title": "Thẻ lắp ráp tổng hợp 27"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/11": {
+      "title": "Thùng rác cảm ứng (11 bước)"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/13": {
+      "title": "Bẫy chuột (13 bước)"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/17": {
+      "title": "Giường bệnh tự động (17 bước)"
+    },
+
+    "wedo2-0-self-developed-course-13-lessons/3b-dinosaur": {
+      "title": "Khủng long 3B"
+    },
+    "wedo2-0-self-developed-course-13-lessons/4b-orangutan": {
+      "title": "Đười ươi 4B"
+    },
+    "wedo2-0-self-developed-course-13-lessons/cannon": {
+      "title": "Súng thần công"
+    },
+    "wedo2-0-self-developed-course-13-lessons/forklift": {
+      "title": "Xe nâng hàng"
+    },
+    "wedo2-0-self-developed-course-13-lessons/kowtow-machine": {
+      "title": "Robot gật đầu chào"
+    },
+    "wedo2-0-self-developed-course-13-lessons/mechanical-claw": {
+      "title": "Càng gắp cơ khí"
+    },
+    "wedo2-0-self-developed-course-13-lessons/monkey": {
+      "title": "Chú khỉ tinh nghịch"
+    },
+    "wedo2-0-self-developed-course-13-lessons/off-road-modification": {
+      "title": "Xe địa hình cải tiến"
+    },
+    "wedo2-0-self-developed-course-13-lessons/oscillating-fan": {
+      "title": "Quạt xoay đảo chiều"
     },
     "wedo2-0-self-developed-course-13-lessons/password-box": {
       "title": "Hộp mật khẩu"
     },
-    "wedo2-0-self-developed-course-13-lessons/3b-dinosaur": {
-      "title": "Khủng long 3B"
+    "wedo2-0-self-developed-course-13-lessons/speed-controllable-rotating-flying-chair": {
+      "title": "Đu quay điều chỉnh tốc độ"
+    },
+    "wedo2-0-self-developed-course-13-lessons/stimulation-facilities": {
+      "title": "Trò chơi cảm giác mạnh"
     }
   }
 }

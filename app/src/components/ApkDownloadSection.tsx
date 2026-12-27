@@ -14,22 +14,25 @@ export function ApkDownloadSection() {
   const apkUrl = import.meta.env.VITE_APK_DOWNLOAD_URL || DEFAULT_APK_URL;
 
   return (
-    <section className="mt-10 rounded-3xl bg-white border-2 border-[#006cb7]/20 shadow-sm p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+    <section
+      aria-labelledby="apk-download-heading"
+      className="mt-10 rounded-[26px] bg-white border-[3px] border-[#bae6fd] shadow-sm p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
+    >
       <div className="flex items-start gap-4">
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#e0f0fb] text-[#006cb7] flex items-center justify-center shrink-0">
-          <Smartphone className="w-6 h-6 sm:w-7 sm:h-7" />
+        <div className="w-14 h-14 rounded-2xl bg-[#e0f0fb] border-2 border-[#7dd3fc] text-[#006cb7] flex items-center justify-center shrink-0">
+          <Smartphone className="w-7 h-7" aria-hidden="true" />
         </div>
         <div>
-          <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 mb-1.5">
+          <span className="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 mb-1.5">
             Dành cho máy tính bảng Android · 100% Offline
           </span>
-          <h3 className="text-lg sm:text-xl font-black text-slate-900 leading-snug">
+          <h3 id="apk-download-heading" className="font-display text-xl font-extrabold text-slate-900 leading-snug">
             Tải ứng dụng WeDo Builder (.apk)
           </h3>
-          <p className="text-sm text-slate-600 mt-1 max-w-xl">
+          <p className="text-sm font-semibold text-slate-600 mt-1 max-w-xl">
             Cài đặt trực tiếp lên tablet Android để bé xem hướng dẫn lắp ráp mượt mà ngay cả khi không có Wi-Fi.
           </p>
-          <p className="text-xs text-slate-400 mt-1.5">
+          <p className="text-xs font-semibold text-slate-500 mt-1.5">
             Lưu ý: Nếu Android hỏi bảo mật khi mở file .apk lần đầu, chọn cho phép cài đặt từ nguồn này.
           </p>
         </div>
@@ -40,19 +43,19 @@ export function ApkDownloadSection() {
           href={apkUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="h-12 px-6 rounded-2xl bg-[#006cb7] hover:bg-[#00528c] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition"
+          className="brick-btn min-h-[48px] px-6 rounded-2xl bg-[#006cb7] hover:bg-[#00589b] border-b-4 border-[#004274] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
         >
-          <Download className="w-5 h-5" />
+          <Download className="w-5 h-5" aria-hidden="true" />
           Tải file APK mới nhất
         </a>
         <a
           href={RELEASES_PAGE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#006cb7] py-1 transition"
+          className="min-h-[36px] inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-600 hover:text-[#006cb7] px-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"
         >
           <span>Xem trang phát hành GitHub</span>
-          <ExternalLink className="w-3.5 h-3.5" />
+          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
       </div>
     </section>

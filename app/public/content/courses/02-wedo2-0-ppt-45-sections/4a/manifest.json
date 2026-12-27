@@ -1,7 +1,7 @@
 {
   "id": "4a",
   "courseId": "02-wedo2-0-ppt-45-sections",
-  "title": "4a青蛙",
+  "title": "Chú ếch xanh 4A",
   "sourceFile": "4a青蛙",
   "splitMode": "images",
   "needsReview": false,
@@ -62,8 +62,8 @@
       "kind": "step",
       "image": "slides/006.webp",
       "thumb": "thumbs/006.webp",
-      "width": 554,
-      "height": 577,
+      "width": 472,
+      "height": 533,
       "caption": ""
     }
   ]

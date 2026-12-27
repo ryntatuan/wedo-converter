@@ -1,7 +1,7 @@
 {
   "id": "33-elevator",
   "courseId": "wedo2-0-48-sections-with-program",
-  "title": "33 Elevator",
+  "title": "33. Thang máy tự động",
   "sourceFile": "33 Elevator",
   "splitMode": "images",
   "needsReview": false,
@@ -32,8 +32,8 @@
       "kind": "step",
       "image": "slides/003.webp",
       "thumb": "thumbs/003.webp",
-      "width": 1600,
-      "height": 2082,
+      "width": 1386,
+      "height": 1800,
       "caption": ""
     }
   ]

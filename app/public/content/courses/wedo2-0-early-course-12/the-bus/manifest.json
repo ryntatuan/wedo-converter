@@ -1,7 +1,7 @@
 {
   "id": "the-bus",
   "courseId": "wedo2-0-early-course-12",
-  "title": "the bus",
+  "title": "Xe buýt",
   "sourceFile": "the bus.pdf",
   "splitMode": "single",
   "needsReview": false,
@@ -53,7 +53,7 @@
       "image": "slides/005.webp",
       "thumb": "thumbs/005.webp",
       "width": 1600,
-      "height": 1222,
+      "height": 1219,
       "caption": ""
     },
     {
@@ -163,7 +163,7 @@
       "image": "slides/016.webp",
       "thumb": "thumbs/016.webp",
       "width": 1600,
-      "height": 1211,
+      "height": 1212,
       "caption": ""
     },
     {
@@ -173,7 +173,7 @@
       "image": "slides/017.webp",
       "thumb": "thumbs/017.webp",
       "width": 1600,
-      "height": 1200,
+      "height": 1198,
       "caption": ""
     },
     {
@@ -223,7 +223,7 @@
       "image": "slides/022.webp",
       "thumb": "thumbs/022.webp",
       "width": 1600,
-      "height": 1207,
+      "height": 1208,
       "caption": ""
     },
     {
@@ -243,7 +243,7 @@
       "image": "slides/024.webp",
       "thumb": "thumbs/024.webp",
       "width": 1600,
-      "height": 1217,
+      "height": 1219,
       "caption": ""
     },
     {
@@ -383,7 +383,7 @@
       "image": "slides/038.webp",
       "thumb": "thumbs/038.webp",
       "width": 1600,
-      "height": 1212,
+      "height": 1213,
       "caption": ""
     },
     {
@@ -513,7 +513,7 @@
       "image": "slides/051.webp",
       "thumb": "thumbs/051.webp",
       "width": 1600,
-      "height": 1284,
+      "height": 1277,
       "caption": ""
     },
     {
@@ -553,7 +553,7 @@
       "image": "slides/055.webp",
       "thumb": "thumbs/055.webp",
       "width": 1600,
-      "height": 1268,
+      "height": 1261,
       "caption": ""
     },
     {
@@ -563,7 +563,7 @@
       "image": "slides/056.webp",
       "thumb": "thumbs/056.webp",
       "width": 1600,
-      "height": 1308,
+      "height": 1307,
       "caption": ""
     },
     {
@@ -693,7 +693,7 @@
       "image": "slides/069.webp",
       "thumb": "thumbs/069.webp",
       "width": 1600,
-      "height": 1304,
+      "height": 1306,
       "caption": ""
     },
     {
@@ -703,7 +703,7 @@
       "image": "slides/070.webp",
       "thumb": "thumbs/070.webp",
       "width": 1600,
-      "height": 1301,
+      "height": 1299,
       "caption": ""
     },
     {
@@ -723,7 +723,7 @@
       "image": "slides/072.webp",
       "thumb": "thumbs/072.webp",
       "width": 1600,
-      "height": 1284,
+      "height": 1282,
       "caption": ""
     },
     {
@@ -753,7 +753,7 @@
       "image": "slides/075.webp",
       "thumb": "thumbs/075.webp",
       "width": 1600,
-      "height": 1282,
+      "height": 1280,
       "caption": ""
     },
     {
@@ -803,7 +803,7 @@
       "image": "slides/080.webp",
       "thumb": "thumbs/080.webp",
       "width": 1600,
-      "height": 1304,
+      "height": 1289,
       "caption": ""
     },
     {
@@ -863,7 +863,7 @@
       "image": "slides/086.webp",
       "thumb": "thumbs/086.webp",
       "width": 1600,
-      "height": 1271,
+      "height": 1262,
       "caption": ""
     },
     {
@@ -873,7 +873,7 @@
       "image": "slides/087.webp",
       "thumb": "thumbs/087.webp",
       "width": 1600,
-      "height": 1113,
+      "height": 1357,
       "caption": ""
     },
     {
@@ -923,7 +923,7 @@
       "image": "slides/092.webp",
       "thumb": "thumbs/092.webp",
       "width": 1600,
-      "height": 1197,
+      "height": 1196,
       "caption": ""
     },
     {

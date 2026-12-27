@@ -1,6 +1,8 @@
-import { ArrowLeft, Star } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowLeft, Code2, Star } from 'lucide-react';
 import type { CourseSummary, LessonSummary, ProgressMap } from '../types/content';
 import { getCourseCompletion, progressKey } from '../services/progressStore';
+import { getCourseTheme } from '../services/courseTheme';
 import { LessonCard } from '../components/LessonCard';
 
 interface CoursePageProps {
@@ -10,47 +12,118 @@ interface CoursePageProps {
   onSelectLesson: (lesson: LessonSummary) => void;
 }
 
+type LessonFilter = 'all' | 'todo' | 'done' | 'program';
+
 export function CoursePage({ course, progress, onBack, onSelectLesson }: CoursePageProps) {
+  const [filter, setFilter] = useState<LessonFilter>('all');
   const { completed, total } = getCourseCompletion(course, progress);
+  const theme = getCourseTheme(course.id);
+  const hasAnyProgram = useMemo(
+    () => course.lessons.some((l) => l.hasProgramSlide),
+    [course.lessons],
+  );
+
+  const visibleLessons = useMemo(() => {
+    if (filter === 'all') return course.lessons;
+    return course.lessons.filter((lesson) => {
+      const done = Boolean(progress[progressKey(course.id, lesson.id)]?.completed);
+      if (filter === 'done') return done;
+      if (filter === 'todo') return !done;
+      if (filter === 'program') return lesson.hasProgramSlide;
+      return true;
+    });
+  }, [course.id, course.lessons, filter, progress]);
 
   return (
-    <div className="min-h-full bg-[#f4f7fb] flex flex-col">
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+    <div className="min-h-full bg-stud-pattern flex flex-col">
+      <header
+        className={`bg-gradient-to-r ${theme.headerGradient} text-white shadow-md sticky top-0 z-20 pt-[env(safe-area-inset-top)]`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onBack}
-              className="h-10 sm:h-11 px-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95 transition"
+              className="brick-btn min-h-[46px] px-4 rounded-2xl bg-white/95 hover:bg-white border-b-4 border-slate-300 text-slate-900 font-extrabold text-sm flex items-center gap-1.5 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
               <span>Khóa học</span>
             </button>
-            <h1 className="text-base sm:text-xl font-black text-slate-900 truncate">
-              {course.title}
-            </h1>
+            <div className="min-w-0">
+              <h1 className="font-display text-lg sm:text-2xl font-extrabold truncate leading-tight">
+                {course.title}
+              </h1>
+              <p className="text-xs font-bold text-white/85">
+                {total} mô hình lắp ráp
+              </p>
+            </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold shrink-0">
-            <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+          <div className="min-h-[42px] inline-flex items-center gap-2 px-4 rounded-2xl bg-amber-300 border-b-4 border-amber-500 text-amber-950 text-sm font-extrabold shrink-0 shadow-sm">
+            <Star className="w-4 h-4 fill-amber-950" aria-hidden="true" />
             <span>
-              {completed}/{total} bài
+              {completed}/{total} xong
             </span>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {course.lessons.map((lesson) => (
-            <LessonCard
-              key={lesson.id}
-              lesson={lesson}
-              progress={progress[progressKey(course.id, lesson.id)] ?? null}
-              onOpen={onSelectLesson}
-            />
-          ))}
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-[max(2rem,env(safe-area-inset-bottom))] flex-1">
+        {/* Filter chips */}
+        <div className="flex items-center gap-2 flex-wrap mb-6" role="group" aria-label="Lọc bài học">
+          {(
+            [
+              { id: 'all', label: `Tất cả (${total})` },
+              { id: 'todo', label: 'Chưa xong' },
+              { id: 'done', label: `Đã xong (${completed})` },
+              ...(hasAnyProgram ? [{ id: 'program' as const, label: 'Có lập trình' }] : []),
+            ] as const
+          ).map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(tab.id)}
+                className={`brick-btn min-h-[44px] px-4 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer border-b-4 flex items-center gap-1.5 transition ${
+                  active
+                    ? 'bg-[#006cb7] border-[#00467a] text-white shadow'
+                    : 'bg-white border-slate-300 text-slate-700 hover:border-[#006cb7]'
+                }`}
+              >
+                {tab.id === 'program' && <Code2 className="w-4 h-4" aria-hidden="true" />}
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
+
+        {visibleLessons.length === 0 ? (
+          <div className="bg-white rounded-[24px] border-[3px] border-slate-200 p-10 text-center">
+            <p className="text-base font-bold text-slate-600 mb-4">
+              Không có bài học nào trong mục này.
+            </p>
+            <button
+              type="button"
+              onClick={() => setFilter('all')}
+              className="brick-btn min-h-[48px] px-6 rounded-2xl bg-[#006cb7] border-b-4 border-[#00467a] text-white font-extrabold text-sm cursor-pointer"
+            >
+              Hiện tất cả bài học
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {visibleLessons.map((lesson) => (
+              <LessonCard
+                key={lesson.id}
+                lesson={lesson}
+                progress={progress[progressKey(course.id, lesson.id)] ?? null}
+                onOpen={onSelectLesson}
+              />
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Minus, Plus, RotateCcw } from 'lucide-react';
+import { Hand, Minus, Plus, RotateCcw, X } from 'lucide-react';
 import type { SlideItem } from '../types/content';
 import { resolveLessonAssetUrl } from '../services/contentService';
 
@@ -16,6 +16,7 @@ interface SlideStageProps {
 
 const MIN_SCALE = 1;
 const MAX_SCALE = 3.5;
+const HINT_DISMISSED_KEY = 'wedo_builder_hint_dismissed_v1';
 
 export function SlideStage({
   courseId,
@@ -31,12 +32,28 @@ export function SlideStage({
   const [scale, setScale] = useState(1);
   const [tx, setTx] = useState(0);
   const [ty, setTy] = useState(0);
+  const [showHint, setShowHint] = useState(() => {
+    try {
+      return localStorage.getItem(HINT_DISMISSED_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
 
-  // Gesture refs (mutable to avoid laggy re-renders during drag/pinch)
   const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
   const dragStartRef = useRef<{ x: number; y: number; tx: number; ty: number; scale: number } | null>(null);
   const pinchStartRef = useRef<{ dist: number; scale: number } | null>(null);
   const lastTapRef = useRef<number>(0);
+
+  const dismissHint = () => {
+    if (!showHint) return;
+    setShowHint(false);
+    try {
+      localStorage.setItem(HINT_DISMISSED_KEY, '1');
+    } catch {
+      // ignore
+    }
+  };
 
   const clampScale = (s: number) => Math.max(MIN_SCALE, Math.min(MAX_SCALE, s));
 
@@ -44,8 +61,8 @@ export function SlideStage({
     if (nextScale <= 1.01) return { x: 0, y: 0 };
     const el = containerRef.current;
     if (!el) return { x: nextTx, y: nextTy };
-    const maxX = (el.clientWidth * (nextScale - 1)) * 0.52;
-    const maxY = (el.clientHeight * (nextScale - 1)) * 0.52;
+    const maxX = el.clientWidth * (nextScale - 1) * 0.52;
+    const maxY = el.clientHeight * (nextScale - 1) * 0.52;
     return {
       x: Math.max(-maxX, Math.min(maxX, nextTx)),
       y: Math.max(-maxY, Math.min(maxY, nextTy)),
@@ -59,13 +76,12 @@ export function SlideStage({
     onScaleChange?.(1);
   };
 
-  // Reset zoom when changing slide or receiving Back/reset signal
   useEffect(() => {
     resetZoom();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, resetSignal]);
 
-  // Preload slide N+2 in the background for instant navigation
+  // Preload slide N+2 for instant navigation
   useEffect(() => {
     const ahead = slides[currentIndex + 2];
     if (!ahead) return;
@@ -88,21 +104,19 @@ export function SlideStage({
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     if (pointersRef.current.size === 1) {
-      // Double-tap / double-click detection
       const now = Date.now();
       if (now - lastTapRef.current < 270) {
         lastTapRef.current = 0;
-        if (scale > 1.05) {
-          resetZoom();
-        } else {
-          applyScale(2.2);
-        }
+        dismissHint();
+        if (scale > 1.05) resetZoom();
+        else applyScale(2.2);
         return;
       }
       lastTapRef.current = now;
       dragStartRef.current = { x: e.clientX, y: e.clientY, tx, ty, scale };
       pinchStartRef.current = null;
     } else if (pointersRef.current.size === 2) {
+      dismissHint();
       const pts = Array.from(pointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       pinchStartRef.current = { dist: Math.max(dist, 1), scale };
@@ -139,32 +153,27 @@ export function SlideStage({
     const start = dragStartRef.current;
     pointersRef.current.delete(e.pointerId);
 
-    // Swipe left/right ONLY activates when zoom scale === 1 (never conflicts with panning!)
+    // Swipe ONLY when scale === 1 (zero conflict with zoom panning)
     if (pointersRef.current.size === 0 && start && start.scale <= 1.02 && scale <= 1.02) {
       const dx = e.clientX - start.x;
       const dy = e.clientY - start.y;
       if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        dismissHint();
         if (dx < 0) onNext();
         else onPrev();
       }
     }
 
-    if (pointersRef.current.size < 2) {
-      pinchStartRef.current = null;
-    }
-    if (pointersRef.current.size === 0) {
-      dragStartRef.current = null;
-    }
+    if (pointersRef.current.size < 2) pinchStartRef.current = null;
+    if (pointersRef.current.size === 0) dragStartRef.current = null;
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
     e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.25 : -0.25;
-    applyScale(scale + delta);
+    applyScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
   };
 
-  // Mount ONLY a 3-slide window (N-1, N, N+1) for low RAM usage on tablets
   const windowIndices = [currentIndex - 1, currentIndex, currentIndex + 1].filter(
     (idx) => idx >= 0 && idx < slides.length,
   );
@@ -189,7 +198,7 @@ export function SlideStage({
           <img
             key={slide.index}
             src={src}
-            alt={slide.caption || `Trang ${slide.index}`}
+            alt={slide.caption || `Trang hướng dẫn ${slide.index}`}
             draggable={false}
             className={`max-w-full max-h-full object-contain select-none will-change-transform ${
               isCurrent
@@ -200,7 +209,8 @@ export function SlideStage({
               isCurrent
                 ? {
                     transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`,
-                    transition: dragStartRef.current || pinchStartRef.current ? 'none' : 'transform 160ms ease-out',
+                    transition:
+                      dragStartRef.current || pinchStartRef.current ? 'none' : 'transform 160ms ease-out',
                   }
                 : undefined
             }
@@ -208,30 +218,50 @@ export function SlideStage({
         );
       })}
 
-      {/* Compact floating zoom controls */}
+      {/* Friendly swipe/zoom discovery hint on initial load */}
+      {showHint && currentIndex === 0 && (
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          className="hidden sm:flex absolute bottom-4 left-4 z-20 items-center gap-2 bg-[#0f172a]/85 text-white px-3.5 py-2 rounded-2xl text-xs font-bold shadow-lg"
+        >
+          <Hand className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
+          <span>Vuốt hoặc bấm mũi tên để chuyển bước · Chạm 2 lần để phóng to</span>
+          <button
+            type="button"
+            onClick={dismissHint}
+            aria-label="Ẩn gợi ý"
+            className="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer ml-1"
+          >
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {/* Tactile 3D Zoom Pill */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
         onPointerUp={(e) => e.stopPropagation()}
-        className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-1 bg-white/95 backdrop-blur border border-slate-200 rounded-full p-1 shadow-md"
+        className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur border-2 border-slate-200 rounded-2xl p-1 shadow-md"
       >
         <button
           type="button"
           onClick={() => applyScale(scale - 0.5)}
           disabled={scale <= MIN_SCALE}
           aria-label="Thu nhỏ"
-          className="w-9 h-9 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
+          className="brick-btn w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 hover:bg-[#e0f0fb] hover:text-[#006cb7] disabled:opacity-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"
         >
-          <Minus className="w-4 h-4" />
+          <Minus className="w-5 h-5" aria-hidden="true" />
         </button>
         <button
           type="button"
           onClick={resetZoom}
-          aria-label="Đặt lại phóng to"
-          className="min-w-[52px] h-9 px-2 rounded-full text-xs font-extrabold text-slate-700 hover:bg-slate-100 cursor-pointer flex items-center justify-center gap-1"
+          aria-label="Đặt lại phóng to 100%"
+          className="brick-btn min-w-[56px] h-11 px-2.5 rounded-xl text-xs font-extrabold text-slate-800 hover:bg-[#e0f0fb] hover:text-[#006cb7] cursor-pointer flex items-center justify-center gap-1 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"
         >
           {scale > 1.02 ? (
             <>
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               {Math.round(scale * 100)}%
             </>
           ) : (
@@ -243,9 +273,9 @@ export function SlideStage({
           onClick={() => applyScale(scale + 0.5)}
           disabled={scale >= MAX_SCALE}
           aria-label="Phóng to"
-          className="w-9 h-9 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
+          className="brick-btn w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 hover:bg-[#e0f0fb] hover:text-[#006cb7] disabled:opacity-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
     </div>

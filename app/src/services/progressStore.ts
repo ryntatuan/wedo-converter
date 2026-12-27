@@ -66,6 +66,29 @@ export function countTotalStars(map: ProgressMap): number {
   return Object.values(map).reduce((sum, item) => sum + (item.stars || 0), 0);
 }
 
+export function countCompletedLessons(map: ProgressMap): number {
+  return Object.values(map).filter((item) => item.completed).length;
+}
+
+export function getLatestInProgress(
+  map: ProgressMap,
+): { courseId: string; lessonId: string; progress: LessonProgress } | null {
+  let best: { courseId: string; lessonId: string; progress: LessonProgress } | null = null;
+  for (const [key, prog] of Object.entries(map)) {
+    if (prog.completed || prog.currentIndex <= 0) continue;
+    const slash = key.indexOf('/');
+    if (slash <= 0) continue;
+    if (!best || prog.updatedAt > best.progress.updatedAt) {
+      best = {
+        courseId: key.slice(0, slash),
+        lessonId: key.slice(slash + 1),
+        progress: prog,
+      };
+    }
+  }
+  return best;
+}
+
 export function getCourseCompletion(
   course: CourseSummary,
   map: ProgressMap,

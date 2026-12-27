@@ -1,7 +1,7 @@
 {
   "id": "13-lunar-rover",
   "courseId": "wedo2-0-48-sections-with-program",
-  "title": "13 Lunar Rover",
+  "title": "13. Xe thám hiểm Mặt Trăng",
   "sourceFile": "13 Lunar Rover",
   "splitMode": "images",
   "needsReview": false,
@@ -13,7 +13,7 @@
       "image": "slides/001.webp",
       "thumb": "thumbs/001.webp",
       "width": 810,
-      "height": 679,
+      "height": 680,
       "caption": ""
     }
   ]

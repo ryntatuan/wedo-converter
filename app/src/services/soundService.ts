@@ -31,6 +31,16 @@ export function setMuted(muted: boolean): void {
   }
 }
 
+export function triggerHaptic(ms = 12): void {
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(ms);
+    }
+  } catch {
+    // ignore
+  }
+}
+
 /** Gentle LEGO brick click sound when moving to another step */
 export function playStepClick(forward = true): void {
   if (isMuted()) return;

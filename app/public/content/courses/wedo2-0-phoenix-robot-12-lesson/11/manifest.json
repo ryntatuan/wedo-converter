@@ -1,0 +1,30 @@
+{
+  "id": "11",
+  "courseId": "wedo2-0-phoenix-robot-12-lesson",
+  "title": "Thùng rác cảm ứng (11 bước)",
+  "sourceFile": "感应垃圾桶-11图",
+  "splitMode": "images",
+  "needsReview": false,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 1600,
+      "height": 1388,
+      "caption": ""
+    },
+    {
+      "index": 2,
+      "stepNumber": 2,
+      "kind": "step",
+      "image": "slides/002.webp",
+      "thumb": "thumbs/002.webp",
+      "width": 1600,
+      "height": 1230,
+      "caption": ""
+    }
+  ]
+}

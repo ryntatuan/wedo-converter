@@ -1,7 +1,7 @@
 {
   "id": "07-mousetrap",
   "courseId": "wedo2-0-48-sections-with-program",
-  "title": "07 Mousetrap",
+  "title": "07. Bẫy chuột thông minh",
   "sourceFile": "07 Mousetrap",
   "splitMode": "images",
   "needsReview": false,
@@ -13,7 +13,7 @@
       "image": "slides/001.webp",
       "thumb": "thumbs/001.webp",
       "width": 1080,
-      "height": 746,
+      "height": 735,
       "caption": ""
     },
     {

@@ -2,7 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseSummary, LessonManifest, LessonSummary } from '../types/content';
 import { fetchLessonManifest } from '../services/contentService';
 import { getLessonProgress, saveLessonProgress } from '../services/progressStore';
-import { isMuted, playCelebration, playStepClick, setMuted } from '../services/soundService';
+import {
+  isMuted,
+  playCelebration,
+  playStepClick,
+  setMuted,
+  triggerHaptic,
+} from '../services/soundService';
 import {
   enterPlayerMode,
   exitPlayerMode,
@@ -77,6 +83,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
       const clamped = Math.max(0, Math.min(total - 1, idx));
       if (clamped !== currentIndex && playSound) {
         playStepClick(clamped > currentIndex);
+        triggerHaptic(10);
       }
       setCurrentIndex(clamped);
       saveLessonProgress(course.id, lesson.id, { currentIndex: clamped });
@@ -95,6 +102,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
       });
       onProgressUpdated();
       playCelebration();
+      triggerHaptic(35);
       setShowCelebration(true);
       return;
     }
@@ -237,6 +245,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         open={showCelebration}
         lessonTitle={manifest.title}
         hasProgramSlide={firstProgramIndex >= 0}
+        onClose={() => setShowCelebration(false)}
         onViewProgram={() => {
           setShowCelebration(false);
           if (firstProgramIndex >= 0) goToIndex(firstProgramIndex, true);

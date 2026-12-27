@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import {
   ArrowLeft,
+  Check,
   ChevronLeft,
   ChevronRight,
   Grid2x2,
@@ -23,15 +24,15 @@ interface TopBarProps {
 function getKindBadge(slide: SlideItem): { label: string; className: string } {
   switch (slide.kind) {
     case 'cover':
-      return { label: 'Trang bìa', className: 'bg-[#e0f0fb] text-[#00528c]' };
+      return { label: 'Trang bìa', className: 'bg-[#e0f0fb] text-[#00528c] border-[#bae6fd]' };
     case 'intro':
-      return { label: 'Giới thiệu', className: 'bg-sky-100 text-sky-800' };
+      return { label: 'Giới thiệu', className: 'bg-sky-100 text-sky-900 border-sky-200' };
     case 'program':
-      return { label: 'Sơ đồ lập trình', className: 'bg-violet-100 text-violet-800' };
+      return { label: 'Sơ đồ lập trình', className: 'bg-violet-100 text-violet-900 border-violet-200' };
     default:
       return {
         label: slide.stepNumber > 0 ? `Bước ${slide.stepNumber}` : 'Lắp ráp',
-        className: 'bg-emerald-100 text-emerald-800',
+        className: 'bg-emerald-100 text-emerald-900 border-emerald-200',
       };
   }
 }
@@ -46,22 +47,25 @@ export function PlayerTopBar({
 }: TopBarProps) {
   const badge = getKindBadge(slide);
   return (
-    <header className="h-14 sm:h-16 px-3 sm:px-5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0 z-30">
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+    <header className="min-h-[60px] sm:min-h-[68px] px-3 sm:px-5 pt-[env(safe-area-inset-top)] bg-[#f8fbff] border-b-2 border-slate-200 flex items-center justify-between gap-2.5 shrink-0 z-30">
+      <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
         <button
           type="button"
           onClick={onBack}
-          aria-label="Quay lại"
-          className="h-10 sm:h-11 px-3 sm:px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95 transition"
+          aria-label="Quay lại danh sách"
+          className="brick-btn min-h-[46px] px-3.5 sm:px-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 border-b-4 border-b-slate-300 text-slate-800 font-extrabold text-sm flex items-center gap-1.5 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5 text-[#006cb7]" aria-hidden="true" />
           <span className="hidden sm:inline">Danh sách</span>
         </button>
-        <div className="min-w-0">
-          <h1 className="text-sm sm:text-lg font-extrabold text-slate-900 truncate leading-tight">
+
+        <div className="min-w-0 flex items-center gap-2.5 flex-wrap">
+          <h1 className="font-display text-base sm:text-xl font-extrabold text-slate-900 truncate leading-tight">
             {title}
           </h1>
-          <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[11px] font-extrabold ${badge.className}`}>
+          <span
+            className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${badge.className}`}
+          >
             {badge.label}
           </span>
         </div>
@@ -71,18 +75,23 @@ export function PlayerTopBar({
         <button
           type="button"
           onClick={onToggleDrawer}
-          className="h-10 sm:h-11 px-3 sm:px-3.5 rounded-2xl bg-[#e0f0fb] hover:bg-[#cde7fa] text-[#00528c] font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
+          className="brick-btn min-h-[46px] px-3.5 sm:px-4 rounded-2xl bg-[#e0f0fb] hover:bg-[#cde7fa] border-2 border-[#bae6fd] border-b-4 border-b-[#7dd3fc] text-[#00528c] font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
         >
-          <Grid2x2 className="w-4 h-4 sm:w-5 sm:h-5" />
-          <span className="hidden sm:inline">Các bước</span>
+          <Grid2x2 className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+          <span className="hidden sm:inline">Chọn bước</span>
         </button>
         <button
           type="button"
           onClick={onToggleMuted}
           aria-label={muted ? 'Bật âm thanh' : 'Tắt âm thanh'}
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer active:scale-95 transition"
+          aria-pressed={!muted}
+          className="brick-btn w-12 h-12 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 border-b-4 border-b-slate-300 text-slate-700 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
         >
-          {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+          {muted ? (
+            <VolumeX className="w-5 h-5 text-slate-400" aria-hidden="true" />
+          ) : (
+            <Volume2 className="w-5 h-5 text-[#006cb7]" aria-hidden="true" />
+          )}
         </button>
       </div>
     </header>
@@ -104,22 +113,26 @@ export function PlayerNavArrows({ canPrev, isLast, onPrev, onNext }: NavArrowsPr
         onClick={onPrev}
         disabled={!canPrev}
         aria-label="Bước trước"
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-[70px] sm:h-[70px] rounded-full bg-white/95 hover:bg-[#006cb7] text-[#006cb7] hover:text-white border-2 border-[#006cb7]/30 hover:border-[#006cb7] shadow-lg flex items-center justify-center disabled:opacity-25 disabled:pointer-events-none active:scale-90 transition cursor-pointer"
+        className="brick-btn absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-[74px] sm:h-[74px] rounded-full bg-white/95 hover:bg-[#e0f0fb] text-[#006cb7] border-2 border-[#006cb7]/35 border-b-4 border-b-[#006cb7]/50 shadow-xl flex items-center justify-center disabled:opacity-25 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
       >
-        <ChevronLeft className="w-9 h-9 sm:w-10 sm:h-10 stroke-[2.8]" />
+        <ChevronLeft className="w-9 h-9 sm:w-10 sm:h-10 stroke-[2.8]" aria-hidden="true" />
       </button>
 
       <button
         type="button"
         onClick={onNext}
         aria-label={isLast ? 'Hoàn thành bài học' : 'Bước tiếp theo'}
-        className={`absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-[70px] sm:h-[70px] rounded-full border-2 shadow-lg flex items-center justify-center active:scale-90 transition cursor-pointer ${
+        className={`brick-btn absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-[74px] sm:h-[74px] rounded-full border-2 border-b-4 shadow-xl flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
           isLast
-            ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600'
-            : 'bg-[#006cb7] hover:bg-[#00528c] text-white border-[#006cb7]'
+            ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 border-b-emerald-800'
+            : 'bg-[#006cb7] hover:bg-[#00589b] text-white border-[#00589b] border-b-[#003c6b]'
         }`}
       >
-        <ChevronRight className="w-9 h-9 sm:w-10 sm:h-10 stroke-[2.8]" />
+        {isLast ? (
+          <Check className="w-8 h-8 sm:w-10 sm:h-10 stroke-[3]" aria-hidden="true" />
+        ) : (
+          <ChevronRight className="w-9 h-9 sm:w-10 sm:h-10 stroke-[2.8]" aria-hidden="true" />
+        )}
       </button>
     </>
   );
@@ -134,21 +147,30 @@ interface BottomBarProps {
 export function PlayerBottomBar({ currentIndex, total, onOpenDrawer }: BottomBarProps) {
   const pct = total > 1 ? Math.round(((currentIndex + 1) / total) * 100) : 100;
   return (
-    <footer className="h-14 sm:h-16 px-4 sm:px-6 bg-white border-t border-slate-200 flex items-center gap-4 shrink-0 z-30">
+    <footer className="min-h-[60px] sm:min-h-[66px] px-3 sm:px-6 pb-[env(safe-area-inset-bottom)] bg-[#f8fbff] border-t-2 border-slate-200 flex items-center gap-3 sm:gap-4 shrink-0 z-30">
       <button
         type="button"
         onClick={onOpenDrawer}
-        className="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-[#e0f0fb] text-slate-900 hover:text-[#00528c] font-extrabold text-sm sm:text-base tabular-nums shrink-0 cursor-pointer transition"
+        aria-label={`Đang ở trang ${currentIndex + 1} trên ${total}. Bấm để chọn nhanh bước`}
+        className="brick-btn min-h-[44px] px-4 rounded-2xl bg-amber-300 hover:bg-amber-400 border-b-4 border-amber-500 text-amber-950 font-extrabold text-sm sm:text-base tabular-nums shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#006cb7]"
       >
         {currentIndex + 1} / {total}
       </button>
-      <div className="flex-1 h-3.5 sm:h-4 rounded-full bg-slate-100 overflow-hidden">
+
+      <div
+        className="flex-1 h-4 sm:h-5 rounded-full bg-white border-2 border-slate-200 p-0.5 overflow-hidden shadow-inner"
+        role="progressbar"
+        aria-valuenow={currentIndex + 1}
+        aria-valuemin={1}
+        aria-valuemax={total}
+      >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#006cb7] via-sky-500 to-emerald-500 transition-all duration-200"
+          className="h-full rounded-full bg-gradient-to-r from-[#006cb7] via-[#0ea5e9] to-emerald-500 transition-all duration-200"
           style={{ width: `${pct}%` }}
         />
       </div>
-      <span className="text-xs sm:text-sm font-extrabold text-[#006cb7] w-11 text-right tabular-nums shrink-0">
+
+      <span className="min-w-[46px] text-center px-2.5 py-1 rounded-xl bg-[#e0f0fb] text-xs sm:text-sm font-extrabold text-[#00528c] tabular-nums shrink-0">
         {pct}%
       </span>
     </footer>
@@ -185,22 +207,28 @@ export function ThumbnailDrawer({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col justify-end bg-slate-900/35 backdrop-blur-[1px]" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-40 flex flex-col justify-end bg-slate-900/45 backdrop-blur-[2px]"
+      onClick={onClose}
+    >
       <div
-        className="bg-white rounded-t-3xl border-t border-slate-200 shadow-2xl p-4 sm:p-5"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+        className="bg-white rounded-t-[28px] border-t-4 border-[#006cb7] shadow-2xl p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-base font-extrabold text-slate-900">
+        <div className="flex items-center justify-between mb-3.5">
+          <h2 id="drawer-title" className="font-display text-lg font-extrabold text-slate-900">
             Chọn nhanh bước lắp ráp ({slides.length} trang)
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Đóng"
-            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer"
+            aria-label="Đóng danh sách bước"
+            className="brick-btn w-11 h-11 rounded-2xl bg-slate-100 hover:bg-slate-200 border-b-2 border-slate-300 text-slate-700 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#006cb7]"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -213,40 +241,41 @@ export function ThumbnailDrawer({
                 : s.kind === 'intro'
                   ? 'Mở đầu'
                   : s.kind === 'program'
-                    ? 'Code'
+                    ? 'Lập trình'
                     : s.stepNumber > 0
-                      ? `B${s.stepNumber}`
-                      : `${idx + 1}`;
+                      ? `Bước ${s.stepNumber}`
+                      : `Trang ${idx + 1}`;
             return (
               <button
                 key={s.index}
                 ref={isActive ? activeRef : null}
                 type="button"
+                aria-current={isActive ? 'step' : undefined}
                 onClick={() => {
                   onSelect(idx);
                   onClose();
                 }}
-                className={`shrink-0 w-28 sm:w-32 rounded-2xl border-2 p-1.5 bg-white transition cursor-pointer ${
+                className={`shrink-0 w-32 sm:w-36 rounded-2xl border-[3px] p-2 bg-white transition cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
                   isActive
-                    ? 'border-[#006cb7] ring-4 ring-[#006cb7]/20'
+                    ? 'border-[#006cb7] bg-[#f0f9ff] shadow-md'
                     : s.kind === 'program'
                       ? 'border-violet-300 hover:border-violet-500'
-                      : 'border-slate-200 hover:border-slate-400'
+                      : 'border-slate-200 hover:border-[#006cb7]/60'
                 }`}
               >
                 <img
                   src={resolveLessonAssetUrl(courseId, lessonId, s.thumb)}
                   alt={label}
                   loading="lazy"
-                  className="w-full h-18 sm:h-20 object-contain rounded-lg bg-slate-50"
+                  className="w-full h-20 object-contain rounded-xl bg-slate-50"
                 />
                 <div
-                  className={`mt-1 text-xs font-extrabold ${
+                  className={`mt-1.5 text-xs font-extrabold truncate ${
                     isActive
                       ? 'text-[#006cb7]'
                       : s.kind === 'program'
                         ? 'text-violet-700'
-                        : 'text-slate-600'
+                        : 'text-slate-700'
                   }`}
                 >
                   #{idx + 1} · {label}

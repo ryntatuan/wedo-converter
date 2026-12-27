@@ -1,7 +1,7 @@
 {
   "id": "42-shooting-machine-count",
   "courseId": "wedo2-0-48-sections-with-program",
-  "title": "42 Shooting Machine Count",
+  "title": "42. Máy bắn bóng đếm điểm",
   "sourceFile": "42 Shooting Machine Count",
   "splitMode": "images",
   "needsReview": false,
@@ -12,8 +12,8 @@
       "kind": "step",
       "image": "slides/001.webp",
       "thumb": "thumbs/001.webp",
-      "width": 1600,
-      "height": 2690,
+      "width": 1071,
+      "height": 1800,
       "caption": ""
     }
   ]

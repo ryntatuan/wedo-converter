@@ -1,7 +1,7 @@
 {
   "id": "4-2",
   "courseId": "02-wedo2-0-ppt-45-sections",
-  "title": "鱼",
+  "title": "Cá bơi lội",
   "sourceFile": "鱼",
   "splitMode": "images",
   "needsReview": false,
@@ -62,8 +62,8 @@
       "kind": "step",
       "image": "slides/006.webp",
       "thumb": "thumbs/006.webp",
-      "width": 646,
-      "height": 501,
+      "width": 602,
+      "height": 497,
       "caption": ""
     },
     {
@@ -72,8 +72,8 @@
       "kind": "step",
       "image": "slides/007.webp",
       "thumb": "thumbs/007.webp",
-      "width": 637,
-      "height": 590,
+      "width": 604,
+      "height": 584,
       "caption": ""
     },
     {
@@ -82,8 +82,8 @@
       "kind": "step",
       "image": "slides/008.webp",
       "thumb": "thumbs/008.webp",
-      "width": 660,
-      "height": 804,
+      "width": 654,
+      "height": 734,
       "caption": ""
     },
     {

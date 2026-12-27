@@ -1,0 +1,1430 @@
+{
+  "id": "parasaurolophus-page-142",
+  "courseId": "wedo2-0-dinosaur-series-12-lessons",
+  "title": "Khủng long mào Parasaurolophus",
+  "sourceFile": "Parasaurolophus - Page 142.pdf",
+  "splitMode": "single",
+  "needsReview": false,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 0,
+      "kind": "cover",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 2,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/002.webp",
+      "thumb": "thumbs/002.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 3,
+      "stepNumber": 2,
+      "kind": "step",
+      "image": "slides/003.webp",
+      "thumb": "thumbs/003.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 4,
+      "stepNumber": 3,
+      "kind": "step",
+      "image": "slides/004.webp",
+      "thumb": "thumbs/004.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 5,
+      "stepNumber": 4,
+      "kind": "step",
+      "image": "slides/005.webp",
+      "thumb": "thumbs/005.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 6,
+      "stepNumber": 5,
+      "kind": "step",
+      "image": "slides/006.webp",
+      "thumb": "thumbs/006.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 7,
+      "stepNumber": 6,
+      "kind": "step",
+      "image": "slides/007.webp",
+      "thumb": "thumbs/007.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 8,
+      "stepNumber": 7,
+      "kind": "step",
+      "image": "slides/008.webp",
+      "thumb": "thumbs/008.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 9,
+      "stepNumber": 8,
+      "kind": "step",
+      "image": "slides/009.webp",
+      "thumb": "thumbs/009.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 10,
+      "stepNumber": 9,
+      "kind": "step",
+      "image": "slides/010.webp",
+      "thumb": "thumbs/010.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 11,
+      "stepNumber": 10,
+      "kind": "step",
+      "image": "slides/011.webp",
+      "thumb": "thumbs/011.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 12,
+      "stepNumber": 11,
+      "kind": "step",
+      "image": "slides/012.webp",
+      "thumb": "thumbs/012.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 13,
+      "stepNumber": 12,
+      "kind": "step",
+      "image": "slides/013.webp",
+      "thumb": "thumbs/013.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 14,
+      "stepNumber": 13,
+      "kind": "step",
+      "image": "slides/014.webp",
+      "thumb": "thumbs/014.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 15,
+      "stepNumber": 14,
+      "kind": "step",
+      "image": "slides/015.webp",
+      "thumb": "thumbs/015.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 16,
+      "stepNumber": 15,
+      "kind": "step",
+      "image": "slides/016.webp",
+      "thumb": "thumbs/016.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 17,
+      "stepNumber": 16,
+      "kind": "step",
+      "image": "slides/017.webp",
+      "thumb": "thumbs/017.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 18,
+      "stepNumber": 17,
+      "kind": "step",
+      "image": "slides/018.webp",
+      "thumb": "thumbs/018.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 19,
+      "stepNumber": 18,
+      "kind": "step",
+      "image": "slides/019.webp",
+      "thumb": "thumbs/019.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 20,
+      "stepNumber": 19,
+      "kind": "step",
+      "image": "slides/020.webp",
+      "thumb": "thumbs/020.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 21,
+      "stepNumber": 20,
+      "kind": "step",
+      "image": "slides/021.webp",
+      "thumb": "thumbs/021.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 22,
+      "stepNumber": 21,
+      "kind": "step",
+      "image": "slides/022.webp",
+      "thumb": "thumbs/022.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 23,
+      "stepNumber": 22,
+      "kind": "step",
+      "image": "slides/023.webp",
+      "thumb": "thumbs/023.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 24,
+      "stepNumber": 23,
+      "kind": "step",
+      "image": "slides/024.webp",
+      "thumb": "thumbs/024.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 25,
+      "stepNumber": 24,
+      "kind": "step",
+      "image": "slides/025.webp",
+      "thumb": "thumbs/025.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 26,
+      "stepNumber": 25,
+      "kind": "step",
+      "image": "slides/026.webp",
+      "thumb": "thumbs/026.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 27,
+      "stepNumber": 26,
+      "kind": "step",
+      "image": "slides/027.webp",
+      "thumb": "thumbs/027.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 28,
+      "stepNumber": 27,
+      "kind": "step",
+      "image": "slides/028.webp",
+      "thumb": "thumbs/028.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 29,
+      "stepNumber": 28,
+      "kind": "step",
+      "image": "slides/029.webp",
+      "thumb": "thumbs/029.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 30,
+      "stepNumber": 29,
+      "kind": "step",
+      "image": "slides/030.webp",
+      "thumb": "thumbs/030.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 31,
+      "stepNumber": 30,
+      "kind": "step",
+      "image": "slides/031.webp",
+      "thumb": "thumbs/031.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 32,
+      "stepNumber": 31,
+      "kind": "step",
+      "image": "slides/032.webp",
+      "thumb": "thumbs/032.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 33,
+      "stepNumber": 32,
+      "kind": "step",
+      "image": "slides/033.webp",
+      "thumb": "thumbs/033.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 34,
+      "stepNumber": 33,
+      "kind": "step",
+      "image": "slides/034.webp",
+      "thumb": "thumbs/034.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 35,
+      "stepNumber": 34,
+      "kind": "step",
+      "image": "slides/035.webp",
+      "thumb": "thumbs/035.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 36,
+      "stepNumber": 35,
+      "kind": "step",
+      "image": "slides/036.webp",
+      "thumb": "thumbs/036.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 37,
+      "stepNumber": 36,
+      "kind": "step",
+      "image": "slides/037.webp",
+      "thumb": "thumbs/037.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 38,
+      "stepNumber": 37,
+      "kind": "step",
+      "image": "slides/038.webp",
+      "thumb": "thumbs/038.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 39,
+      "stepNumber": 38,
+      "kind": "step",
+      "image": "slides/039.webp",
+      "thumb": "thumbs/039.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 40,
+      "stepNumber": 39,
+      "kind": "step",
+      "image": "slides/040.webp",
+      "thumb": "thumbs/040.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 41,
+      "stepNumber": 40,
+      "kind": "step",
+      "image": "slides/041.webp",
+      "thumb": "thumbs/041.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 42,
+      "stepNumber": 41,
+      "kind": "step",
+      "image": "slides/042.webp",
+      "thumb": "thumbs/042.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 43,
+      "stepNumber": 42,
+      "kind": "step",
+      "image": "slides/043.webp",
+      "thumb": "thumbs/043.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 44,
+      "stepNumber": 43,
+      "kind": "step",
+      "image": "slides/044.webp",
+      "thumb": "thumbs/044.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 45,
+      "stepNumber": 44,
+      "kind": "step",
+      "image": "slides/045.webp",
+      "thumb": "thumbs/045.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 46,
+      "stepNumber": 45,
+      "kind": "step",
+      "image": "slides/046.webp",
+      "thumb": "thumbs/046.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 47,
+      "stepNumber": 46,
+      "kind": "step",
+      "image": "slides/047.webp",
+      "thumb": "thumbs/047.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 48,
+      "stepNumber": 47,
+      "kind": "step",
+      "image": "slides/048.webp",
+      "thumb": "thumbs/048.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 49,
+      "stepNumber": 48,
+      "kind": "step",
+      "image": "slides/049.webp",
+      "thumb": "thumbs/049.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 50,
+      "stepNumber": 49,
+      "kind": "step",
+      "image": "slides/050.webp",
+      "thumb": "thumbs/050.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 51,
+      "stepNumber": 50,
+      "kind": "step",
+      "image": "slides/051.webp",
+      "thumb": "thumbs/051.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 52,
+      "stepNumber": 51,
+      "kind": "step",
+      "image": "slides/052.webp",
+      "thumb": "thumbs/052.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 53,
+      "stepNumber": 52,
+      "kind": "step",
+      "image": "slides/053.webp",
+      "thumb": "thumbs/053.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 54,
+      "stepNumber": 53,
+      "kind": "step",
+      "image": "slides/054.webp",
+      "thumb": "thumbs/054.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 55,
+      "stepNumber": 54,
+      "kind": "step",
+      "image": "slides/055.webp",
+      "thumb": "thumbs/055.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 56,
+      "stepNumber": 55,
+      "kind": "step",
+      "image": "slides/056.webp",
+      "thumb": "thumbs/056.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 57,
+      "stepNumber": 56,
+      "kind": "step",
+      "image": "slides/057.webp",
+      "thumb": "thumbs/057.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 58,
+      "stepNumber": 57,
+      "kind": "step",
+      "image": "slides/058.webp",
+      "thumb": "thumbs/058.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 59,
+      "stepNumber": 58,
+      "kind": "step",
+      "image": "slides/059.webp",
+      "thumb": "thumbs/059.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 60,
+      "stepNumber": 59,
+      "kind": "step",
+      "image": "slides/060.webp",
+      "thumb": "thumbs/060.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 61,
+      "stepNumber": 60,
+      "kind": "step",
+      "image": "slides/061.webp",
+      "thumb": "thumbs/061.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 62,
+      "stepNumber": 61,
+      "kind": "step",
+      "image": "slides/062.webp",
+      "thumb": "thumbs/062.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 63,
+      "stepNumber": 62,
+      "kind": "step",
+      "image": "slides/063.webp",
+      "thumb": "thumbs/063.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 64,
+      "stepNumber": 63,
+      "kind": "step",
+      "image": "slides/064.webp",
+      "thumb": "thumbs/064.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 65,
+      "stepNumber": 64,
+      "kind": "step",
+      "image": "slides/065.webp",
+      "thumb": "thumbs/065.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 66,
+      "stepNumber": 65,
+      "kind": "step",
+      "image": "slides/066.webp",
+      "thumb": "thumbs/066.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 67,
+      "stepNumber": 66,
+      "kind": "step",
+      "image": "slides/067.webp",
+      "thumb": "thumbs/067.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 68,
+      "stepNumber": 67,
+      "kind": "step",
+      "image": "slides/068.webp",
+      "thumb": "thumbs/068.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 69,
+      "stepNumber": 68,
+      "kind": "step",
+      "image": "slides/069.webp",
+      "thumb": "thumbs/069.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 70,
+      "stepNumber": 69,
+      "kind": "step",
+      "image": "slides/070.webp",
+      "thumb": "thumbs/070.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 71,
+      "stepNumber": 70,
+      "kind": "step",
+      "image": "slides/071.webp",
+      "thumb": "thumbs/071.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 72,
+      "stepNumber": 71,
+      "kind": "step",
+      "image": "slides/072.webp",
+      "thumb": "thumbs/072.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 73,
+      "stepNumber": 72,
+      "kind": "step",
+      "image": "slides/073.webp",
+      "thumb": "thumbs/073.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 74,
+      "stepNumber": 73,
+      "kind": "step",
+      "image": "slides/074.webp",
+      "thumb": "thumbs/074.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 75,
+      "stepNumber": 74,
+      "kind": "step",
+      "image": "slides/075.webp",
+      "thumb": "thumbs/075.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 76,
+      "stepNumber": 75,
+      "kind": "step",
+      "image": "slides/076.webp",
+      "thumb": "thumbs/076.webp",
+      "width": 1600,
+      "height": 1019,
+      "caption": ""
+    },
+    {
+      "index": 77,
+      "stepNumber": 76,
+      "kind": "step",
+      "image": "slides/077.webp",
+      "thumb": "thumbs/077.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 78,
+      "stepNumber": 77,
+      "kind": "step",
+      "image": "slides/078.webp",
+      "thumb": "thumbs/078.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 79,
+      "stepNumber": 78,
+      "kind": "step",
+      "image": "slides/079.webp",
+      "thumb": "thumbs/079.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 80,
+      "stepNumber": 79,
+      "kind": "step",
+      "image": "slides/080.webp",
+      "thumb": "thumbs/080.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 81,
+      "stepNumber": 80,
+      "kind": "step",
+      "image": "slides/081.webp",
+      "thumb": "thumbs/081.webp",
+      "width": 1600,
+      "height": 1028,
+      "caption": ""
+    },
+    {
+      "index": 82,
+      "stepNumber": 81,
+      "kind": "step",
+      "image": "slides/082.webp",
+      "thumb": "thumbs/082.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 83,
+      "stepNumber": 82,
+      "kind": "step",
+      "image": "slides/083.webp",
+      "thumb": "thumbs/083.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 84,
+      "stepNumber": 83,
+      "kind": "step",
+      "image": "slides/084.webp",
+      "thumb": "thumbs/084.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 85,
+      "stepNumber": 84,
+      "kind": "step",
+      "image": "slides/085.webp",
+      "thumb": "thumbs/085.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 86,
+      "stepNumber": 85,
+      "kind": "step",
+      "image": "slides/086.webp",
+      "thumb": "thumbs/086.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 87,
+      "stepNumber": 86,
+      "kind": "step",
+      "image": "slides/087.webp",
+      "thumb": "thumbs/087.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 88,
+      "stepNumber": 87,
+      "kind": "step",
+      "image": "slides/088.webp",
+      "thumb": "thumbs/088.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 89,
+      "stepNumber": 88,
+      "kind": "step",
+      "image": "slides/089.webp",
+      "thumb": "thumbs/089.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 90,
+      "stepNumber": 89,
+      "kind": "step",
+      "image": "slides/090.webp",
+      "thumb": "thumbs/090.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 91,
+      "stepNumber": 90,
+      "kind": "step",
+      "image": "slides/091.webp",
+      "thumb": "thumbs/091.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 92,
+      "stepNumber": 91,
+      "kind": "step",
+      "image": "slides/092.webp",
+      "thumb": "thumbs/092.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 93,
+      "stepNumber": 92,
+      "kind": "step",
+      "image": "slides/093.webp",
+      "thumb": "thumbs/093.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 94,
+      "stepNumber": 93,
+      "kind": "step",
+      "image": "slides/094.webp",
+      "thumb": "thumbs/094.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 95,
+      "stepNumber": 94,
+      "kind": "step",
+      "image": "slides/095.webp",
+      "thumb": "thumbs/095.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 96,
+      "stepNumber": 95,
+      "kind": "step",
+      "image": "slides/096.webp",
+      "thumb": "thumbs/096.webp",
+      "width": 1600,
+      "height": 1024,
+      "caption": ""
+    },
+    {
+      "index": 97,
+      "stepNumber": 96,
+      "kind": "step",
+      "image": "slides/097.webp",
+      "thumb": "thumbs/097.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 98,
+      "stepNumber": 97,
+      "kind": "step",
+      "image": "slides/098.webp",
+      "thumb": "thumbs/098.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 99,
+      "stepNumber": 98,
+      "kind": "step",
+      "image": "slides/099.webp",
+      "thumb": "thumbs/099.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 100,
+      "stepNumber": 99,
+      "kind": "step",
+      "image": "slides/100.webp",
+      "thumb": "thumbs/100.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 101,
+      "stepNumber": 100,
+      "kind": "step",
+      "image": "slides/101.webp",
+      "thumb": "thumbs/101.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 102,
+      "stepNumber": 101,
+      "kind": "step",
+      "image": "slides/102.webp",
+      "thumb": "thumbs/102.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 103,
+      "stepNumber": 102,
+      "kind": "step",
+      "image": "slides/103.webp",
+      "thumb": "thumbs/103.webp",
+      "width": 1600,
+      "height": 1023,
+      "caption": ""
+    },
+    {
+      "index": 104,
+      "stepNumber": 103,
+      "kind": "step",
+      "image": "slides/104.webp",
+      "thumb": "thumbs/104.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 105,
+      "stepNumber": 104,
+      "kind": "step",
+      "image": "slides/105.webp",
+      "thumb": "thumbs/105.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 106,
+      "stepNumber": 105,
+      "kind": "step",
+      "image": "slides/106.webp",
+      "thumb": "thumbs/106.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 107,
+      "stepNumber": 106,
+      "kind": "step",
+      "image": "slides/107.webp",
+      "thumb": "thumbs/107.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 108,
+      "stepNumber": 107,
+      "kind": "step",
+      "image": "slides/108.webp",
+      "thumb": "thumbs/108.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 109,
+      "stepNumber": 108,
+      "kind": "step",
+      "image": "slides/109.webp",
+      "thumb": "thumbs/109.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 110,
+      "stepNumber": 109,
+      "kind": "step",
+      "image": "slides/110.webp",
+      "thumb": "thumbs/110.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 111,
+      "stepNumber": 110,
+      "kind": "step",
+      "image": "slides/111.webp",
+      "thumb": "thumbs/111.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 112,
+      "stepNumber": 111,
+      "kind": "step",
+      "image": "slides/112.webp",
+      "thumb": "thumbs/112.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 113,
+      "stepNumber": 112,
+      "kind": "step",
+      "image": "slides/113.webp",
+      "thumb": "thumbs/113.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 114,
+      "stepNumber": 113,
+      "kind": "step",
+      "image": "slides/114.webp",
+      "thumb": "thumbs/114.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 115,
+      "stepNumber": 114,
+      "kind": "step",
+      "image": "slides/115.webp",
+      "thumb": "thumbs/115.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 116,
+      "stepNumber": 115,
+      "kind": "step",
+      "image": "slides/116.webp",
+      "thumb": "thumbs/116.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 117,
+      "stepNumber": 116,
+      "kind": "step",
+      "image": "slides/117.webp",
+      "thumb": "thumbs/117.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 118,
+      "stepNumber": 117,
+      "kind": "step",
+      "image": "slides/118.webp",
+      "thumb": "thumbs/118.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 119,
+      "stepNumber": 118,
+      "kind": "step",
+      "image": "slides/119.webp",
+      "thumb": "thumbs/119.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 120,
+      "stepNumber": 119,
+      "kind": "step",
+      "image": "slides/120.webp",
+      "thumb": "thumbs/120.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 121,
+      "stepNumber": 120,
+      "kind": "step",
+      "image": "slides/121.webp",
+      "thumb": "thumbs/121.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 122,
+      "stepNumber": 121,
+      "kind": "step",
+      "image": "slides/122.webp",
+      "thumb": "thumbs/122.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 123,
+      "stepNumber": 122,
+      "kind": "step",
+      "image": "slides/123.webp",
+      "thumb": "thumbs/123.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 124,
+      "stepNumber": 123,
+      "kind": "step",
+      "image": "slides/124.webp",
+      "thumb": "thumbs/124.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 125,
+      "stepNumber": 124,
+      "kind": "step",
+      "image": "slides/125.webp",
+      "thumb": "thumbs/125.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 126,
+      "stepNumber": 125,
+      "kind": "step",
+      "image": "slides/126.webp",
+      "thumb": "thumbs/126.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 127,
+      "stepNumber": 126,
+      "kind": "step",
+      "image": "slides/127.webp",
+      "thumb": "thumbs/127.webp",
+      "width": 1600,
+      "height": 1032,
+      "caption": ""
+    },
+    {
+      "index": 128,
+      "stepNumber": 127,
+      "kind": "step",
+      "image": "slides/128.webp",
+      "thumb": "thumbs/128.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 129,
+      "stepNumber": 128,
+      "kind": "step",
+      "image": "slides/129.webp",
+      "thumb": "thumbs/129.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 130,
+      "stepNumber": 129,
+      "kind": "step",
+      "image": "slides/130.webp",
+      "thumb": "thumbs/130.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 131,
+      "stepNumber": 130,
+      "kind": "step",
+      "image": "slides/131.webp",
+      "thumb": "thumbs/131.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 132,
+      "stepNumber": 131,
+      "kind": "step",
+      "image": "slides/132.webp",
+      "thumb": "thumbs/132.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 133,
+      "stepNumber": 132,
+      "kind": "step",
+      "image": "slides/133.webp",
+      "thumb": "thumbs/133.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 134,
+      "stepNumber": 133,
+      "kind": "step",
+      "image": "slides/134.webp",
+      "thumb": "thumbs/134.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 135,
+      "stepNumber": 134,
+      "kind": "step",
+      "image": "slides/135.webp",
+      "thumb": "thumbs/135.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 136,
+      "stepNumber": 135,
+      "kind": "step",
+      "image": "slides/136.webp",
+      "thumb": "thumbs/136.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 137,
+      "stepNumber": 136,
+      "kind": "step",
+      "image": "slides/137.webp",
+      "thumb": "thumbs/137.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 138,
+      "stepNumber": 137,
+      "kind": "step",
+      "image": "slides/138.webp",
+      "thumb": "thumbs/138.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 139,
+      "stepNumber": 138,
+      "kind": "step",
+      "image": "slides/139.webp",
+      "thumb": "thumbs/139.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 140,
+      "stepNumber": 139,
+      "kind": "step",
+      "image": "slides/140.webp",
+      "thumb": "thumbs/140.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 141,
+      "stepNumber": 140,
+      "kind": "step",
+      "image": "slides/141.webp",
+      "thumb": "thumbs/141.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    },
+    {
+      "index": 142,
+      "stepNumber": 141,
+      "kind": "step",
+      "image": "slides/142.webp",
+      "thumb": "thumbs/142.webp",
+      "width": 1600,
+      "height": 1045,
+      "caption": ""
+    }
+  ]
+}

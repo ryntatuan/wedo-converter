@@ -1,7 +1,7 @@
 {
   "id": "22-food-delivery-robot",
   "courseId": "wedo2-0-48-sections-with-program",
-  "title": "22 Food delivery robot",
+  "title": "22. Robot giao đồ ăn",
   "sourceFile": "22 Food delivery robot",
   "splitMode": "images",
   "needsReview": false,
@@ -12,8 +12,8 @@
       "kind": "step",
       "image": "slides/001.webp",
       "thumb": "thumbs/001.webp",
-      "width": 1600,
-      "height": 2082,
+      "width": 1383,
+      "height": 1800,
       "caption": ""
     }
   ]

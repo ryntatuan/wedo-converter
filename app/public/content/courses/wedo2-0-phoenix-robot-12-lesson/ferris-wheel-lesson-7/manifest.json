@@ -1,7 +1,7 @@
 {
   "id": "ferris-wheel-lesson-7",
   "courseId": "wedo2-0-phoenix-robot-12-lesson",
-  "title": "Vòng đu quay",
+  "title": "Bài 7: Vòng đu quay",
   "sourceFile": "Ferris Wheel Lesson 7.pdf",
   "splitMode": "single",
   "needsReview": false,
@@ -72,8 +72,8 @@
       "kind": "step",
       "image": "slides/007.webp",
       "thumb": "thumbs/007.webp",
-      "width": 1326,
-      "height": 663,
+      "width": 1342,
+      "height": 683,
       "caption": ""
     },
     {
@@ -82,8 +82,8 @@
       "kind": "step",
       "image": "slides/008.webp",
       "thumb": "thumbs/008.webp",
-      "width": 1324,
-      "height": 625,
+      "width": 1340,
+      "height": 644,
       "caption": ""
     },
     {
@@ -92,8 +92,8 @@
       "kind": "step",
       "image": "slides/009.webp",
       "thumb": "thumbs/009.webp",
-      "width": 715,
-      "height": 1374,
+      "width": 730,
+      "height": 1384,
       "caption": ""
     },
     {
@@ -113,7 +113,7 @@
       "image": "slides/011.webp",
       "thumb": "thumbs/011.webp",
       "width": 1178,
-      "height": 634,
+      "height": 856,
       "caption": ""
     },
     {
@@ -123,7 +123,7 @@
       "image": "slides/012.webp",
       "thumb": "thumbs/012.webp",
       "width": 1600,
-      "height": 558,
+      "height": 548,
       "caption": ""
     },
     {
@@ -132,8 +132,8 @@
       "kind": "step",
       "image": "slides/013.webp",
       "thumb": "thumbs/013.webp",
-      "width": 1096,
-      "height": 745,
+      "width": 1110,
+      "height": 763,
       "caption": ""
     },
     {
@@ -142,7 +142,7 @@
       "kind": "step",
       "image": "slides/014.webp",
       "thumb": "thumbs/014.webp",
-      "width": 1096,
+      "width": 1110,
       "height": 562,
       "caption": ""
     },
@@ -152,8 +152,8 @@
       "kind": "step",
       "image": "slides/015.webp",
       "thumb": "thumbs/015.webp",
-      "width": 755,
-      "height": 1366,
+      "width": 771,
+      "height": 1403,
       "caption": ""
     },
     {
@@ -173,7 +173,7 @@
       "image": "slides/017.webp",
       "thumb": "thumbs/017.webp",
       "width": 1600,
-      "height": 737,
+      "height": 909,
       "caption": ""
     },
     {
@@ -183,7 +183,7 @@
       "image": "slides/018.webp",
       "thumb": "thumbs/018.webp",
       "width": 1600,
-      "height": 516,
+      "height": 445,
       "caption": ""
     },
     {
@@ -192,8 +192,8 @@
       "kind": "step",
       "image": "slides/019.webp",
       "thumb": "thumbs/019.webp",
-      "width": 1458,
-      "height": 658,
+      "width": 1474,
+      "height": 1102,
       "caption": ""
     },
     {
@@ -202,8 +202,8 @@
       "kind": "step",
       "image": "slides/020.webp",
       "thumb": "thumbs/020.webp",
-      "width": 1458,
-      "height": 682,
+      "width": 1470,
+      "height": 543,
       "caption": ""
     },
     {
@@ -212,7 +212,7 @@
       "kind": "step",
       "image": "slides/021.webp",
       "thumb": "thumbs/021.webp",
-      "width": 603,
+      "width": 617,
       "height": 1203,
       "caption": ""
     },
@@ -243,7 +243,7 @@
       "image": "slides/024.webp",
       "thumb": "thumbs/024.webp",
       "width": 1058,
-      "height": 775,
+      "height": 967,
       "caption": ""
     },
     {
@@ -253,7 +253,7 @@
       "image": "slides/025.webp",
       "thumb": "thumbs/025.webp",
       "width": 1600,
-      "height": 516,
+      "height": 445,
       "caption": ""
     },
     {
@@ -262,8 +262,8 @@
       "kind": "step",
       "image": "slides/026.webp",
       "thumb": "thumbs/026.webp",
-      "width": 1458,
-      "height": 658,
+      "width": 1474,
+      "height": 1102,
       "caption": ""
     },
     {
@@ -272,8 +272,8 @@
       "kind": "step",
       "image": "slides/027.webp",
       "thumb": "thumbs/027.webp",
-      "width": 1457,
-      "height": 681,
+      "width": 1470,
+      "height": 542,
       "caption": ""
     },
     {
@@ -282,7 +282,7 @@
       "kind": "step",
       "image": "slides/028.webp",
       "thumb": "thumbs/028.webp",
-      "width": 723,
+      "width": 737,
       "height": 1520,
       "caption": ""
     },
@@ -312,8 +312,8 @@
       "kind": "step",
       "image": "slides/031.webp",
       "thumb": "thumbs/031.webp",
-      "width": 868,
-      "height": 993,
+      "width": 882,
+      "height": 1011,
       "caption": ""
     },
     {
@@ -322,8 +322,8 @@
       "kind": "step",
       "image": "slides/032.webp",
       "thumb": "thumbs/032.webp",
-      "width": 856,
-      "height": 412,
+      "width": 870,
+      "height": 419,
       "caption": ""
     },
     {
@@ -332,8 +332,8 @@
       "kind": "step",
       "image": "slides/033.webp",
       "thumb": "thumbs/033.webp",
-      "width": 164,
-      "height": 886,
+      "width": 179,
+      "height": 897,
       "caption": ""
     },
     {
@@ -342,8 +342,8 @@
       "kind": "step",
       "image": "slides/034.webp",
       "thumb": "thumbs/034.webp",
-      "width": 883,
-      "height": 541,
+      "width": 898,
+      "height": 579,
       "caption": ""
     },
     {
@@ -352,8 +352,8 @@
       "kind": "step",
       "image": "slides/035.webp",
       "thumb": "thumbs/035.webp",
-      "width": 883,
-      "height": 727,
+      "width": 898,
+      "height": 747,
       "caption": ""
     },
     {
@@ -362,8 +362,8 @@
       "kind": "step",
       "image": "slides/036.webp",
       "thumb": "thumbs/036.webp",
-      "width": 424,
-      "height": 1426,
+      "width": 439,
+      "height": 1431,
       "caption": ""
     },
     {
@@ -373,7 +373,7 @@
       "image": "slides/037.webp",
       "thumb": "thumbs/037.webp",
       "width": 1600,
-      "height": 499,
+      "height": 749,
       "caption": ""
     },
     {
@@ -383,7 +383,7 @@
       "image": "slides/038.webp",
       "thumb": "thumbs/038.webp",
       "width": 1600,
-      "height": 669,
+      "height": 593,
       "caption": ""
     },
     {
@@ -393,7 +393,7 @@
       "image": "slides/039.webp",
       "thumb": "thumbs/039.webp",
       "width": 842,
-      "height": 589,
+      "height": 828,
       "caption": ""
     },
     {
@@ -403,7 +403,7 @@
       "image": "slides/040.webp",
       "thumb": "thumbs/040.webp",
       "width": 1600,
-      "height": 558,
+      "height": 549,
       "caption": ""
     },
     {
@@ -413,7 +413,7 @@
       "image": "slides/041.webp",
       "thumb": "thumbs/041.webp",
       "width": 1452,
-      "height": 565,
+      "height": 880,
       "caption": ""
     },
     {
@@ -423,7 +423,7 @@
       "image": "slides/042.webp",
       "thumb": "thumbs/042.webp",
       "width": 1600,
-      "height": 558,
+      "height": 544,
       "caption": ""
     },
     {
@@ -473,7 +473,7 @@
       "image": "slides/047.webp",
       "thumb": "thumbs/047.webp",
       "width": 1321,
-      "height": 693,
+      "height": 1038,
       "caption": ""
     },
     {
@@ -483,7 +483,7 @@
       "image": "slides/048.webp",
       "thumb": "thumbs/048.webp",
       "width": 1600,
-      "height": 474,
+      "height": 402,
       "caption": ""
     },
     {
@@ -552,8 +552,8 @@
       "kind": "step",
       "image": "slides/055.webp",
       "thumb": "thumbs/055.webp",
-      "width": 999,
-      "height": 739,
+      "width": 1015,
+      "height": 759,
       "caption": ""
     },
     {
@@ -562,7 +562,7 @@
       "kind": "step",
       "image": "slides/056.webp",
       "thumb": "thumbs/056.webp",
-      "width": 997,
+      "width": 1011,
       "height": 585,
       "caption": ""
     },
@@ -572,8 +572,8 @@
       "kind": "step",
       "image": "slides/057.webp",
       "thumb": "thumbs/057.webp",
-      "width": 99,
-      "height": 1111,
+      "width": 114,
+      "height": 1117,
       "caption": ""
     },
     {
@@ -582,8 +582,8 @@
       "kind": "step",
       "image": "slides/058.webp",
       "thumb": "thumbs/058.webp",
-      "width": 997,
-      "height": 739,
+      "width": 1014,
+      "height": 759,
       "caption": ""
     },
     {
@@ -592,8 +592,8 @@
       "kind": "step",
       "image": "slides/059.webp",
       "thumb": "thumbs/059.webp",
-      "width": 997,
-      "height": 585,
+      "width": 1014,
+      "height": 587,
       "caption": ""
     },
     {
@@ -602,8 +602,8 @@
       "kind": "step",
       "image": "slides/060.webp",
       "thumb": "thumbs/060.webp",
-      "width": 107,
-      "height": 1220,
+      "width": 123,
+      "height": 1247,
       "caption": ""
     },
     {

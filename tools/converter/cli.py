@@ -38,7 +38,7 @@ REPO_ROOT = SCRIPT_DIR.parent.parent
 DEFAULT_CONFIG = REPO_ROOT / "config" / "converter.config.json"
 DEFAULT_MASKS = REPO_ROOT / "config" / "overrides" / "default-masks.json"
 DEFAULT_OVERRIDES = REPO_ROOT / "config" / "overrides" / "lesson-overrides.json"
-PIPELINE_VERSION = "2.1.0"
+PIPELINE_VERSION = "2.2.0"
 
 
 def _load_json(path: Path, default: Any) -> Any:
@@ -424,9 +424,15 @@ def main() -> int:
         masks = _resolve_masks(lesson, masks_cfg)
         override = _resolve_lesson_override(lesson, overrides_cfg)
 
+        render_override = {k: v for k, v in override.items() if k != "title"}
         digest = _lesson_source_hash(
             lesson,
-            {"webp": webp_cfg, "masks": masks, "override": override},
+            {"webp": webp_cfg, "masks": masks, "override": render_override},
+        )
+        legacy_digest = (
+            _lesson_source_hash(lesson, {"webp": webp_cfg, "masks": masks, "override": override})
+            if "title" in override
+            else digest
         )
         manifest_path = lesson_dir / "manifest.json"
         cached_entry = cache.get(key)
@@ -435,11 +441,16 @@ def main() -> int:
             if (
                 not args.force
                 and cached_entry
-                and cached_entry.get("hash") == digest
+                and cached_entry.get("hash") in (digest, legacy_digest)
                 and manifest_path.exists()
             ):
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                desired_title = override.get("title") or lesson.lesson_raw_name
+                if manifest.get("title") != desired_title:
+                    manifest["title"] = desired_title
+                    write_lesson_manifest(lesson_dir, manifest)
                 review_pages = cached_entry.get("reviewPages", [])
+                new_cache[key] = {"hash": digest, "reviewPages": review_pages}
                 cache_hits += 1
                 print(f"  [CACHE] {key} ({len(manifest.get('slides', []))} slides)")
             else:

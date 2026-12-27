@@ -1,7 +1,7 @@
 {
   "id": "walking-robot",
   "courseId": "wedo2-0-early-course-12",
-  "title": "Walking robot",
+  "title": "Robot biết đi",
   "sourceFile": "Walking robot.pdf",
   "splitMode": "single",
   "needsReview": false,
@@ -23,7 +23,7 @@
       "image": "slides/002.webp",
       "thumb": "thumbs/002.webp",
       "width": 1254,
-      "height": 740,
+      "height": 811,
       "caption": ""
     },
     {
@@ -32,8 +32,8 @@
       "kind": "step",
       "image": "slides/003.webp",
       "thumb": "thumbs/003.webp",
-      "width": 1130,
-      "height": 573,
+      "width": 1137,
+      "height": 703,
       "caption": ""
     },
     {
@@ -62,8 +62,8 @@
       "kind": "step",
       "image": "slides/006.webp",
       "thumb": "thumbs/006.webp",
-      "width": 1243,
-      "height": 771,
+      "width": 1248,
+      "height": 841,
       "caption": ""
     },
     {
@@ -73,7 +73,7 @@
       "image": "slides/007.webp",
       "thumb": "thumbs/007.webp",
       "width": 1381,
-      "height": 801,
+      "height": 877,
       "caption": ""
     },
     {
@@ -82,7 +82,7 @@
       "kind": "step",
       "image": "slides/008.webp",
       "thumb": "thumbs/008.webp",
-      "width": 1206,
+      "width": 1209,
       "height": 899,
       "caption": ""
     },
@@ -103,7 +103,7 @@
       "image": "slides/010.webp",
       "thumb": "thumbs/010.webp",
       "width": 1600,
-      "height": 819,
+      "height": 817,
       "caption": ""
     },
     {
@@ -123,7 +123,7 @@
       "image": "slides/012.webp",
       "thumb": "thumbs/012.webp",
       "width": 1600,
-      "height": 820,
+      "height": 817,
       "caption": ""
     },
     {
@@ -152,8 +152,8 @@
       "kind": "step",
       "image": "slides/015.webp",
       "thumb": "thumbs/015.webp",
-      "width": 1218,
-      "height": 752,
+      "width": 1226,
+      "height": 854,
       "caption": ""
     },
     {
@@ -163,7 +163,7 @@
       "image": "slides/016.webp",
       "thumb": "thumbs/016.webp",
       "width": 1600,
-      "height": 853,
+      "height": 852,
       "caption": ""
     },
     {
@@ -183,7 +183,7 @@
       "image": "slides/018.webp",
       "thumb": "thumbs/018.webp",
       "width": 1335,
-      "height": 934,
+      "height": 940,
       "caption": ""
     },
     {
@@ -192,8 +192,8 @@
       "kind": "step",
       "image": "slides/019.webp",
       "thumb": "thumbs/019.webp",
-      "width": 1224,
-      "height": 774,
+      "width": 1235,
+      "height": 816,
       "caption": ""
     },
     {
@@ -212,8 +212,8 @@
       "kind": "step",
       "image": "slides/021.webp",
       "thumb": "thumbs/021.webp",
-      "width": 1583,
-      "height": 891,
+      "width": 1586,
+      "height": 962,
       "caption": ""
     },
     {
@@ -222,8 +222,8 @@
       "kind": "step",
       "image": "slides/022.webp",
       "thumb": "thumbs/022.webp",
-      "width": 1300,
-      "height": 818,
+      "width": 1306,
+      "height": 837,
       "caption": ""
     },
     {
@@ -233,7 +233,7 @@
       "image": "slides/023.webp",
       "thumb": "thumbs/023.webp",
       "width": 1600,
-      "height": 701,
+      "height": 750,
       "caption": ""
     },
     {
@@ -243,7 +243,7 @@
       "image": "slides/024.webp",
       "thumb": "thumbs/024.webp",
       "width": 1600,
-      "height": 922,
+      "height": 921,
       "caption": ""
     },
     {
@@ -253,7 +253,7 @@
       "image": "slides/025.webp",
       "thumb": "thumbs/025.webp",
       "width": 1384,
-      "height": 815,
+      "height": 898,
       "caption": ""
     },
     {
@@ -262,7 +262,7 @@
       "kind": "step",
       "image": "slides/026.webp",
       "thumb": "thumbs/026.webp",
-      "width": 1420,
+      "width": 1424,
       "height": 863,
       "caption": ""
     },
@@ -273,7 +273,7 @@
       "image": "slides/027.webp",
       "thumb": "thumbs/027.webp",
       "width": 1600,
-      "height": 768,
+      "height": 769,
       "caption": ""
     },
     {
@@ -283,7 +283,7 @@
       "image": "slides/028.webp",
       "thumb": "thumbs/028.webp",
       "width": 1600,
-      "height": 822,
+      "height": 827,
       "caption": ""
     },
     {
@@ -292,8 +292,8 @@
       "kind": "step",
       "image": "slides/029.webp",
       "thumb": "thumbs/029.webp",
-      "width": 1278,
-      "height": 784,
+      "width": 1284,
+      "height": 846,
       "caption": ""
     },
     {
@@ -303,7 +303,7 @@
       "image": "slides/030.webp",
       "thumb": "thumbs/030.webp",
       "width": 1600,
-      "height": 827,
+      "height": 899,
       "caption": ""
     },
     {
@@ -313,7 +313,7 @@
       "image": "slides/031.webp",
       "thumb": "thumbs/031.webp",
       "width": 1600,
-      "height": 912,
+      "height": 910,
       "caption": ""
     },
     {
@@ -322,8 +322,8 @@
       "kind": "step",
       "image": "slides/032.webp",
       "thumb": "thumbs/032.webp",
-      "width": 1221,
-      "height": 707,
+      "width": 1223,
+      "height": 840,
       "caption": ""
     },
     {
@@ -332,8 +332,8 @@
       "kind": "step",
       "image": "slides/033.webp",
       "thumb": "thumbs/033.webp",
-      "width": 1441,
-      "height": 778,
+      "width": 1442,
+      "height": 1029,
       "caption": ""
     },
     {
@@ -342,8 +342,8 @@
       "kind": "step",
       "image": "slides/034.webp",
       "thumb": "thumbs/034.webp",
-      "width": 1306,
-      "height": 687,
+      "width": 1313,
+      "height": 858,
       "caption": ""
     },
     {
@@ -352,8 +352,8 @@
       "kind": "step",
       "image": "slides/035.webp",
       "thumb": "thumbs/035.webp",
-      "width": 1314,
-      "height": 702,
+      "width": 1320,
+      "height": 837,
       "caption": ""
     },
     {
@@ -362,8 +362,8 @@
       "kind": "step",
       "image": "slides/036.webp",
       "thumb": "thumbs/036.webp",
-      "width": 1397,
-      "height": 739,
+      "width": 1402,
+      "height": 819,
       "caption": ""
     },
     {
@@ -372,8 +372,8 @@
       "kind": "step",
       "image": "slides/037.webp",
       "thumb": "thumbs/037.webp",
-      "width": 1257,
-      "height": 824,
+      "width": 1259,
+      "height": 865,
       "caption": ""
     },
     {
@@ -382,8 +382,8 @@
       "kind": "step",
       "image": "slides/038.webp",
       "thumb": "thumbs/038.webp",
-      "width": 1261,
-      "height": 686,
+      "width": 1265,
+      "height": 802,
       "caption": ""
     },
     {
@@ -412,8 +412,8 @@
       "kind": "step",
       "image": "slides/041.webp",
       "thumb": "thumbs/041.webp",
-      "width": 1235,
-      "height": 745,
+      "width": 1240,
+      "height": 820,
       "caption": ""
     },
     {
@@ -443,7 +443,7 @@
       "image": "slides/044.webp",
       "thumb": "thumbs/044.webp",
       "width": 1260,
-      "height": 795,
+      "height": 869,
       "caption": ""
     },
     {
@@ -453,7 +453,7 @@
       "image": "slides/045.webp",
       "thumb": "thumbs/045.webp",
       "width": 1600,
-      "height": 713,
+      "height": 712,
       "caption": ""
     },
     {
@@ -462,8 +462,8 @@
       "kind": "step",
       "image": "slides/046.webp",
       "thumb": "thumbs/046.webp",
-      "width": 1491,
-      "height": 868,
+      "width": 1492,
+      "height": 965,
       "caption": ""
     },
     {
@@ -472,8 +472,8 @@
       "kind": "step",
       "image": "slides/047.webp",
       "thumb": "thumbs/047.webp",
-      "width": 1306,
-      "height": 892,
+      "width": 1308,
+      "height": 897,
       "caption": ""
     },
     {
@@ -482,7 +482,7 @@
       "kind": "step",
       "image": "slides/048.webp",
       "thumb": "thumbs/048.webp",
-      "width": 1233,
+      "width": 1238,
       "height": 891,
       "caption": ""
     },
@@ -493,7 +493,7 @@
       "image": "slides/049.webp",
       "thumb": "thumbs/049.webp",
       "width": 1600,
-      "height": 808,
+      "height": 806,
       "caption": ""
     },
     {
@@ -503,7 +503,7 @@
       "image": "slides/050.webp",
       "thumb": "thumbs/050.webp",
       "width": 1469,
-      "height": 990,
+      "height": 1034,
       "caption": ""
     },
     {
@@ -512,7 +512,7 @@
       "kind": "step",
       "image": "slides/051.webp",
       "thumb": "thumbs/051.webp",
-      "width": 1379,
+      "width": 1381,
       "height": 1094,
       "caption": ""
     },
@@ -533,7 +533,7 @@
       "image": "slides/053.webp",
       "thumb": "thumbs/053.webp",
       "width": 1600,
-      "height": 892,
+      "height": 891,
       "caption": ""
     },
     {
@@ -542,7 +542,7 @@
       "kind": "step",
       "image": "slides/054.webp",
       "thumb": "thumbs/054.webp",
-      "width": 1316,
+      "width": 1319,
       "height": 975,
       "caption": ""
     },
@@ -562,8 +562,8 @@
       "kind": "step",
       "image": "slides/056.webp",
       "thumb": "thumbs/056.webp",
-      "width": 1535,
-      "height": 926,
+      "width": 1537,
+      "height": 934,
       "caption": ""
     },
     {
@@ -572,8 +572,8 @@
       "kind": "step",
       "image": "slides/057.webp",
       "thumb": "thumbs/057.webp",
-      "width": 1227,
-      "height": 919,
+      "width": 1230,
+      "height": 921,
       "caption": ""
     },
     {
@@ -582,8 +582,8 @@
       "kind": "step",
       "image": "slides/058.webp",
       "thumb": "thumbs/058.webp",
-      "width": 1251,
-      "height": 658,
+      "width": 1257,
+      "height": 848,
       "caption": ""
     },
     {
@@ -592,8 +592,8 @@
       "kind": "step",
       "image": "slides/059.webp",
       "thumb": "thumbs/059.webp",
-      "width": 1235,
-      "height": 655,
+      "width": 1239,
+      "height": 859,
       "caption": ""
     },
     {
@@ -602,8 +602,8 @@
       "kind": "step",
       "image": "slides/060.webp",
       "thumb": "thumbs/060.webp",
-      "width": 1219,
-      "height": 643,
+      "width": 1224,
+      "height": 791,
       "caption": ""
     },
     {
@@ -613,7 +613,7 @@
       "image": "slides/061.webp",
       "thumb": "thumbs/061.webp",
       "width": 1233,
-      "height": 650,
+      "height": 791,
       "caption": ""
     },
     {
@@ -622,8 +622,8 @@
       "kind": "step",
       "image": "slides/062.webp",
       "thumb": "thumbs/062.webp",
-      "width": 1243,
-      "height": 800,
+      "width": 1246,
+      "height": 857,
       "caption": ""
     },
     {
@@ -633,7 +633,7 @@
       "image": "slides/063.webp",
       "thumb": "thumbs/063.webp",
       "width": 1600,
-      "height": 699,
+      "height": 697,
       "caption": ""
     },
     {
@@ -653,7 +653,7 @@
       "image": "slides/065.webp",
       "thumb": "thumbs/065.webp",
       "width": 1600,
-      "height": 919,
+      "height": 925,
       "caption": ""
     },
     {
@@ -662,8 +662,8 @@
       "kind": "step",
       "image": "slides/066.webp",
       "thumb": "thumbs/066.webp",
-      "width": 1232,
-      "height": 747,
+      "width": 1237,
+      "height": 863,
       "caption": ""
     },
     {
@@ -693,7 +693,7 @@
       "image": "slides/069.webp",
       "thumb": "thumbs/069.webp",
       "width": 1600,
-      "height": 758,
+      "height": 756,
       "caption": ""
     },
     {
@@ -702,8 +702,8 @@
       "kind": "step",
       "image": "slides/070.webp",
       "thumb": "thumbs/070.webp",
-      "width": 1486,
-      "height": 840,
+      "width": 1488,
+      "height": 966,
       "caption": ""
     },
     {
@@ -713,7 +713,7 @@
       "image": "slides/071.webp",
       "thumb": "thumbs/071.webp",
       "width": 1600,
-      "height": 852,
+      "height": 850,
       "caption": ""
     },
     {
@@ -722,8 +722,8 @@
       "kind": "step",
       "image": "slides/072.webp",
       "thumb": "thumbs/072.webp",
-      "width": 1248,
-      "height": 758,
+      "width": 1253,
+      "height": 821,
       "caption": ""
     },
     {
@@ -733,7 +733,7 @@
       "image": "slides/073.webp",
       "thumb": "thumbs/073.webp",
       "width": 1600,
-      "height": 773,
+      "height": 771,
       "caption": ""
     },
     {
@@ -752,7 +752,7 @@
       "kind": "step",
       "image": "slides/075.webp",
       "thumb": "thumbs/075.webp",
-      "width": 1279,
+      "width": 1280,
       "height": 1134,
       "caption": ""
     },
@@ -763,7 +763,7 @@
       "image": "slides/076.webp",
       "thumb": "thumbs/076.webp",
       "width": 1269,
-      "height": 787,
+      "height": 830,
       "caption": ""
     },
     {
@@ -783,7 +783,7 @@
       "image": "slides/078.webp",
       "thumb": "thumbs/078.webp",
       "width": 1600,
-      "height": 778,
+      "height": 776,
       "caption": ""
     },
     {
@@ -793,7 +793,7 @@
       "image": "slides/079.webp",
       "thumb": "thumbs/079.webp",
       "width": 1600,
-      "height": 985,
+      "height": 984,
       "caption": ""
     },
     {
@@ -813,7 +813,7 @@
       "image": "slides/081.webp",
       "thumb": "thumbs/081.webp",
       "width": 1600,
-      "height": 958,
+      "height": 957,
       "caption": ""
     },
     {
@@ -823,7 +823,7 @@
       "image": "slides/082.webp",
       "thumb": "thumbs/082.webp",
       "width": 1600,
-      "height": 1004,
+      "height": 1003,
       "caption": ""
     },
     {
@@ -832,7 +832,7 @@
       "kind": "step",
       "image": "slides/083.webp",
       "thumb": "thumbs/083.webp",
-      "width": 1320,
+      "width": 1322,
       "height": 1142,
       "caption": ""
     },
@@ -843,7 +843,7 @@
       "image": "slides/084.webp",
       "thumb": "thumbs/084.webp",
       "width": 1600,
-      "height": 1035,
+      "height": 1008,
       "caption": ""
     },
     {
@@ -863,7 +863,7 @@
       "image": "slides/086.webp",
       "thumb": "thumbs/086.webp",
       "width": 1600,
-      "height": 1214,
+      "height": 1119,
       "caption": ""
     },
     {
@@ -873,7 +873,7 @@
       "image": "slides/087.webp",
       "thumb": "thumbs/087.webp",
       "width": 1600,
-      "height": 1099,
+      "height": 1207,
       "caption": ""
     }
   ]

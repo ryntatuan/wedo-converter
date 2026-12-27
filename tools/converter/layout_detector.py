@@ -108,9 +108,16 @@ def detect_page_layout(
     page_index: int,
     override_mode: SplitMode | None = None,
 ) -> PageLayout:
+    rect = page.rect
+    is_portrait = rect.height > rect.width * 1.05
     words = page.get_text("words")
     anchors = _extract_step_anchors(page)
     vline_x = _find_vector_divider_x(page)
+
+    # Portrait pages (e.g. Lao Maozi, LDD manuals, Bionic Engineering) must NEVER be sliced horizontally
+    if is_portrait and override_mode is None:
+        kind = _is_intro_or_cover(page_index, len(words), anchors, None)
+        return PageLayout(mode="single", kind=kind, step_anchors=anchors, confidence=1.0)
 
     # Explicit override always takes precedence
     if override_mode == "single":
