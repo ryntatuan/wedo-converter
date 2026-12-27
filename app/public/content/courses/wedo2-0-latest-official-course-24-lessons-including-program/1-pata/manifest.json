@@ -1,0 +1,400 @@
+{
+  "id": "1-pata",
+  "courseId": "wedo2-0-latest-official-course-24-lessons-including-program",
+  "title": "Bọ Pata Pata",
+  "sourceFile": "#1-pata.pdf",
+  "splitMode": "split-2-cols",
+  "needsReview": true,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 0,
+      "kind": "cover",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 1600,
+      "height": 810,
+      "caption": ""
+    },
+    {
+      "index": 2,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/002.webp",
+      "thumb": "thumbs/002.webp",
+      "width": 1193,
+      "height": 338,
+      "caption": ""
+    },
+    {
+      "index": 3,
+      "stepNumber": 2,
+      "kind": "step",
+      "image": "slides/003.webp",
+      "thumb": "thumbs/003.webp",
+      "width": 1198,
+      "height": 343,
+      "caption": ""
+    },
+    {
+      "index": 4,
+      "stepNumber": 3,
+      "kind": "step",
+      "image": "slides/004.webp",
+      "thumb": "thumbs/004.webp",
+      "width": 1207,
+      "height": 333,
+      "caption": ""
+    },
+    {
+      "index": 5,
+      "stepNumber": 4,
+      "kind": "step",
+      "image": "slides/005.webp",
+      "thumb": "thumbs/005.webp",
+      "width": 1299,
+      "height": 387,
+      "caption": ""
+    },
+    {
+      "index": 6,
+      "stepNumber": 5,
+      "kind": "step",
+      "image": "slides/006.webp",
+      "thumb": "thumbs/006.webp",
+      "width": 1087,
+      "height": 584,
+      "caption": ""
+    },
+    {
+      "index": 7,
+      "stepNumber": 6,
+      "kind": "step",
+      "image": "slides/007.webp",
+      "thumb": "thumbs/007.webp",
+      "width": 1082,
+      "height": 371,
+      "caption": ""
+    },
+    {
+      "index": 8,
+      "stepNumber": 7,
+      "kind": "step",
+      "image": "slides/008.webp",
+      "thumb": "thumbs/008.webp",
+      "width": 1082,
+      "height": 394,
+      "caption": ""
+    },
+    {
+      "index": 9,
+      "stepNumber": 8,
+      "kind": "step",
+      "image": "slides/009.webp",
+      "thumb": "thumbs/009.webp",
+      "width": 979,
+      "height": 466,
+      "caption": ""
+    },
+    {
+      "index": 10,
+      "stepNumber": 9,
+      "kind": "step",
+      "image": "slides/010.webp",
+      "thumb": "thumbs/010.webp",
+      "width": 979,
+      "height": 481,
+      "caption": ""
+    },
+    {
+      "index": 11,
+      "stepNumber": 10,
+      "kind": "step",
+      "image": "slides/011.webp",
+      "thumb": "thumbs/011.webp",
+      "width": 975,
+      "height": 482,
+      "caption": ""
+    },
+    {
+      "index": 12,
+      "stepNumber": 11,
+      "kind": "step",
+      "image": "slides/012.webp",
+      "thumb": "thumbs/012.webp",
+      "width": 1226,
+      "height": 581,
+      "caption": ""
+    },
+    {
+      "index": 13,
+      "stepNumber": 12,
+      "kind": "step",
+      "image": "slides/013.webp",
+      "thumb": "thumbs/013.webp",
+      "width": 1044,
+      "height": 534,
+      "caption": ""
+    },
+    {
+      "index": 14,
+      "stepNumber": 13,
+      "kind": "step",
+      "image": "slides/014.webp",
+      "thumb": "thumbs/014.webp",
+      "width": 1044,
+      "height": 541,
+      "caption": ""
+    },
+    {
+      "index": 15,
+      "stepNumber": 14,
+      "kind": "step",
+      "image": "slides/015.webp",
+      "thumb": "thumbs/015.webp",
+      "width": 1080,
+      "height": 530,
+      "caption": ""
+    },
+    {
+      "index": 16,
+      "stepNumber": 15,
+      "kind": "step",
+      "image": "slides/016.webp",
+      "thumb": "thumbs/016.webp",
+      "width": 1080,
+      "height": 925,
+      "caption": ""
+    },
+    {
+      "index": 17,
+      "stepNumber": 16,
+      "kind": "step",
+      "image": "slides/017.webp",
+      "thumb": "thumbs/017.webp",
+      "width": 1251,
+      "height": 679,
+      "caption": ""
+    },
+    {
+      "index": 18,
+      "stepNumber": 17,
+      "kind": "step",
+      "image": "slides/018.webp",
+      "thumb": "thumbs/018.webp",
+      "width": 1196,
+      "height": 893,
+      "caption": ""
+    },
+    {
+      "index": 19,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/019.webp",
+      "thumb": "thumbs/019.webp",
+      "width": 784,
+      "height": 273,
+      "caption": ""
+    },
+    {
+      "index": 20,
+      "stepNumber": 2,
+      "kind": "step",
+      "image": "slides/020.webp",
+      "thumb": "thumbs/020.webp",
+      "width": 789,
+      "height": 273,
+      "caption": ""
+    },
+    {
+      "index": 21,
+      "stepNumber": 4,
+      "kind": "step",
+      "image": "slides/021.webp",
+      "thumb": "thumbs/021.webp",
+      "width": 853,
+      "height": 525,
+      "caption": ""
+    },
+    {
+      "index": 22,
+      "stepNumber": 5,
+      "kind": "step",
+      "image": "slides/022.webp",
+      "thumb": "thumbs/022.webp",
+      "width": 1220,
+      "height": 429,
+      "caption": ""
+    },
+    {
+      "index": 23,
+      "stepNumber": 6,
+      "kind": "step",
+      "image": "slides/023.webp",
+      "thumb": "thumbs/023.webp",
+      "width": 901,
+      "height": 390,
+      "caption": ""
+    },
+    {
+      "index": 24,
+      "stepNumber": 7,
+      "kind": "step",
+      "image": "slides/024.webp",
+      "thumb": "thumbs/024.webp",
+      "width": 901,
+      "height": 649,
+      "caption": ""
+    },
+    {
+      "index": 25,
+      "stepNumber": 8,
+      "kind": "step",
+      "image": "slides/025.webp",
+      "thumb": "thumbs/025.webp",
+      "width": 827,
+      "height": 149,
+      "caption": ""
+    },
+    {
+      "index": 26,
+      "stepNumber": 9,
+      "kind": "step",
+      "image": "slides/026.webp",
+      "thumb": "thumbs/026.webp",
+      "width": 1001,
+      "height": 420,
+      "caption": ""
+    },
+    {
+      "index": 27,
+      "stepNumber": 10,
+      "kind": "step",
+      "image": "slides/027.webp",
+      "thumb": "thumbs/027.webp",
+      "width": 1008,
+      "height": 663,
+      "caption": ""
+    },
+    {
+      "index": 28,
+      "stepNumber": 11,
+      "kind": "step",
+      "image": "slides/028.webp",
+      "thumb": "thumbs/028.webp",
+      "width": 1206,
+      "height": 525,
+      "caption": ""
+    },
+    {
+      "index": 29,
+      "stepNumber": 12,
+      "kind": "step",
+      "image": "slides/029.webp",
+      "thumb": "thumbs/029.webp",
+      "width": 1029,
+      "height": 789,
+      "caption": ""
+    },
+    {
+      "index": 30,
+      "stepNumber": 13,
+      "kind": "step",
+      "image": "slides/030.webp",
+      "thumb": "thumbs/030.webp",
+      "width": 844,
+      "height": 149,
+      "caption": ""
+    },
+    {
+      "index": 31,
+      "stepNumber": 14,
+      "kind": "step",
+      "image": "slides/031.webp",
+      "thumb": "thumbs/031.webp",
+      "width": 956,
+      "height": 956,
+      "caption": ""
+    },
+    {
+      "index": 32,
+      "stepNumber": 15,
+      "kind": "step",
+      "image": "slides/032.webp",
+      "thumb": "thumbs/032.webp",
+      "width": 1182,
+      "height": 331,
+      "caption": ""
+    },
+    {
+      "index": 33,
+      "stepNumber": 16,
+      "kind": "step",
+      "image": "slides/033.webp",
+      "thumb": "thumbs/033.webp",
+      "width": 954,
+      "height": 1186,
+      "caption": ""
+    },
+    {
+      "index": 34,
+      "stepNumber": 18,
+      "kind": "step",
+      "image": "slides/034.webp",
+      "thumb": "thumbs/034.webp",
+      "width": 949,
+      "height": 472,
+      "caption": ""
+    },
+    {
+      "index": 35,
+      "stepNumber": 19,
+      "kind": "step",
+      "image": "slides/035.webp",
+      "thumb": "thumbs/035.webp",
+      "width": 949,
+      "height": 489,
+      "caption": ""
+    },
+    {
+      "index": 36,
+      "stepNumber": 20,
+      "kind": "step",
+      "image": "slides/036.webp",
+      "thumb": "thumbs/036.webp",
+      "width": 954,
+      "height": 496,
+      "caption": ""
+    },
+    {
+      "index": 37,
+      "stepNumber": 21,
+      "kind": "step",
+      "image": "slides/037.webp",
+      "thumb": "thumbs/037.webp",
+      "width": 1240,
+      "height": 767,
+      "caption": ""
+    },
+    {
+      "index": 38,
+      "stepNumber": 22,
+      "kind": "step",
+      "image": "slides/038.webp",
+      "thumb": "thumbs/038.webp",
+      "width": 1007,
+      "height": 656,
+      "caption": ""
+    },
+    {
+      "index": 39,
+      "stepNumber": 0,
+      "kind": "intro",
+      "image": "slides/039.webp",
+      "thumb": "thumbs/039.webp",
+      "width": 1600,
+      "height": 1288,
+      "caption": ""
+    }
+  ]
+}

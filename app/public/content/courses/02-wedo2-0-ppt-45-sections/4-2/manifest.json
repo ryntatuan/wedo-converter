@@ -1,0 +1,110 @@
+{
+  "id": "4-2",
+  "courseId": "02-wedo2-0-ppt-45-sections",
+  "title": "鱼",
+  "sourceFile": "鱼",
+  "splitMode": "images",
+  "needsReview": false,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 649,
+      "height": 397,
+      "caption": ""
+    },
+    {
+      "index": 2,
+      "stepNumber": 2,
+      "kind": "step",
+      "image": "slides/002.webp",
+      "thumb": "thumbs/002.webp",
+      "width": 651,
+      "height": 397,
+      "caption": ""
+    },
+    {
+      "index": 3,
+      "stepNumber": 3,
+      "kind": "step",
+      "image": "slides/003.webp",
+      "thumb": "thumbs/003.webp",
+      "width": 663,
+      "height": 396,
+      "caption": ""
+    },
+    {
+      "index": 4,
+      "stepNumber": 4,
+      "kind": "step",
+      "image": "slides/004.webp",
+      "thumb": "thumbs/004.webp",
+      "width": 703,
+      "height": 414,
+      "caption": ""
+    },
+    {
+      "index": 5,
+      "stepNumber": 5,
+      "kind": "step",
+      "image": "slides/005.webp",
+      "thumb": "thumbs/005.webp",
+      "width": 409,
+      "height": 269,
+      "caption": ""
+    },
+    {
+      "index": 6,
+      "stepNumber": 6,
+      "kind": "step",
+      "image": "slides/006.webp",
+      "thumb": "thumbs/006.webp",
+      "width": 646,
+      "height": 501,
+      "caption": ""
+    },
+    {
+      "index": 7,
+      "stepNumber": 7,
+      "kind": "step",
+      "image": "slides/007.webp",
+      "thumb": "thumbs/007.webp",
+      "width": 637,
+      "height": 590,
+      "caption": ""
+    },
+    {
+      "index": 8,
+      "stepNumber": 8,
+      "kind": "step",
+      "image": "slides/008.webp",
+      "thumb": "thumbs/008.webp",
+      "width": 660,
+      "height": 804,
+      "caption": ""
+    },
+    {
+      "index": 9,
+      "stepNumber": 9,
+      "kind": "step",
+      "image": "slides/009.webp",
+      "thumb": "thumbs/009.webp",
+      "width": 658,
+      "height": 646,
+      "caption": ""
+    },
+    {
+      "index": 10,
+      "stepNumber": 0,
+      "kind": "program",
+      "image": "slides/010.webp",
+      "thumb": "thumbs/010.webp",
+      "width": 435,
+      "height": 162,
+      "caption": "Sơ đồ lập trình"
+    }
+  ]
+}

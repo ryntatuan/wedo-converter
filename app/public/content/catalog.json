@@ -1,0 +1,132 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-27T21:57:19+07:00",
+  "stats": {
+    "courses": 7,
+    "lessons": 8,
+    "slides": 377,
+    "totalSizeMB": 18.0
+  },
+  "courses": [
+    {
+      "id": "wedo2-0-early-course-12",
+      "title": "Khóa học Nhập môn (Early Course)",
+      "cover": "courses/wedo2-0-early-course-12/conver/cover.webp",
+      "lessonCount": 1,
+      "lessons": [
+        {
+          "id": "conver",
+          "title": "Băng chuyền tự động",
+          "cover": "courses/wedo2-0-early-course-12/conver/cover.webp",
+          "slideCount": 111,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-early-course-12/conver/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "wedo2-0-american-course-22-lessons",
+      "title": "Khóa học Mỹ (WeDo 2.0)",
+      "cover": "courses/wedo2-0-american-course-22-lessons/6/cover.webp",
+      "lessonCount": 1,
+      "lessons": [
+        {
+          "id": "6",
+          "title": "Bài tập lắp ráp 06",
+          "cover": "courses/wedo2-0-american-course-22-lessons/6/cover.webp",
+          "slideCount": 60,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-american-course-22-lessons/6/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "wedo2-0-engineering-and-animals-10-lessons",
+      "title": "Kỹ thuật & Động vật",
+      "cover": "courses/wedo2-0-engineering-and-animals-10-lessons/crocodile/cover.webp",
+      "lessonCount": 1,
+      "lessons": [
+        {
+          "id": "crocodile",
+          "title": "Cá sấu",
+          "cover": "courses/wedo2-0-engineering-and-animals-10-lessons/crocodile/cover.webp",
+          "slideCount": 29,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-engineering-and-animals-10-lessons/crocodile/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "wedo2-0-latest-official-course-24-lessons-including-program",
+      "title": "Khóa học Chính thức mới nhất",
+      "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/1-pata/cover.webp",
+      "lessonCount": 1,
+      "lessons": [
+        {
+          "id": "1-pata",
+          "title": "Bọ Pata Pata",
+          "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/1-pata/cover.webp",
+          "slideCount": 39,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-latest-official-course-24-lessons-including-program/1-pata/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "wedo2-0-nature-engineers-12-lessons",
+      "title": "Kỹ sư Thiên nhiên",
+      "cover": "courses/wedo2-0-nature-engineers-12-lessons/bird/cover.webp",
+      "lessonCount": 1,
+      "lessons": [
+        {
+          "id": "bird",
+          "title": "Chim xây tổ",
+          "cover": "courses/wedo2-0-nature-engineers-12-lessons/bird/cover.webp",
+          "slideCount": 61,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-nature-engineers-12-lessons/bird/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "wedo2-0-phoenix-robot-12-lesson",
+      "title": "Robot Phoenix",
+      "cover": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/cover.webp",
+      "lessonCount": 1,
+      "lessons": [
+        {
+          "id": "ferris-wheel-lesson-7",
+          "title": "Vòng đu quay",
+          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/cover.webp",
+          "slideCount": 62,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "wedo2-0-self-developed-course-13-lessons",
+      "title": "Khóa học Tự phát triển",
+      "cover": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/cover.webp",
+      "lessonCount": 2,
+      "lessons": [
+        {
+          "id": "3b-dinosaur",
+          "title": "Khủng long 3B",
+          "cover": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/cover.webp",
+          "slideCount": 8,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/manifest.json"
+        },
+        {
+          "id": "password-box",
+          "title": "Hộp mật khẩu",
+          "cover": "courses/wedo2-0-self-developed-course-13-lessons/password-box/cover.webp",
+          "slideCount": 7,
+          "hasProgramSlide": true,
+          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/password-box/manifest.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "33-elevator",
+  "courseId": "wedo2-0-48-sections-with-program",
+  "title": "33 Elevator",
+  "sourceFile": "33 Elevator",
+  "splitMode": "images",
+  "needsReview": false,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 1080,
+      "height": 748,
+      "caption": ""
+    },
+    {
+      "index": 2,
+      "stepNumber": 2,
+      "kind": "step",
+      "image": "slides/002.webp",
+      "thumb": "thumbs/002.webp",
+      "width": 1600,
+      "height": 1230,
+      "caption": ""
+    },
+    {
+      "index": 3,
+      "stepNumber": 3,
+      "kind": "step",
+      "image": "slides/003.webp",
+      "thumb": "thumbs/003.webp",
+      "width": 1600,
+      "height": 2082,
+      "caption": ""
+    }
+  ]
+}

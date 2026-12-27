@@ -1,0 +1,20 @@
+{
+  "id": "08-turtle",
+  "courseId": "wedo2-0-48-sections-with-program",
+  "title": "08 Turtle",
+  "sourceFile": "08 Turtle",
+  "splitMode": "images",
+  "needsReview": false,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 1025,
+      "height": 661,
+      "caption": ""
+    }
+  ]
+}

@@ -1,10 +1,17 @@
 name: Build Android APK
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "IMPLEMENTATION_PLAN.*"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
   workflow_dispatch:
     inputs:
       content_zip_url:
-        description: "URL tải file wedo-content.zip (để trống nếu muốn build kèm bài Demo)"
+        description: "(Tùy chọn) URL tải wedo-content.zip để ghi đè dữ liệu bài học"
         required: false
         type: string
         default: ""
@@ -13,14 +20,13 @@ on:
         required: false
         type: string
         default: "1.0.0"
-  push:
-    tags:
-      - "v*"
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -46,13 +52,15 @@ jobs:
         run: |
           mkdir -p app/public/content
           if [ -n "$CONTENT_ZIP_URL" ]; then
-            echo "Downloading lesson pack from $CONTENT_ZIP_URL ..."
+            echo "Downloading override lesson pack from $CONTENT_ZIP_URL ..."
             curl -fL "$CONTENT_ZIP_URL" -o /tmp/wedo-content.zip
             unzip -qo /tmp/wedo-content.zip -d app/public/content
             rm -f /tmp/wedo-content.zip
             test -f app/public/content/catalog.json
-          elif [ ! -f app/public/content/catalog.json ]; then
-            echo "No content_zip_url provided — generating minimal demo content..."
+          elif [ -f app/public/content/catalog.json ]; then
+            echo "Using committed lesson content in app/public/content/."
+          else
+            echo "No content found — generating minimal demo content..."
             python -m pip install --quiet Pillow
             python tools/converter/create_demo_content.py
           fi
@@ -79,15 +87,13 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK artifact
+      - name: Prepare APK outputs
         env:
           VERSION_INPUT: ${{ github.event.inputs.version_name }}
         run: |
           VERSION="${VERSION_INPUT:-1.0.0}"
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            VERSION="${GITHUB_REF#refs/tags/v}"
-          fi
           mkdir -p dist-apk
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk "dist-apk/WeDoBuilder.apk"
           cp app/android/app/build/outputs/apk/debug/app-debug.apk "dist-apk/WeDoBuilder-v${VERSION}-debug.apk"
           ls -lh dist-apk/
 
@@ -95,5 +101,22 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: WeDoBuilder-android-apk
-          path: dist-apk/*.apk
+          path: dist-apk/WeDoBuilder-v*.apk
           retention-days: 30
+
+      - name: Publish latest APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          TAG="apk-latest"
+          NOTES="Bản APK tự động build từ commit ${COMMIT_SHA::7}."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist-apk/WeDoBuilder.apk --clobber
+            gh release edit "$TAG" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" dist-apk/WeDoBuilder.apk \
+              --title "WeDo Builder Android APK (Mới nhất)" \
+              --notes "$NOTES" \
+              --latest
+          fi

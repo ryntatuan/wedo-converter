@@ -6,9 +6,9 @@ node_modules/
 app/node_modules/
 pnpm-lock.yaml
 
-# Build outputs, generated slides & packed content zips
+# Build outputs, dev-only QA report & packed zips
 app/dist/
-app/public/content/
+app/public/content/qa-report.html
 release/
 dist-apk/
 

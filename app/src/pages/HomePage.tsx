@@ -4,6 +4,7 @@ import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from '../type
 import { countTotalStars, getCourseCompletion, progressKey } from '../services/progressStore';
 import { CourseCard } from '../components/CourseCard';
 import { LessonCard } from '../components/LessonCard';
+import { ApkDownloadSection } from '../components/ApkDownloadSection';
 
 interface HomePageProps {
   catalog: Catalog;
@@ -123,6 +124,8 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
                 );
               })}
             </div>
+
+            <ApkDownloadSection />
           </>
         )}
       </main>

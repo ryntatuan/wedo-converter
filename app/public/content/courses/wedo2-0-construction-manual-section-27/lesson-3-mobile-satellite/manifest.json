@@ -1,0 +1,200 @@
+{
+  "id": "lesson-3-mobile-satellite",
+  "courseId": "wedo2-0-construction-manual-section-27",
+  "title": "Lesson 3 Mobile Satellite",
+  "sourceFile": "Lesson 3 Mobile Satellite.pdf",
+  "splitMode": "single",
+  "needsReview": false,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 0,
+      "kind": "cover",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 1600,
+      "height": 1099,
+      "caption": ""
+    },
+    {
+      "index": 2,
+      "stepNumber": 0,
+      "kind": "intro",
+      "image": "slides/002.webp",
+      "thumb": "thumbs/002.webp",
+      "width": 1600,
+      "height": 1099,
+      "caption": ""
+    },
+    {
+      "index": 3,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/003.webp",
+      "thumb": "thumbs/003.webp",
+      "width": 1279,
+      "height": 797,
+      "caption": ""
+    },
+    {
+      "index": 4,
+      "stepNumber": 2,
+      "kind": "step",
+      "image": "slides/004.webp",
+      "thumb": "thumbs/004.webp",
+      "width": 1278,
+      "height": 806,
+      "caption": ""
+    },
+    {
+      "index": 5,
+      "stepNumber": 3,
+      "kind": "step",
+      "image": "slides/005.webp",
+      "thumb": "thumbs/005.webp",
+      "width": 1279,
+      "height": 861,
+      "caption": ""
+    },
+    {
+      "index": 6,
+      "stepNumber": 4,
+      "kind": "step",
+      "image": "slides/006.webp",
+      "thumb": "thumbs/006.webp",
+      "width": 1549,
+      "height": 881,
+      "caption": ""
+    },
+    {
+      "index": 7,
+      "stepNumber": 5,
+      "kind": "step",
+      "image": "slides/007.webp",
+      "thumb": "thumbs/007.webp",
+      "width": 1547,
+      "height": 876,
+      "caption": ""
+    },
+    {
+      "index": 8,
+      "stepNumber": 6,
+      "kind": "step",
+      "image": "slides/008.webp",
+      "thumb": "thumbs/008.webp",
+      "width": 1546,
+      "height": 876,
+      "caption": ""
+    },
+    {
+      "index": 9,
+      "stepNumber": 7,
+      "kind": "step",
+      "image": "slides/009.webp",
+      "thumb": "thumbs/009.webp",
+      "width": 1550,
+      "height": 881,
+      "caption": ""
+    },
+    {
+      "index": 10,
+      "stepNumber": 8,
+      "kind": "step",
+      "image": "slides/010.webp",
+      "thumb": "thumbs/010.webp",
+      "width": 1550,
+      "height": 881,
+      "caption": ""
+    },
+    {
+      "index": 11,
+      "stepNumber": 9,
+      "kind": "step",
+      "image": "slides/011.webp",
+      "thumb": "thumbs/011.webp",
+      "width": 1550,
+      "height": 881,
+      "caption": ""
+    },
+    {
+      "index": 12,
+      "stepNumber": 10,
+      "kind": "step",
+      "image": "slides/012.webp",
+      "thumb": "thumbs/012.webp",
+      "width": 912,
+      "height": 644,
+      "caption": ""
+    },
+    {
+      "index": 13,
+      "stepNumber": 11,
+      "kind": "step",
+      "image": "slides/013.webp",
+      "thumb": "thumbs/013.webp",
+      "width": 912,
+      "height": 644,
+      "caption": ""
+    },
+    {
+      "index": 14,
+      "stepNumber": 12,
+      "kind": "step",
+      "image": "slides/014.webp",
+      "thumb": "thumbs/014.webp",
+      "width": 911,
+      "height": 644,
+      "caption": ""
+    },
+    {
+      "index": 15,
+      "stepNumber": 13,
+      "kind": "step",
+      "image": "slides/015.webp",
+      "thumb": "thumbs/015.webp",
+      "width": 946,
+      "height": 646,
+      "caption": ""
+    },
+    {
+      "index": 16,
+      "stepNumber": 14,
+      "kind": "step",
+      "image": "slides/016.webp",
+      "thumb": "thumbs/016.webp",
+      "width": 946,
+      "height": 646,
+      "caption": ""
+    },
+    {
+      "index": 17,
+      "stepNumber": 15,
+      "kind": "step",
+      "image": "slides/017.webp",
+      "thumb": "thumbs/017.webp",
+      "width": 1600,
+      "height": 801,
+      "caption": ""
+    },
+    {
+      "index": 18,
+      "stepNumber": 16,
+      "kind": "step",
+      "image": "slides/018.webp",
+      "thumb": "thumbs/018.webp",
+      "width": 1550,
+      "height": 881,
+      "caption": ""
+    },
+    {
+      "index": 19,
+      "stepNumber": 17,
+      "kind": "step",
+      "image": "slides/019.webp",
+      "thumb": "thumbs/019.webp",
+      "width": 1600,
+      "height": 911,
+      "caption": ""
+    }
+  ]
+}
