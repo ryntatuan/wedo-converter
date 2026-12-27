@@ -1,0 +1,224 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { CourseSummary, LessonManifest, LessonSummary } from '../types/content';
+import { fetchLessonManifest } from '../services/contentService';
+import { getLessonProgress, saveLessonProgress } from '../services/progressStore';
+import { isMuted, playCelebration, playStepClick, setMuted } from '../services/soundService';
+import { SlideStage } from '../components/SlideStage';
+import {
+  PlayerBottomBar,
+  PlayerNavArrows,
+  PlayerTopBar,
+  ThumbnailDrawer,
+} from '../components/StepControls';
+import { CelebrationModal } from '../components/CelebrationModal';
+
+interface PlayerPageProps {
+  course: CourseSummary;
+  lesson: LessonSummary;
+  onBack: () => void;
+  onProgressUpdated: () => void;
+}
+
+export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: PlayerPageProps) {
+  const [manifest, setManifest] = useState<LessonManifest | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [showCelebration, setShowCelebration] = useState(false);
+  const [muted, setMutedState] = useState(() => isMuted());
+  const [zoomScale, setZoomScale] = useState(1);
+  const [resetSignal, setResetSignal] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setError(null);
+    setManifest(null);
+    setShowCelebration(false);
+    setDrawerOpen(false);
+
+    fetchLessonManifest(lesson.manifest)
+      .then((data) => {
+        if (!active) return;
+        setManifest(data);
+        const saved = getLessonProgress(course.id, lesson.id);
+        if (saved && saved.currentIndex >= 0 && saved.currentIndex < data.slides.length) {
+          setCurrentIndex(saved.currentIndex);
+        } else {
+          setCurrentIndex(0);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        setError(err instanceof Error ? err.message : 'Lỗi tải bài học');
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [course.id, lesson.id, lesson.manifest]);
+
+  const slides = manifest?.slides ?? [];
+  const total = slides.length;
+  const currentSlide = slides[currentIndex];
+
+  const firstProgramIndex = useMemo(
+    () => slides.findIndex((s) => s.kind === 'program'),
+    [slides],
+  );
+
+  const goToIndex = useCallback(
+    (idx: number, playSound = true) => {
+      if (total === 0) return;
+      const clamped = Math.max(0, Math.min(total - 1, idx));
+      if (clamped !== currentIndex && playSound) {
+        playStepClick(clamped > currentIndex);
+      }
+      setCurrentIndex(clamped);
+      saveLessonProgress(course.id, lesson.id, { currentIndex: clamped });
+      onProgressUpdated();
+    },
+    [course.id, lesson.id, currentIndex, total, onProgressUpdated],
+  );
+
+  const handleNext = useCallback(() => {
+    if (total === 0) return;
+    if (currentIndex >= total - 1) {
+      saveLessonProgress(course.id, lesson.id, {
+        currentIndex: total - 1,
+        completed: true,
+        stars: 1,
+      });
+      onProgressUpdated();
+      playCelebration();
+      setShowCelebration(true);
+      return;
+    }
+    goToIndex(currentIndex + 1, true);
+  }, [total, currentIndex, course.id, lesson.id, goToIndex, onProgressUpdated]);
+
+  const handlePrev = useCallback(() => {
+    if (currentIndex <= 0) return;
+    goToIndex(currentIndex - 1, true);
+  }, [currentIndex, goToIndex]);
+
+  // Keyboard shortcuts for desktop/tablet keyboards
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (showCelebration) {
+        if (e.key === 'Escape') setShowCelebration(false);
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handlePrev();
+      } else if (e.key === 'Escape') {
+        if (drawerOpen) setDrawerOpen(false);
+        else if (zoomScale > 1.02) setResetSignal((n) => n + 1);
+        else onBack();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleNext, handlePrev, drawerOpen, zoomScale, showCelebration, onBack]);
+
+  const handleToggleMuted = () => {
+    const next = !muted;
+    setMuted(next);
+    setMutedState(next);
+  };
+
+  if (error) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center p-6 text-center bg-[#f4f7fb]">
+        <p className="text-lg font-extrabold text-red-600 mb-3">Ôi! Không mở được bài học</p>
+        <p className="text-sm text-slate-600 mb-6">{error}</p>
+        <button
+          type="button"
+          onClick={onBack}
+          className="h-12 px-6 rounded-2xl bg-[#006cb7] text-white font-extrabold cursor-pointer"
+        >
+          Quay lại danh sách
+        </button>
+      </div>
+    );
+  }
+
+  if (!manifest || !currentSlide) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center bg-[#f4f7fb] gap-3">
+        <div className="w-12 h-12 rounded-full border-4 border-[#006cb7]/25 border-t-[#006cb7] animate-spin" />
+        <p className="text-sm font-bold text-slate-600">Đang mở hướng dẫn lắp ráp...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-full w-full flex flex-col bg-white overflow-hidden">
+      <PlayerTopBar
+        title={manifest.title}
+        slide={currentSlide}
+        muted={muted}
+        onBack={onBack}
+        onToggleMuted={handleToggleMuted}
+        onToggleDrawer={() => setDrawerOpen((v) => !v)}
+      />
+
+      <main className="relative flex-1 min-h-0 w-full">
+        <SlideStage
+          courseId={course.id}
+          lessonId={lesson.id}
+          slides={slides}
+          currentIndex={currentIndex}
+          onNext={handleNext}
+          onPrev={handlePrev}
+          onScaleChange={setZoomScale}
+          resetSignal={resetSignal}
+        />
+
+        <PlayerNavArrows
+          canPrev={currentIndex > 0}
+          isLast={currentIndex >= total - 1}
+          onPrev={handlePrev}
+          onNext={handleNext}
+        />
+      </main>
+
+      <PlayerBottomBar
+        currentIndex={currentIndex}
+        total={total}
+        onOpenDrawer={() => setDrawerOpen(true)}
+      />
+
+      <ThumbnailDrawer
+        open={drawerOpen}
+        courseId={course.id}
+        lessonId={lesson.id}
+        slides={slides}
+        currentIndex={currentIndex}
+        onSelect={(idx) => goToIndex(idx, true)}
+        onClose={() => setDrawerOpen(false)}
+      />
+
+      <CelebrationModal
+        open={showCelebration}
+        lessonTitle={manifest.title}
+        hasProgramSlide={firstProgramIndex >= 0}
+        onViewProgram={() => {
+          setShowCelebration(false);
+          if (firstProgramIndex >= 0) goToIndex(firstProgramIndex, true);
+        }}
+        onRestart={() => {
+          setShowCelebration(false);
+          goToIndex(0, true);
+        }}
+        onGoHome={() => {
+          setShowCelebration(false);
+          onBack();
+        }}
+      />
+    </div>
+  );
+}

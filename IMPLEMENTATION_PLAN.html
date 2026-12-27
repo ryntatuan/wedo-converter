@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Implementation Plan — WeDoConverter (CLI + Web + Android APK)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --lego-blue: #006cb7;
+      --lego-blue-dark: #00528c;
+      --lego-blue-soft: #e0f0fb;
+      --lego-yellow: #f59e0b;
+      --lego-yellow-soft: #fef3c7;
+      --lego-green: #16a34a;
+      --lego-green-soft: #dcfce7;
+      --lego-red: #dc2626;
+      --lego-red-soft: #fee2e2;
+      --lego-purple: #7c3aed;
+      --lego-purple-soft: #ede9fe;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --sidebar-w: 272px;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--lego-blue), #0284c7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 108, 183, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toc-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .toc a.active {
+      background: var(--lego-blue-soft);
+      color: var(--lego-blue-dark);
+      font-weight: 700;
+    }
+
+    .toc-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .toc a.active .toc-num {
+      background: var(--lego-blue);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--surface-soft);
+      border-color: var(--lego-blue);
+      color: var(--lego-blue);
+    }
+
+    .meta-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Mobile top bar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-menu {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Main content */
+    .main {
+      padding: 36px 44px 72px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #005c9e 0%, #006cb7 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .badge-hero {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .badge-blue { background: var(--lego-blue-soft); color: var(--lego-blue-dark); }
+    .badge-yellow { background: var(--lego-yellow-soft); color: #92400e; }
+    .badge-green { background: var(--lego-green-soft); color: #166534; }
+    .badge-red { background: var(--lego-red-soft); color: #991b1b; }
+    .badge-purple { background: var(--lego-purple-soft); color: #5b21b6; }
+    .badge-slate { background: var(--surface-soft); color: var(--text-secondary); }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 780px;
+      font-size: 15.5px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 14px 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* Callout */
+    .callout {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0c4a6e;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .callout-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--lego-blue);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 14.5px;
+    }
+
+    .callout strong {
+      color: #082f49;
+    }
+
+    .callout-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #78350f;
+    }
+
+    .callout-warn .callout-icon {
+      background: var(--lego-yellow);
+      color: #fff;
+    }
+
+    /* Sections */
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--lego-blue-soft);
+      color: var(--lego-blue-dark);
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h4 {
+      margin: 14px 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--lego-blue-dark);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    /* Inline code */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--surface-soft);
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    /* Code block with Copy */
+    .code-wrap {
+      position: relative;
+      margin: 12px 0 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid #1e293b;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .btn-copy {
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--lego-blue);
+      border-color: var(--lego-blue);
+      color: #fff;
+    }
+
+    .btn-copy.copied {
+      background: var(--lego-green);
+      border-color: var(--lego-green);
+      color: #fff;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--code-text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    /* Architecture Diagram (Pure SVG) */
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin: 12px 0 22px;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+    }
+
+    /* Two-column / Info cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 12px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .subcard {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .subcard-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Env pills */
+    .env-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .env-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .env-item.ready {
+      border-left: 4px solid var(--lego-green);
+    }
+
+    .env-item.missing {
+      border-left: 4px solid var(--lego-yellow);
+      background: #fffdf5;
+    }
+
+    /* Roadmap Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .phase-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .phase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-head.p1 { background: var(--lego-blue-soft); border-bottom-color: #bae6fd; }
+    .phase-head.p2 { background: var(--lego-purple-soft); border-bottom-color: #ddd6fe; }
+    .phase-head.p3 { background: var(--lego-yellow-soft); border-bottom-color: #fde68a; }
+    .phase-head.p4 { background: var(--lego-green-soft); border-bottom-color: #bbf7d0; }
+
+    .phase-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .phase-body {
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+
+    .phase-col-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .phase-body ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+    }
+
+    /* Decision Cards (Section 7) */
+    .decision-group {
+      margin-bottom: 20px;
+    }
+
+    .decision-label {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-card {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .option-card.recommended {
+      border-color: var(--lego-blue);
+      background: #f5fbff;
+    }
+
+    .option-card.selected {
+      border-color: var(--lego-green);
+      background: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .option-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .option-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .summary-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .summary-text {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .summary-text strong {
+      color: #fde047;
+    }
+
+    /* Footer */
+    .doc-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow-md);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.4);
+        z-index: 50;
+      }
+
+      .backdrop.show {
+        display: block;
+      }
+
+      .main {
+        padding: 20px 16px 48px;
+      }
+
+      .kpi-grid,
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-2,
+      .env-list,
+      .phase-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 24px 20px;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      section.card-section {
+        padding: 20px 18px;
+      }
+      .kpi-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        font-size: 12px;
+      }
+      .sidebar,
+      .mobile-bar,
+      .backdrop,
+      .btn-copy,
+      .btn-print,
+      .summary-bar {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+      }
+      .main {
+        padding: 0;
+        max-width: 100%;
+      }
+      .hero {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      section.card-section,
+      .phase-card,
+      .callout {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .code-wrap {
+        break-inside: avoid;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .badge,
+      .phase-head,
+      .sec-num,
+      .callout-icon {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <strong>WeDoConverter — Plan</strong>
+    <button class="btn-menu" id="btnMenu" type="button">☰ Mục lục</button>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">W2</div>
+        <div>
+          <div class="brand-title">WeDoConverter</div>
+          <div class="brand-sub">Implementation Plan v1.0</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="toc-label">Mục lục tài liệu</div>
+        <ul class="toc" id="toc">
+          <li><a href="#sec-1" class="active"><span class="toc-num">1</span>Tổng quan &amp; Kiến trúc</a></li>
+          <li><a href="#sec-2"><span class="toc-num">2</span>Khảo sát Docs &amp; Môi trường</a></li>
+          <li><a href="#sec-3"><span class="toc-num">3</span>Cấu trúc Monorepo</a></li>
+          <li><a href="#sec-4"><span class="toc-num">4</span>Thiết kế chi tiết phân hệ</a></li>
+          <li><a href="#sec-5"><span class="toc-num">5</span>Rủi ro &amp; Phòng ngừa</a></li>
+          <li><a href="#sec-6"><span class="toc-num">6</span>Lộ trình 4 Giai đoạn</a></li>
+          <li><a href="#sec-7"><span class="toc-num">7</span>Chốt phạm vi MVP</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-print" type="button" onclick="window.print()">🖨 In / Xuất PDF</button>
+        <div class="meta-note">100% Offline HTML · Không cần CDN</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Hero Header -->
+      <header class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-hero">Python CLI</span>
+          <span class="badge badge-hero">PyMuPDF · Pillow · NumPy</span>
+          <span class="badge badge-hero">React · TypeScript · Vite</span>
+          <span class="badge badge-hero">Capacitor Android APK</span>
+        </div>
+        <h1>Implementation Plan — WeDoConverter</h1>
+        <p>
+          Hệ thống chuyển đổi tự động tài liệu hướng dẫn LEGO WeDo 2.0 (PDF / bộ ảnh) từ thư mục <code>Docs/</code> thành
+          bộ slide chuẩn từng bước giống ứng dụng WeDo 2.0 gốc, đóng gói chạy mượt trên <strong>Web App</strong> và
+          <strong>Tablet Android (APK 100% Offline)</strong>.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-val">13 khóa</div>
+            <div class="kpi-label">Cấu trúc trong Docs/Wedo 2.0 (~2.0 GB)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">55 PDF</div>
+            <div class="kpi-label">Tổng 2,759 trang · 0 lỗi đọc</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">154 + 30</div>
+            <div class="kpi-label">154 ảnh bước · 30 video (~1.1 GB)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">~160–220 MB</div>
+            <div class="kpi-label">Dung lượng WebP ước tính (55 PDF)</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Core Principle Callout -->
+      <div class="callout">
+        <div class="callout-icon">!</div>
+        <p>
+          <strong>Nguyên tắc kiến trúc cốt lõi (Build-time CLI → Static App):</strong>
+          Toàn bộ việc đọc PDF, phân tích bố cục, tách bước, che QR/watermark và nén ảnh được thực hiện
+          <strong>ở máy tính thông qua 1 câu lệnh CLI duy nhất</strong> đọc từ thư mục đầu vào <code>Docs/</code> (hoặc đường dẫn chỉ định qua <code>--input &lt;folder&gt;</code>).
+          Ứng dụng dành cho trẻ em (Web App + Android APK) <strong>không parse PDF ở client</strong> — chỉ nạp tài nguyên tĩnh đã tối ưu
+          (<code>WebP + catalog.json + manifest.json</code>) giúp mở tức thì, không tràn RAM tablet và chạy 100% offline.
+        </p>
+      </div>
+
+      <!-- Section 1 -->
+      <section class="card-section" id="sec-1">
+        <div class="section-head">
+          <span class="sec-num">1</span>
+          <h2>Tổng quan kiến trúc &amp; Luồng vận hành 1 câu lệnh</h2>
+        </div>
+
+        <div class="diagram-box" aria-label="Sơ đồ luồng kiến trúc WeDoConverter">
+          <svg viewBox="0 0 980 230" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#006cb7" />
+              </marker>
+              <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+              </marker>
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+              </marker>
+            </defs>
+
+            <!-- Node A: Input Folder -->
+            <rect x="14" y="65" width="160" height="100" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+            <rect x="14" y="65" width="160" height="28" rx="14" fill="#475569" />
+            <rect x="14" y="79" width="160" height="14" fill="#475569" />
+            <text x="94" y="84" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Segoe UI, sans-serif">INPUT FOLDER</text>
+            <text x="94" y="114" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">Docs/Wedo 2.0</text>
+            <text x="94" y="133" text-anchor="middle" fill="#64748b" font-size="11" font-family="Segoe UI, sans-serif">hoặc --input path</text>
+            <text x="94" y="150" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Segoe UI, sans-serif">(55 PDF · 154 Ảnh)</text>
+
+            <!-- Arrow A -> B -->
+            <line x1="174" y1="115" x2="206" y2="115" stroke="#006cb7" stroke-width="2.5" marker-end="url(#arrow)" />
+
+            <!-- Node B: Python CLI -->
+            <rect x="210" y="50" width="186" height="130" rx="14" fill="#e0f0fb" stroke="#006cb7" stroke-width="2.2" />
+            <rect x="210" y="50" width="186" height="30" rx="14" fill="#006cb7" />
+            <rect x="210" y="66" width="186" height="14" fill="#006cb7" />
+            <text x="303" y="70" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Segoe UI, sans-serif">CLI GENERATOR</text>
+            <text x="303" y="102" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="Segoe UI, sans-serif">Python Pipeline</text>
+            <text x="303" y="121" text-anchor="middle" fill="#334155" font-size="11" font-family="Segoe UI, sans-serif">PyMuPDF + Pillow + NumPy</text>
+            <text x="303" y="141" text-anchor="middle" fill="#475569" font-size="10.5" font-family="Segoe UI, sans-serif">• Auto-split A / B / C / D</text>
+            <text x="303" y="157" text-anchor="middle" fill="#475569" font-size="10.5" font-family="Segoe UI, sans-serif">• Che QR · Nén WebP · Cache</text>
+            <text x="303" y="172" text-anchor="middle" fill="#00528c" font-size="10" font-weight="700" font-family="Consolas, monospace">converter.config.json</text>
+
+            <!-- Arrow B -> C -->
+            <line x1="396" y1="115" x2="428" y2="115" stroke="#006cb7" stroke-width="2.5" marker-end="url(#arrow)" />
+
+            <!-- Node C: Static Assets -->
+            <rect x="432" y="50" width="194" height="130" rx="14" fill="#f8fafc" stroke="#7c3aed" stroke-width="2" />
+            <rect x="432" y="50" width="194" height="30" rx="14" fill="#7c3aed" />
+            <rect x="432" y="66" width="194" height="14" fill="#7c3aed" />
+            <text x="529" y="70" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Segoe UI, sans-serif">GENERATED CONTENT</text>
+            <text x="529" y="100" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="Consolas, monospace">app/public/content/</text>
+            <text x="529" y="120" text-anchor="middle" fill="#334155" font-size="10.8" font-family="Consolas, monospace">• catalog.json</text>
+            <text x="529" y="137" text-anchor="middle" fill="#334155" font-size="10.8" font-family="Consolas, monospace">• manifest.json</text>
+            <text x="529" y="154" text-anchor="middle" fill="#334155" font-size="10.8" font-family="Consolas, monospace">• slides/ &amp; thumbs/*.webp</text>
+            <text x="529" y="171" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="700" font-family="Consolas, monospace">• qa-report.html (dev)</text>
+
+            <!-- Arrow C -> D -->
+            <line x1="626" y1="115" x2="658" y2="115" stroke="#006cb7" stroke-width="2.5" marker-end="url(#arrow)" />
+
+            <!-- Node D: Web App Build -->
+            <rect x="662" y="65" width="142" height="100" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <rect x="662" y="65" width="142" height="28" rx="14" fill="#0284c7" />
+            <rect x="662" y="79" width="142" height="14" fill="#0284c7" />
+            <text x="733" y="84" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif">WEB BUILD</text>
+            <text x="733" y="114" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="Segoe UI, sans-serif">React + Vite</text>
+            <text x="733" y="132" text-anchor="middle" fill="#475569" font-size="11" font-family="Segoe UI, sans-serif">TypeScript · Tailwind</text>
+            <text x="733" y="150" text-anchor="middle" fill="#0284c7" font-size="11" font-weight="700" font-family="Consolas, monospace">app/dist/</text>
+
+            <!-- Fork Arrows D -> E & F -->
+            <path d="M 804 95 C 824 95, 824 55, 840 55" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+            <path d="M 804 135 C 824 135, 824 175, 840 175" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+
+            <!-- Node E: Web Deploy -->
+            <rect x="844" y="16" width="124" height="78" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+            <text x="906" y="42" text-anchor="middle" fill="#166534" font-size="12" font-weight="800" font-family="Segoe UI, sans-serif">Web App</text>
+            <text x="906" y="60" text-anchor="middle" fill="#14532d" font-size="10.5" font-family="Segoe UI, sans-serif">Static Hosting</text>
+            <text x="906" y="76" text-anchor="middle" fill="#14532d" font-size="10.5" font-family="Segoe UI, sans-serif">hoặc mạng LAN</text>
+
+            <!-- Node F: Android APK -->
+            <rect x="844" y="136" width="124" height="78" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="906" y="162" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800" font-family="Segoe UI, sans-serif">Android APK</text>
+            <text x="906" y="180" text-anchor="middle" fill="#78350f" font-size="10.5" font-family="Segoe UI, sans-serif">Capacitor + Gradle</text>
+            <text x="906" y="196" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif">100% Offline</text>
+          </svg>
+        </div>
+
+        <h3>Bộ câu lệnh vận hành đích</h3>
+        <p>Toàn bộ pipeline được gói thành script ngắn gọn trong <code>package.json</code> ở thư mục gốc:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mục đích</th>
+                <th>Câu lệnh</th>
+                <th>Chức năng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Sinh bài học (toàn bộ)</strong></td>
+                <td><code>pnpm generate</code></td>
+                <td>Quét <code>Docs/Wedo 2.0</code>, nhận diện bố cục, tách bước, che QR, nén WebP, sinh <code>catalog.json</code>, <code>manifest.json</code> và <code>qa-report.html</code>. Hỗ trợ <strong>incremental cache</strong> (bỏ qua file chưa đổi).</td>
+              </tr>
+              <tr>
+                <td><strong>1b. Sinh theo profile / khóa</strong></td>
+                <td><code>pnpm generate -- --profile sample</code></td>
+                <td>Chỉ chuyển đổi tập bài mẫu hoặc khóa chỉ định (<code>--course "Early Course"</code> / <code>--input &lt;folder&gt;</code>) để test nhanh và kiểm soát dung lượng APK.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Chạy thử Web App</strong></td>
+                <td><code>pnpm dev</code></td>
+                <td>Mở Web App trên trình duyệt máy tính hoặc tablet cùng mạng LAN để kiểm tra giao diện &amp; thao tác.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Build Web App tĩnh</strong></td>
+                <td><code>pnpm build</code></td>
+                <td>Build toàn bộ Web App kèm dữ liệu <code>content/</code> vào <code>app/dist/</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Đóng gói Android APK</strong></td>
+                <td><code>pnpm build:apk</code></td>
+                <td>Tự động chạy <code>build</code> → <code>cap sync android</code> → build file <code>.apk</code> (local Gradle hoặc GitHub Actions).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Trọn gói 1 lệnh (PDF → APK)</strong></td>
+                <td><code>pnpm release:apk</code></td>
+                <td>Chạy nối tiếp <code>generate</code> → <code>build</code> → <code>build:apk</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="card-section" id="sec-2">
+        <div class="section-head">
+          <span class="sec-num">2</span>
+          <h2>Hiện trạng dữ liệu thực tế Docs/Wedo 2.0 &amp; Môi trường máy</h2>
+        </div>
+
+        <h3>2.1. Thống kê tập dữ liệu đầu vào</h3>
+        <ul>
+          <li><strong>Quy mô tổng thể:</strong> <strong>13 thư mục khóa học</strong>, tổng dung lượng <strong>~2.0 GB</strong>.</li>
+          <li><strong>55 file <code>.pdf</code></strong> — tổng <strong>2,759 trang</strong>, <strong>0 file lỗi</strong> khi mở kiểm tra bằng <code>PyMuPDF</code>.</li>
+          <li><strong>154 file ảnh</strong> (142 <code>.jpg</code>, 12 <code>.png</code>) — các khóa dạng thư mục ảnh từng bước (như <code>02-wedo2.0 ppt 45 sections</code>, <code>wedo2.0_Self-developed course - 13 lessons</code>).</li>
+          <li><strong>30 video</strong> (29 <code>.mp4</code>, 1 <code>.avi</code>, tập trung ở <code>wedo2.0 48 sections (with program)</code> với dung lượng <strong>~1.1 GB</strong>).</li>
+          <li><strong>21 file <code>.lxf</code></strong> (LEGO Digital Designer) cùng tài liệu phụ (<code>.doc</code>, <code>.docx</code>, <code>.wav</code>, <code>.rar</code>).</li>
+        </ul>
+
+        <h3>2.2. Các file PDF dài nhất (cần tối ưu RAM &amp; lazy-load)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">Số trang</th>
+                <th>Tên file</th>
+                <th>Khóa học</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="center"><span class="badge badge-red">152</span></td><td><code>Meganeura - Page 152.pdf</code></td><td><code>wedo2.0_Dinosaur Series-12 Lessons</code></td></tr>
+              <tr><td class="center"><span class="badge badge-red">142</span></td><td><code>Parasaurolophus - Page 142.pdf</code></td><td><code>wedo2.0_Dinosaur Series-12 Lessons</code></td></tr>
+              <tr><td class="center"><span class="badge badge-red">142</span></td><td><code>20. Parasaurolophus.pdf</code></td><td><code>wedo2.0_Advanced Course - 100 Lessons</code></td></tr>
+              <tr><td class="center"><span class="badge badge-red">141</span></td><td><code>无齿翼龙.pdf</code></td><td><code>wedo2.0_Advanced Course - 100 Lessons</code> (<code>71. Pteranodon</code>)</td></tr>
+              <tr><td class="center"><span class="badge badge-yellow">135</span></td><td><code>Stegosaurus - Page 135.pdf</code></td><td><code>wedo2.0_Dinosaur Series-12 Lessons</code></td></tr>
+              <tr><td class="center"><span class="badge badge-yellow">134</span></td><td><code>Plesiosaur - Page 134.pdf</code></td><td><code>wedo2.0_Dinosaur Series-12 Lessons</code></td></tr>
+              <tr><td class="center"><span class="badge badge-yellow">126</span></td><td><code>T-Rex.pdf</code></td><td><code>wedo2.0_Advanced Course - 100 Lessons</code></td></tr>
+              <tr><td class="center"><span class="badge badge-blue">111</span></td><td><code>conver.pdf</code></td><td><code>Wedo2.0 Early Course 12</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.3. Bốn kiểu bố cục PDF thực tế đã xác nhận</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">Kiểu</th>
+                <th>Mô tả bố cục</th>
+                <th>File đại diện trong Docs/</th>
+                <th>Chiến lược xử lý</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><span class="badge badge-blue">A</span></td>
+                <td><strong>1 bước / trang</strong> (có bìa ở đầu)</td>
+                <td><code>conver.pdf</code>, <code>Crocodile.pdf</code></td>
+                <td>Giữ nguyên 1 trang = 1 slide, auto-trim viền trắng.</td>
+              </tr>
+              <tr>
+                <td class="center"><span class="badge badge-purple">B</span></td>
+                <td><strong>2 bước / trang xếp dọc</strong> (trên–dưới)</td>
+                <td><code>American Course/6.pdf</code>, <code>Ferris Wheel Lesson 7.pdf</code></td>
+                <td>Tìm dải trắng ngang giữa 2 bước và cắt thành 2 slide riêng biệt.</td>
+              </tr>
+              <tr>
+                <td class="center"><span class="badge badge-yellow">C</span></td>
+                <td><strong>2 cột lưới (4–7 bước/trang) + callout</strong></td>
+                <td><code>#1-pata.pdf</code></td>
+                <td>Chia 2 cột theo đường kẻ dọc giữa trang, sau đó tách từng bước theo khoảng trắng ngang trong từng cột.</td>
+              </tr>
+              <tr>
+                <td class="center"><span class="badge badge-green">D</span></td>
+                <td><strong>Slide bài giảng hỗn hợp</strong> (kiến thức + lắp ráp + cột QR)</td>
+                <td><code>bird.pdf</code></td>
+                <td>Gắn nhãn <code>intro</code> cho slide kiến thức, <code>step</code> cho bước lắp ráp; che vùng QR/cột quảng cáo cố định.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-icon">!</div>
+          <div>
+            <strong>Các vấn đề dữ liệu thực tế phải chặn ngay từ đầu:</strong>
+            <ul style="margin:6px 0 0; padding-left:18px; color:#78350f;">
+              <li>Tên file chứa dấu <code>#</code> (<code>#1-pata.pdf</code>) — WebView hiểu là URL fragment gây lỗi 404.</li>
+              <li>Tên thư mục chứa ký tự ẩn <strong>zero-width space <code>U+200B</code></strong> (<code>Speed &#8203;&#8203;controllable rotating flying chair</code>).</li>
+              <li>Tên file/thư mục tiếng Trung: <code>程序图.JPG</code>, <code>无齿翼龙.pdf</code>.</li>
+              <li>QR code / watermark lặp lại cố định ở góc (<code>legogbc.com</code>, QR WeChat góc phải trên / trái dưới / cột phải).</li>
+              <li>Video <code>.mp4</code> nặng ~1.1 GB không được phép đóng gói mặc định vào APK.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>2.4. Môi trường máy hiện tại</h3>
+        <div class="env-list">
+          <div class="env-item ready">
+            <div style="margin-bottom:6px;"><span class="badge badge-green">✓ Đã sẵn sàng</span></div>
+            <div style="font-size:13.8px; color:var(--text-secondary);">
+              <strong>Node.js</strong> <code>v24.22.2</code> · <strong>pnpm</strong> <code>10.34.9</code> · <strong>Python</strong> <code>3.12.10</code><br />
+              Thư viện Python: <code>PyMuPDF</code> (<code>import pymupdf</code> — không dùng <code>fitz</code> cũ), <code>Pillow</code>, <code>numpy</code>, <code>pdfplumber</code>.
+            </div>
+          </div>
+          <div class="env-item missing">
+            <div style="margin-bottom:6px;"><span class="badge badge-yellow">! Chưa cài đặt</span></div>
+            <div style="font-size:13.8px; color:var(--text-secondary);">
+              <strong>JDK (javac)</strong> và <strong>Android SDK</strong> (<code>ANDROID_HOME</code>, <code>ANDROID_SDK_ROOT</code>, <code>JAVA_HOME</code> đều trống).<br />
+              Chưa có <code>cv2</code>/<code>pypdf</code> (nhưng <code>PyMuPDF + NumPy + Pillow</code> đã đủ mạnh &amp; nhẹ).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="card-section" id="sec-3">
+        <div class="section-head">
+          <span class="sec-num">3</span>
+          <h2>Cấu trúc thư mục dự án (Monorepo)</h2>
+        </div>
+        <p>Tách bạch rõ 3 tầng: <strong>Dữ liệu gốc</strong> (<code>Docs/</code> chỉ đọc), <strong>Công cụ xử lý build-time</strong> (<code>tools/converter/</code>), và <strong>Ứng dụng cho trẻ</strong> (<code>app/</code>).</p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>Directory Tree — 14.WeDoConverter/</span>
+            <button class="btn-copy" type="button" data-copy>Copy</button>
+          </div>
+          <pre>14.WeDoConverter/
+├── Docs/                                   # [INPUT MẶC ĐỊNH] Tài liệu gốc (chỉ đọc, không sửa đổi)
+├── config/
+│   ├── converter.config.json               # Cấu hình chung: inputDir, outputDir, profiles, WebP quality, split defaults
+│   └── overrides/
+│       ├── default-masks.json              # Preset tọa độ che QR/watermark theo nguồn/khóa học
+│       └── lesson-overrides.json           # Ghi đè splitMode, tọa độ crop, ẩn trang thừa, đặt tên tiếng Việt
+├── tools/
+│   └── converter/                          # Pipeline Python CLI (chạy ở máy tính)
+│       ├── cli.py                          # Entry point: parse CLI args, chạy profile, quản lý incremental cache
+│       ├── scanner.py                      # Quét Docs, chuẩn hóa ASCII slug, phân loại PDF/Image/Video/Program
+│       ├── layout_detector.py              # Phân loại bố cục từng trang PDF (Kiểu A / B / C / D) + confidence
+│       ├── splitter.py                     # Cắt bước: single, split-2-rows, split-2-cols, custom boxes
+│       ├── masker.py                       # Che QR/watermark theo vùng chuẩn hóa [x1, y1, x2, y2]
+│       ├── image_processor.py              # Render PyMuPDF → trim viền trắng + padding 4% → nén WebP + Thumbnail
+│       ├── manifest_builder.py             # Sinh catalog.json + manifest.json + kiểm tra schema đầu ra
+│       └── qa_reporter.py                  # Xuất qa-report.html trực quan để duyệt kết quả cắt &amp; cảnh báo
+├── app/                                    # Ứng dụng Web + Android (React + TypeScript + Vite + Tailwind)
+│   ├── public/
+│   │   └── content/                        # [OUTPUT CLI] Bài học đã gen (gitignore ảnh nặng)
+│   │       ├── catalog.json                # Danh mục khóa học &amp; bài học (nạp ngay khi mở app)
+│   │       ├── qa-report.html              # Trang kiểm duyệt trực quan (loại khỏi bản build APK)
+│   │       └── courses/&lt;course-slug&gt;/&lt;lesson-slug&gt;/
+│   │           ├── manifest.json           # Chi tiết slide, kích thước, nhãn kind, caption
+│   │           ├── cover.webp              # Ảnh đại diện bài học
+│   │           ├── slides/001.webp ...     # Slide chất lượng cao (max width 1600px, WebP q=80)
+│   │           └── thumbs/001.webp ...     # Thumbnail thanh trượt (width 320px, WebP q=70)
+│   ├── src/
+│   │   ├── types/
+│   │   │   └── content.ts                  # TypeScript interface khớp 100% với manifest_builder.py
+│   │   ├── services/
+│   │   │   ├── contentService.ts           # Fetch catalog/manifest tương thích cả Web &amp; Capacitor local
+│   │   │   ├── progressStore.ts            # Lưu bước đang lắp, bài hoàn thành, sao (IndexedDB/localStorage)
+│   │   │   └── soundService.ts             # Hiệu ứng âm thanh offline (Web Audio API / MP3 nội bộ)
+│   │   ├── components/
+│   │   │   ├── CourseCard.tsx              # Thẻ khóa học phong cách LEGO Education
+│   │   │   ├── LessonCard.tsx              # Thẻ bài học kèm thanh tiến độ &amp; huy hiệu hoàn thành
+│   │   │   ├── SlideStage.tsx              # Khung slide: pinch-to-zoom (1x–3.5x), pan, swipe, double-tap reset
+│   │   │   ├── StepControls.tsx            # Nút ◀/▶ lớn (64–72px), Progress Bar, Thumbnail Strip drawer
+│   │   │   ├── CelebrationModal.tsx        # Màn hình chúc mừng hoàn thành mô hình + pháo giấy + sao
+│   │   │   └── ParentGateModal.tsx         # Khóa trẻ em (nhấn giữ 3 giây / phép tính) vào Cài đặt
+│   │   ├── pages/
+│   │   │   ├── HomePage.tsx                # Thư viện khóa học + tìm kiếm + lọc
+│   │   │   ├── CoursePage.tsx              # Danh sách bài học trong 1 khóa
+│   │   │   └── PlayerPage.tsx              # Trình chiếu lắp ráp toàn màn hình chuẩn WeDo 2.0
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── android/                            # Project Android do Capacitor tạo ra (Phase 3)
+│   ├── capacitor.config.ts
+│   ├── vite.config.ts
+│   └── package.json
+├── .github/
+│   └── workflows/
+│       └── build-apk.yml                   # GitHub Actions CI tự động build file .apk
+├── .converter-cache.json                   # Cache sha256 tăng tốc chạy lại pnpm generate (gitignore)
+├── package.json                            # Root scripts: generate, dev, build, build:apk, release:apk
+└── README.md                               # Hướng dẫn vận hành 1 lệnh &amp; thêm PDF mới</pre>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="card-section" id="sec-4">
+        <div class="section-head">
+          <span class="sec-num">4</span>
+          <h2>Thiết kế kỹ thuật chi tiết từng phân hệ</h2>
+        </div>
+
+        <h3>4.1. Pipeline CLI Chuyển đổi (<code>tools/converter/</code>)</h3>
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="subcard-title">A. Quét nguồn &amp; Chuẩn hóa Slug <span class="badge badge-slate">scanner.py</span></div>
+            <ul style="margin:0; font-size:13.6px;">
+              <li>Cấp thư mục con đầu tiên của <code>Docs/Wedo 2.0</code> = <strong>Course</strong>; mỗi <code>.pdf</code> (hoặc thư mục ảnh ở Phase 2) = 1 <strong>Lesson</strong>.</li>
+              <li><strong>Chuẩn hóa ASCII Slug bắt buộc:</strong> NFKC normalize, xóa <code>U+200B</code>, <code>U+FEFF</code>, control chars; bỏ <code>#</code>, <code>?</code>, <code>%</code>, <code>&amp;</code>, ngoặc đơn; nối từ bằng dấu <code>-</code>.</li>
+              <li>Tên thuần tiếng Trung (<code>无齿翼龙.pdf</code>) lấy tên thư mục cha tiếng Anh (<code>71-pteranodon</code>) hoặc fallback mã băm ngắn ổn định.</li>
+              <li>Ảnh chứa <code>程序</code> / <code>code</code> / <code>program</code> → gắn nhãn <code>kind: "program"</code> ở cuối bài.</li>
+              <li>Video <code>.mp4/.avi</code> mặc định bỏ qua (trừ khi bật <code>--include-videos</code>); <code>.lxf/.doc/.docx/.wav/.rar</code> ghi log bỏ qua nhẹ nhàng.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-title">B. Phát hiện bố cục &amp; Tách bước <span class="badge badge-slate">layout_detector + splitter</span></div>
+            <ul style="margin:0; font-size:13.6px;">
+              <li>Kết hợp <strong>Text-layer + <code>page.get_drawings()</code> + Pixel projection (NumPy)</strong>.</li>
+              <li>Trang 1 không có số bước → <code>cover</code> (làm <code>cover.webp</code>); trang nhiều chữ không có hộp linh kiện → <code>intro</code>.</li>
+              <li><strong><code>single</code> (Kiểu A):</strong> 1 trang = 1 slide.</li>
+              <li><strong><code>split-2-rows</code> (Kiểu B):</strong> Tìm 2 số bước trên/dưới + dải khoảng trắng ngang (horizontal valley) để cắt sạch.</li>
+              <li><strong><code>split-2-cols</code> (Kiểu C):</strong> Tách đường kẻ dọc giữa trang → cắt từng bước theo dải trắng ngang trong mỗi cột.</li>
+              <li><strong>Fallback an toàn:</strong> <code>confidence &lt; 0.75</code> giữ nguyên vùng, gắn <code>needsReview: true</code> trong <code>qa-report.html</code> và cho phép sửa qua <code>lesson-overrides.json</code>.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-title">C. Che QR &amp; Tối ưu ảnh WebP <span class="badge badge-slate">masker + image_processor</span></div>
+            <ul style="margin:0; font-size:13.6px;">
+              <li>Che theo tọa độ chuẩn hóa <code>[x1, y1, x2, y2]</code> từ <code>default-masks.json</code> (áp dụng hàng loạt theo khóa học).</li>
+              <li>Tự lấy mẫu màu nền (median pixel quanh mép vùng che) → che tự nhiên, không để lộ ô lệch màu.</li>
+              <li>Render chiều ngang tối đa <strong>1600px</strong>; auto-trim viền trắng thừa, giữ margin an toàn <strong>4%</strong>.</li>
+              <li>Slide chính: <strong>WebP <code>quality=80</code></strong> (~45–75 KB/slide).</li>
+              <li>Thumbnail: <strong>320px, WebP <code>quality=70</code></strong> (~6–12 KB/thumb).</li>
+              <li><strong>Incremental Cache</strong> (<code>.converter-cache.json</code>): hash <code>sha256</code> file nguồn + hash config để chạy lại chỉ mất vài giây.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-title">D. Báo cáo kiểm duyệt trực quan <span class="badge badge-slate">qa_reporter.py</span></div>
+            <ul style="margin:0; font-size:13.6px;">
+              <li>Sinh <code>app/public/content/qa-report.html</code> sau mỗi lần chạy <code>pnpm generate</code>.</li>
+              <li>Thống kê tổng khóa học, số bài, số slide và dung lượng dự kiến (MB) cho Web/APK.</li>
+              <li>Hiển thị file lỗi/bỏ qua và danh sách trang gắn cờ <code>needsReview</code> kèm ảnh preview.</li>
+              <li>Chỉ dùng trên máy dev — <strong>tự động loại khỏi bundle khi đóng gói APK</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>4.2. Hợp đồng dữ liệu (JSON Schema chính thức)</h3>
+        <p>Hai schema dưới đây là hợp đồng cứng giữa <code>tools/converter/manifest_builder.py</code> và <code>app/src/types/content.ts</code>.</p>
+
+        <h4><code>catalog.json</code> — Nạp ngay khi mở ứng dụng</h4>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>app/public/content/catalog.json</span>
+            <button class="btn-copy" type="button" data-copy>Copy</button>
+          </div>
+          <pre>{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-27T19:30:00+07:00",
+  "stats": {
+    "courses": 13,
+    "lessons": 55,
+    "slides": 3120,
+    "totalSizeMB": 182.4
+  },
+  "courses": [
+    {
+      "id": "wedo2-0-early-course-12",
+      "title": "WeDo 2.0 Early Course",
+      "cover": "courses/wedo2-0-early-course-12/conver/cover.webp",
+      "lessonCount": 4,
+      "lessons": [
+        {
+          "id": "conver",
+          "title": "Conveyor",
+          "cover": "courses/wedo2-0-early-course-12/conver/cover.webp",
+          "slideCount": 111,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-early-course-12/conver/manifest.json"
+        }
+      ]
+    }
+  ]
+}</pre>
+        </div>
+
+        <h4><code>manifest.json</code> — Nạp lazy khi trẻ chọn bài học</h4>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>app/public/content/courses/&lt;course&gt;/&lt;lesson&gt;/manifest.json</span>
+            <button class="btn-copy" type="button" data-copy>Copy</button>
+          </div>
+          <pre>{
+  "id": "1-pata",
+  "courseId": "wedo2-0-latest-official-course",
+  "title": "Pata Pata",
+  "sourceFile": "#1-pata.pdf",
+  "splitMode": "split-2-cols",
+  "needsReview": false,
+  "slides": [
+    {
+      "index": 1,
+      "stepNumber": 0,
+      "kind": "cover",
+      "image": "slides/001.webp",
+      "thumb": "thumbs/001.webp",
+      "width": 1600,
+      "height": 1131,
+      "caption": ""
+    },
+    {
+      "index": 2,
+      "stepNumber": 1,
+      "kind": "step",
+      "image": "slides/002.webp",
+      "thumb": "thumbs/002.webp",
+      "width": 1600,
+      "height": 960,
+      "caption": ""
+    }
+  ]
+}</pre>
+        </div>
+        <p style="font-size:13.5px; margin-top:-10px;">
+          Giá trị hợp lệ của trường <code>kind</code>:
+          <span class="badge badge-blue">cover</span>
+          <span class="badge badge-purple">intro</span>
+          <span class="badge badge-green">step</span>
+          <span class="badge badge-yellow">program</span>
+        </p>
+
+        <h3>4.3. Ứng dụng cho trẻ em (<code>app/</code> — Web App &amp; Android APK)</h3>
+        <div class="grid-3">
+          <div class="subcard">
+            <div class="subcard-title">Thư viện bài học</div>
+            <p style="font-size:13.5px; margin:0;">
+              <strong>Landscape-first</strong> (tối ưu tablet 8"–11" đặt ngang). Thẻ bo tròn lớn, ảnh mô hình rõ nét, thanh tiến độ lắp dở (<code>Bước 14 / 30</code>), huy hiệu ngôi sao vàng khi hoàn thành, tìm kiếm &amp; lọc khóa học.
+            </p>
+          </div>
+          <div class="subcard">
+            <div class="subcard-title">Player chuẩn WeDo 2.0</div>
+            <p style="font-size:13.5px; margin:0;">
+              <strong>&gt;85% diện tích</strong> cho hình bước lắp ráp. Nút ◀ / ▶ lớn <strong>64–72px</strong>; Progress Bar + Thumbnail Strip drawer; <strong>Swipe chỉ chạy khi <code>scale === 1</code></strong>; pinch-to-zoom <code>1x–3.5x</code>, double-tap reset, phím tắt <code>← → Space Esc</code>.
+            </p>
+          </div>
+          <div class="subcard">
+            <div class="subcard-title">Hiệu năng &amp; Kid Mode</div>
+            <p style="font-size:13.5px; margin:0;">
+              Chỉ mount cửa sổ <strong>3 slide (<code>N-1, N, N+1</code>)</strong> + preload ảnh kế tiếp (0ms độ trễ, an toàn bài 150+ bước). Âm thanh vui tai offline, màn hình chúc mừng <code>CelebrationModal</code>, <code>ParentGateModal</code> (giữ nút 3 giây).
+            </p>
+          </div>
+        </div>
+
+        <h3>4.4. Đóng gói Android APK (Capacitor) &amp; Kiểm soát dung lượng</h3>
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="subcard-title">Cấu hình Capacitor &amp; Plugins native</div>
+            <ul style="margin:0; font-size:13.6px;">
+              <li><code>appId</code>: <code>com.wedoconverter.app</code> · <code>appName</code>: <code>WeDo Builder</code>.</li>
+              <li><code>webDir</code>: <code>dist</code> (loại trừ <code>qa-report.html</code> khi đóng gói APK).</li>
+              <li><code>@capacitor/status-bar</code>: chế độ Fullscreen Immersive khi lắp ráp.</li>
+              <li><code>@capacitor/screen-orientation</code>: khóa xoay ngang trong <code>PlayerPage</code>.</li>
+              <li><code>@capacitor/app</code>: xử lý nút Back cứng (thoát zoom → đóng drawer → về danh sách bài).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="subcard-title">Profiles dung lượng &amp; 2 hướng build APK</div>
+            <ul style="margin:0; font-size:13.6px;">
+              <li><code>sample</code>: 4 bài đủ 4 kiểu PDF (<strong>~10 MB</strong>) — dev &amp; test siêu nhanh.</li>
+              <li><code>all-pdfs</code>: toàn bộ 55 PDF (<strong>~160–220 MB</strong>) — offline đầy đủ.</li>
+              <li><code>custom</code>: đóng gói APK riêng theo từng lớp (Cơ bản / Nâng cao).</li>
+              <li><strong>Build Local:</strong> Cài JDK 17 + Android Command-line Tools → <code>pnpm build:apk</code>.</li>
+              <li><strong>Build GitHub Actions:</strong> <code>.github/workflows/build-apk.yml</code> tự động xuất artifact APK trên runner Ubuntu.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="card-section" id="sec-5">
+        <div class="section-head">
+          <span class="sec-num">5</span>
+          <h2>Danh sách Rủi ro kỹ thuật &amp; Biện pháp phòng ngừa</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">#</th>
+                <th>Rủi ro tiềm ẩn</th>
+                <th>Tác động</th>
+                <th>Biện pháp phòng ngừa ngay từ thiết kế</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><strong>1</strong></td>
+                <td>Tên file chứa <code>#</code> (<code>#1-pata.pdf</code>), ký tự ẩn <code>U+200B</code>, hoặc tiếng Trung</td>
+                <td><span class="badge badge-red">Cao · Lỗi 404</span></td>
+                <td><code>scanner.py</code> bắt buộc sinh ASCII slug sạch cho mọi thư mục &amp; file output; tên gốc chỉ lưu trong JSON <code>title</code>.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>2</strong></td>
+                <td>APK phình quá nặng (&gt;1 GB) do video <code>.mp4</code> &amp; ảnh chưa nén</td>
+                <td><span class="badge badge-red">Cao · OOM Gradle</span></td>
+                <td>Mặc định bỏ qua <code>.mp4</code> (1.1 GB), nén slide sang WebP (giảm 80–90%), loại <code>qa-report.html</code> khi build APK, hỗ trợ <code>profiles</code>.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>3</strong></td>
+                <td>Tách nhầm / cắt phạm vào mảnh LEGO ở PDF bố cục phức tạp</td>
+                <td><span class="badge badge-yellow">Trung bình · Sai bước</span></td>
+                <td>Kết hợp vector lines + text-layer + projection valley kèm fallback <code>confidence &lt; 0.75</code> + xuất <code>qa-report.html</code> + <code>lesson-overrides.json</code>.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>4</strong></td>
+                <td>Xung đột cử chỉ Vuốt (Swipe) và Kéo xem ảnh (Pan) khi đang phóng to</td>
+                <td><span class="badge badge-yellow">Trung bình · Khó dùng</span></td>
+                <td><code>SlideStage.tsx</code> khóa swipe chuyển bước khi <code>scale &gt; 1</code>; chỉ vuốt chuyển trang khi <code>scale === 1</code>.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>5</strong></td>
+                <td>Giật/lag hoặc tràn RAM trên tablet Android giá rẻ (bài 140–152 bước)</td>
+                <td><span class="badge badge-red">Cao · Crash app</span></td>
+                <td>Chỉ mount cửa sổ 3 slide (<code>N-1, N, N+1</code>), virtualized thumbnail strip, lazy-load từng <code>manifest.json</code>.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>6</strong></td>
+                <td>Mất tiến độ học của trẻ khi thêm bài học mới &amp; rebuild app</td>
+                <td><span class="badge badge-blue">Thấp · Trải nghiệm</span></td>
+                <td>Lưu tiến độ trong <code>localStorage/IndexedDB</code> theo key ổn định <code>courseId/lessonId</code> tách biệt khỏi thư mục <code>content/</code>.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>7</strong></td>
+                <td>Thời gian chạy lại <code>pnpm generate</code> lâu khi chỉ thêm 1 PDF mới</td>
+                <td><span class="badge badge-blue">Thấp · Vận hành</span></td>
+                <td>Incremental cache (<code>.converter-cache.json</code>) dùng <code>sha256</code> file nguồn + hash config: chỉ xử lý lại bài thay đổi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="card-section" id="sec-6">
+        <div class="section-head">
+          <span class="sec-num">6</span>
+          <h2>Lộ trình triển khai 4 Giai đoạn &amp; Tiêu chí kiểm chứng</h2>
+        </div>
+
+        <div class="timeline">
+          <!-- Phase 1 -->
+          <div class="phase-card">
+            <div class="phase-head p1">
+              <span class="phase-title">Giai đoạn 1 — Nền tảng CLI (Kiểu A &amp; B) + Web App Player</span>
+              <span class="badge badge-blue">MVP đề xuất</span>
+            </div>
+            <div class="phase-body">
+              <div>
+                <div class="phase-col-title">Hạng mục triển khai</div>
+                <ul>
+                  <li>Khởi tạo monorepo (<code>package.json</code>, <code>config/converter.config.json</code>, <code>tools/converter/</code>, <code>app/</code>).</li>
+                  <li>CLI <code>pnpm generate</code>: <code>scanner.py</code>, tách Kiểu A (1 bước/trang) &amp; Kiểu B (2 bước dọc), nén WebP + thumbnail + cache <code>sha256</code>, <code>manifest_builder.py</code>, <code>qa_reporter.py</code>.</li>
+                  <li>Web App (<code>HomePage</code>, <code>CoursePage</code>, <code>PlayerPage</code>, <code>SlideStage</code>, <code>StepControls</code>, <code>CelebrationModal</code>, <code>progressStore</code>, <code>soundService</code>).</li>
+                </ul>
+              </div>
+              <div>
+                <div class="phase-col-title">Tiêu chí kiểm chứng</div>
+                <ul>
+                  <li>Chạy <code>pnpm generate -- --profile sample</code> → 0 lỗi, sinh đủ JSON, WebP và <code>qa-report.html</code>.</li>
+                  <li>Kiểm tra <code>qa-report.html</code>: slug sạch (không <code>#</code>/<code>U+200B</code>), trung bình 45–75 KB/slide, Kiểu B không cắt phạm hình.</li>
+                  <li>Test <code>pnpm dev</code> desktop + tablet ngang: zoom/pan không xung đột swipe, F5 giữ đúng bước, hiện Celebration cuối bài.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="phase-card">
+            <div class="phase-head p2">
+              <span class="phase-title">Giai đoạn 2 — Tách lưới Kiểu C, Che QR &amp; Thư mục ảnh</span>
+              <span class="badge badge-purple">Độ phủ 13 khóa</span>
+            </div>
+            <div class="phase-body">
+              <div>
+                <div class="phase-col-title">Hạng mục triển khai</div>
+                <ul>
+                  <li>Nâng cấp <code>layout_detector.py</code> &amp; <code>splitter.py</code> tách <strong>Kiểu C (2 cột 4–7 bước/trang như <code>#1-pata.pdf</code>)</strong>.</li>
+                  <li>Hoàn thiện <code>masker.py</code> + <code>default-masks.json</code> che QR hàng loạt cho <code>Early Course</code>, <code>American Course</code>, <code>Nature Engineers</code>.</li>
+                  <li>Mở rộng <code>scanner.py</code> nhận thư mục ảnh <code>.jpg/.png</code> &amp; ảnh <code>program</code>.</li>
+                  <li>Hỗ trợ <code>lesson-overrides.json</code> (tên tiếng Việt, <code>skipPages</code>, <code>cropBoxes</code>).</li>
+                </ul>
+              </div>
+              <div>
+                <div class="phase-col-title">Tiêu chí kiểm chứng</div>
+                <ul>
+                  <li>Chạy <code>pnpm generate</code> trên <code>#1-pata.pdf</code>, <code>6.pdf</code>, <code>conver.pdf</code>, <code>bird.pdf</code> và 1 khóa ảnh.</li>
+                  <li>Xác nhận trên <code>qa-report.html</code>: thứ tự bước đúng, QR che tự nhiên, không mất mảnh ghép nào.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="phase-card">
+            <div class="phase-head p3">
+              <span class="phase-title">Giai đoạn 3 — Đóng gói Android APK (Capacitor)</span>
+              <span class="badge badge-yellow">Tablet Offline</span>
+            </div>
+            <div class="phase-body">
+              <div>
+                <div class="phase-col-title">Hạng mục triển khai</div>
+                <ul>
+                  <li>Cài Capacitor trong <code>app/</code>, tạo project <code>android/</code>, tích hợp <code>status-bar</code>, <code>screen-orientation</code>, <code>app</code>.</li>
+                  <li>Loại trừ <code>qa-report.html</code> khỏi bản build đóng gói APK.</li>
+                  <li>Thiết lập script <code>pnpm build:apk</code> và workflow <code>.github/workflows/build-apk.yml</code>.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="phase-col-title">Tiêu chí kiểm chứng</div>
+                <ul>
+                  <li>Build APK thành công, dung lượng đúng ngưỡng (<code>sample</code> ~10 MB / <code>all-pdfs</code> ~160–220 MB).</li>
+                  <li>Cài trên tablet Android <strong>tắt Wi-Fi 100% offline</strong>: khóa ngang ở Player, nút Back đúng cấp, bài 100+ bước (<code>conver.pdf</code> / <code>Meganeura</code>) không lag/crash.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="phase-card">
+            <div class="phase-head p4">
+              <span class="phase-title">Giai đoạn 4 — Hoàn thiện vận hành (Polish)</span>
+              <span class="badge badge-green">Sẵn sàng sử dụng</span>
+            </div>
+            <div class="phase-body">
+              <div>
+                <div class="phase-col-title">Hạng mục triển khai</div>
+                <ul>
+                  <li>Hoàn thiện <strong>Kid Mode</strong> với <code>ParentGateModal</code> (nhấn giữ 3 giây).</li>
+                  <li>Chạy <code>pnpm generate</code> toàn bộ 13 khóa trong <code>Docs/Wedo 2.0</code>, rà soát <code>qa-report.html</code> và tinh chỉnh <code>lesson-overrides.json</code> cho các trang <code>needsReview</code>.</li>
+                  <li>Viết <code>README.md</code> hướng dẫn thả PDF mới &amp; chạy 1 lệnh cập nhật Web/APK.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="phase-col-title">Tiêu chí kiểm chứng</div>
+                <ul>
+                  <li>Toàn bộ 55 PDF chạy qua CLI 0 lỗi.</li>
+                  <li>Lần chạy lại thứ 2 (không đổi file) kết thúc trong vài giây nhờ cache <code>sha256</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="card-section" id="sec-7">
+        <div class="section-head">
+          <span class="sec-num">7</span>
+          <h2>Quyết định cần bạn chốt để bắt đầu code MVP</h2>
+        </div>
+        <p>Bạn có thể bấm chọn trực tiếp bên dưới để xem tóm tắt phương án, sau đó nhắn lại lựa chọn trong chat để mình bắt đầu triển khai ngay.</p>
+
+        <!-- Q1 -->
+        <div class="decision-group" data-group="mvp">
+          <div class="decision-label">1. Phạm vi MVP bắt đầu trước</div>
+          <div class="grid-3">
+            <div class="option-card recommended selected" data-value="Phương án 1 (Giai đoạn 1: CLI A/B + Web Player)">
+              <div class="option-top">
+                <span class="option-title">Phương án 1</span>
+                <span class="badge badge-blue">Khuyên dùng</span>
+              </div>
+              <div class="option-desc">Làm <strong>Giai đoạn 1</strong> trước (CLI cơ bản Kiểu A/B + Web App Player chuẩn WeDo 2.0), test mượt ngay trên PDF thật trong <code>Docs/</code>.</div>
+            </div>
+            <div class="option-card" data-value="Phương án 2 (Giai đoạn 1 + 2: đủ A/B/C + che QR + thư mục ảnh)">
+              <div class="option-top">
+                <span class="option-title">Phương án 2</span>
+                <span class="badge badge-slate">Đầy đủ Converter</span>
+              </div>
+              <div class="option-desc">Gộp <strong>Giai đoạn 1 + 2</strong> ngay từ đầu (xử lý đủ Kiểu A/B/C + che QR + thư mục ảnh ngay trong bản đầu).</div>
+            </div>
+            <div class="option-card" data-value="Phương án 3 (Giai đoạn 1 + 3: kèm khung Capacitor APK)">
+              <div class="option-top">
+                <span class="option-title">Phương án 3</span>
+                <span class="badge badge-slate">Sớm có APK</span>
+              </div>
+              <div class="option-desc">Gộp <strong>Giai đoạn 1 + 3</strong> (có sẵn khung Capacitor + workflow GitHub Actions build APK ngay từ bản đầu).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="decision-group" data-group="lang">
+          <div class="decision-label">2. Ngôn ngữ hiển thị trên App cho trẻ</div>
+          <div class="grid-2">
+            <div class="option-card recommended selected" data-value="Tiếng Việt">
+              <div class="option-top">
+                <span class="option-title">Tiếng Việt (mặc định)</span>
+                <span class="badge badge-blue">Khuyên dùng</span>
+              </div>
+              <div class="option-desc">Dễ đọc nhất cho học sinh tiểu học Việt Nam (VD: <em>"Bước 3 / 24"</em>, <em>"Tuyệt vời! Con đã lắp xong!"</em>).</div>
+            </div>
+            <div class="option-card" data-value="Song ngữ Việt–Anh">
+              <div class="option-top">
+                <span class="option-title">Song ngữ Việt–Anh</span>
+                <span class="badge badge-slate">Tùy chọn</span>
+              </div>
+              <div class="option-desc">Có nút chuyển nhanh giữa tiếng Việt và tiếng Anh ngay trong phần cài đặt / thanh tiêu đề.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="decision-group" data-group="apk">
+          <div class="decision-label">3. Phương án build Android APK</div>
+          <div class="grid-2">
+            <div class="option-card recommended selected" data-value="GitHub Actions CI">
+              <div class="option-top">
+                <span class="option-title">GitHub Actions (CI)</span>
+                <span class="badge badge-blue">Nhẹ máy</span>
+              </div>
+              <div class="option-desc">Không cần cài JDK/Android Studio trên máy Windows; push code là tự xuất file <code>.apk</code> trên runner Ubuntu.</div>
+            </div>
+            <div class="option-card" data-value="Build Local (cài JDK 17 + Android SDK)">
+              <div class="option-top">
+                <span class="option-title">Build trực tiếp trên máy Windows</span>
+                <span class="badge badge-slate">Cần cài SDK</span>
+              </div>
+              <div class="option-desc">Cài <code>JDK 17 + Android SDK</code> trên máy hiện tại để chạy lệnh <code>pnpm build:apk</code> hoàn toàn offline.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Selection Summary -->
+        <div class="summary-bar">
+          <div class="summary-text" id="summaryText">
+            Lựa chọn hiện tại: <strong>Phương án 1 (Giai đoạn 1: CLI A/B + Web Player)</strong> · <strong>Tiếng Việt</strong> · <strong>GitHub Actions CI</strong>
+          </div>
+          <button class="btn-copy" type="button" id="btnCopyChoice">Copy lựa chọn</button>
+        </div>
+      </section>
+
+      <div class="doc-footer">
+        WeDoConverter Implementation Plan · Tài liệu nội bộ dự án <code>14.WeDoConverter</code> · Cập nhật: 27/12/2026
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile sidebar toggle
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('backdrop');
+      const btnMenu = document.getElementById('btnMenu');
+
+      function closeMenu() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('show');
+      }
+
+      if (btnMenu) {
+        btnMenu.addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+          backdrop.classList.toggle('show');
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', closeMenu);
+      }
+
+      // Active TOC highlight on scroll
+      const tocLinks = Array.from(document.querySelectorAll('#toc a'));
+      const sections = tocLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+            }
+          });
+        },
+        { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+
+      // Copy buttons for code blocks
+      document.querySelectorAll('.btn-copy[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const pre = btn.closest('.code-wrap')?.querySelector('pre');
+          if (!pre) return;
+          copyText(pre.innerText, btn, 'Đã copy');
+        });
+      });
+
+      // Interactive decision picker
+      const state = {
+        mvp: 'Phương án 1 (Giai đoạn 1: CLI A/B + Web Player)',
+        lang: 'Tiếng Việt',
+        apk: 'GitHub Actions CI',
+      };
+      const summaryText = document.getElementById('summaryText');
+      const btnCopyChoice = document.getElementById('btnCopyChoice');
+
+      function renderSummary() {
+        if (!summaryText) return;
+        summaryText.innerHTML =
+          'Lựa chọn hiện tại: <strong>' +
+          state.mvp +
+          '</strong> · <strong>' +
+          state.lang +
+          '</strong> · <strong>' +
+          state.apk +
+          '</strong>';
+      }
+
+      document.querySelectorAll('.decision-group').forEach((group) => {
+        const key = group.getAttribute('data-group');
+        const cards = group.querySelectorAll('.option-card');
+        cards.forEach((card) => {
+          card.addEventListener('click', () => {
+            cards.forEach((c) => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state[key] = card.getAttribute('data-value') || '';
+            renderSummary();
+          });
+        });
+      });
+
+      if (btnCopyChoice) {
+        btnCopyChoice.addEventListener('click', function () {
+          const text =
+            'Mình chốt cấu hình MVP:\n1. Phạm vi: ' +
+            state.mvp +
+            '\n2. Ngôn ngữ App: ' +
+            state.lang +
+            '\n3. Build APK: ' +
+            state.apk;
+          copyText(text, btnCopyChoice, 'Đã copy lựa chọn');
+        });
+      }
+
+      function copyText(text, btn, doneLabel) {
+        const original = btn.textContent;
+        const done = () => {
+          btn.textContent = doneLabel;
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+    })();
+  </script>
+</body>
+</html>

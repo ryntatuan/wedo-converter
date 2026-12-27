@@ -1,0 +1,130 @@
+import { useCallback, useEffect, useState } from 'react';
+import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from './types/content';
+import { fetchCatalog } from './services/contentService';
+import { loadAllProgress } from './services/progressStore';
+import { HomePage } from './pages/HomePage';
+import { CoursePage } from './pages/CoursePage';
+import { PlayerPage } from './pages/PlayerPage';
+
+type RouteState =
+  | { view: 'home' }
+  | { view: 'course'; courseId: string }
+  | { view: 'player'; courseId: string; lessonId: string; returnTo: 'home' | 'course' };
+
+function parseHash(): RouteState {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  if (parts[0] === 'course' && parts[1]) {
+    return { view: 'course', courseId: decodeURIComponent(parts[1]) };
+  }
+  if (parts[0] === 'player' && parts[1] && parts[2]) {
+    return {
+      view: 'player',
+      courseId: decodeURIComponent(parts[1]),
+      lessonId: decodeURIComponent(parts[2]),
+      returnTo: 'course',
+    };
+  }
+  return { view: 'home' };
+}
+
+function setHash(path: string) {
+  window.location.hash = path;
+}
+
+export function App() {
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<ProgressMap>(() => loadAllProgress());
+  const [route, setRoute] = useState<RouteState>(() => parseHash());
+
+  useEffect(() => {
+    fetchCatalog()
+      .then(setCatalog)
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err.message : 'Lỗi tải danh mục bài học');
+      });
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => setRoute(parseHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const refreshProgress = useCallback(() => {
+    setProgress(loadAllProgress());
+  }, []);
+
+  const openCourse = (course: CourseSummary) => {
+    setHash(`/course/${encodeURIComponent(course.id)}`);
+  };
+
+  const openLesson = (course: CourseSummary, lesson: LessonSummary, from: 'home' | 'course') => {
+    setRoute({ view: 'player', courseId: course.id, lessonId: lesson.id, returnTo: from });
+    setHash(`/player/${encodeURIComponent(course.id)}/${encodeURIComponent(lesson.id)}`);
+  };
+
+  if (error) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center p-6 text-center bg-[#f4f7fb]">
+        <h1 className="text-xl font-black text-red-600 mb-2">Chưa tải được thư viện bài học</h1>
+        <p className="text-sm text-slate-600 max-w-md mb-4">{error}</p>
+        <p className="text-xs text-slate-500">
+          Hãy chạy lệnh <code className="bg-slate-200 px-1.5 py-0.5 rounded">npm run generate:sample</code> trước khi mở app.
+        </p>
+      </div>
+    );
+  }
+
+  if (!catalog) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center bg-[#f4f7fb] gap-3">
+        <div className="w-12 h-12 rounded-full border-4 border-[#006cb7]/25 border-t-[#006cb7] animate-spin" />
+        <p className="text-sm font-bold text-slate-600">Đang chuẩn bị thư viện WeDo...</p>
+      </div>
+    );
+  }
+
+  if (route.view === 'course') {
+    const course = catalog.courses.find((c) => c.id === route.courseId);
+    if (course) {
+      return (
+        <CoursePage
+          course={course}
+          progress={progress}
+          onBack={() => setHash('/')}
+          onSelectLesson={(lesson) => openLesson(course, lesson, 'course')}
+        />
+      );
+    }
+  }
+
+  if (route.view === 'player') {
+    const course = catalog.courses.find((c) => c.id === route.courseId);
+    const lesson = course?.lessons.find((l) => l.id === route.lessonId);
+    if (course && lesson) {
+      return (
+        <PlayerPage
+          course={course}
+          lesson={lesson}
+          onBack={() =>
+            route.returnTo === 'home'
+              ? setHash('/')
+              : setHash(`/course/${encodeURIComponent(course.id)}`)
+          }
+          onProgressUpdated={refreshProgress}
+        />
+      );
+    }
+  }
+
+  return (
+    <HomePage
+      catalog={catalog}
+      progress={progress}
+      onSelectCourse={openCourse}
+      onSelectLesson={(course, lesson) => openLesson(course, lesson, 'home')}
+    />
+  );
+}

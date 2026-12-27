@@ -1,0 +1,14 @@
+{
+  "name": "wedo-converter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:app": "npm --prefix app install",
+    "generate": "python tools/converter/cli.py --profile all",
+    "generate:sample": "python tools/converter/cli.py --profile sample",
+    "generate:all": "python tools/converter/cli.py --profile all",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "preview": "npm --prefix app run preview"
+  }
+}

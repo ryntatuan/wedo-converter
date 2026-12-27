@@ -1,0 +1,26 @@
+{
+  "inputDir": "Docs/Wedo 2.0",
+  "outputDir": "app/public/content",
+  "cacheFile": ".converter-cache.json",
+  "includeVideos": false,
+  "webp": {
+    "maxWidth": 1600,
+    "quality": 80,
+    "thumbWidth": 320,
+    "thumbQuality": 70,
+    "trimPaddingRatio": 0.04
+  },
+  "profiles": {
+    "sample": [
+      "Wedo2.0 Early Course 12/conver.pdf",
+      "wedo2.0_Engineering and Animals - 10 Lessons/Crocodile.pdf",
+      "wedo2.0_American Course - 22 Lessons/6.pdf",
+      "wedo2.0_Phoenix Robot- 12 Lesson/Ferris Wheel Lesson 7.pdf",
+      "wedo2.0_Latest official course - 24 lessons (including program)/#1-pata.pdf",
+      "wedo2.0_Nature Engineers-12 Lessons/bird.pdf",
+      "wedo2.0_Self-developed course - 13 lessons/Password Box",
+      "wedo2.0_Self-developed course - 13 lessons/3b Dinosaur"
+    ],
+    "all": ["*"]
+  }
+}

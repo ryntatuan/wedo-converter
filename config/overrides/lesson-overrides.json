@@ -1,0 +1,52 @@
+{
+  "courses": {
+    "wedo2-0-american-course-22-lessons": {
+      "title": "Khóa học Mỹ (WeDo 2.0)",
+      "splitMode": "split-2-rows"
+    },
+    "wedo2-0-early-course-12": {
+      "title": "Khóa học Nhập môn (Early Course)"
+    },
+    "wedo2-0-engineering-and-animals-10-lessons": {
+      "title": "Kỹ thuật & Động vật"
+    },
+    "wedo2-0-latest-official-course-24-lessons-including-program": {
+      "title": "Khóa học Chính thức mới nhất"
+    },
+    "wedo2-0-phoenix-robot-12-lesson": {
+      "title": "Robot Phoenix"
+    },
+    "wedo2-0-nature-engineers-12-lessons": {
+      "title": "Kỹ sư Thiên nhiên"
+    },
+    "wedo2-0-self-developed-course-13-lessons": {
+      "title": "Khóa học Tự phát triển"
+    }
+  },
+  "lessons": {
+    "wedo2-0-early-course-12/conver": {
+      "title": "Băng chuyền tự động"
+    },
+    "wedo2-0-engineering-and-animals-10-lessons/crocodile": {
+      "title": "Cá sấu"
+    },
+    "wedo2-0-latest-official-course-24-lessons-including-program/1-pata": {
+      "title": "Bọ Pata Pata"
+    },
+    "wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7": {
+      "title": "Vòng đu quay"
+    },
+    "wedo2-0-nature-engineers-12-lessons/bird": {
+      "title": "Chim xây tổ"
+    },
+    "wedo2-0-american-course-22-lessons/6": {
+      "title": "Bài tập lắp ráp 06"
+    },
+    "wedo2-0-self-developed-course-13-lessons/password-box": {
+      "title": "Hộp mật khẩu"
+    },
+    "wedo2-0-self-developed-course-13-lessons/3b-dinosaur": {
+      "title": "Khủng long 3B"
+    }
+  }
+}
