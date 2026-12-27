@@ -7,8 +7,12 @@
     "generate": "python tools/converter/cli.py --profile all",
     "generate:sample": "python tools/converter/cli.py --profile sample",
     "generate:all": "python tools/converter/cli.py --profile all",
+    "pack:content": "python tools/converter/pack_content.py",
     "dev": "npm --prefix app run dev",
     "build": "npm --prefix app run build",
-    "preview": "npm --prefix app run preview"
+    "preview": "npm --prefix app run preview",
+    "cap:sync": "npm --prefix app run cap:sync",
+    "build:apk": "npm run build && npm run cap:sync && cd app/android && .\\gradlew.bat assembleDebug",
+    "release:apk": "npm run generate && npm run build:apk"
   }
 }

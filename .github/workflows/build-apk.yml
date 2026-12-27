@@ -1,0 +1,99 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      content_zip_url:
+        description: "URL tải file wedo-content.zip (để trống nếu muốn build kèm bài Demo)"
+        required: false
+        type: string
+        default: ""
+      version_name:
+        description: "Phiên bản hiển thị của file APK"
+        required: false
+        type: string
+        default: "1.0.0"
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install app dependencies
+        run: npm --prefix app ci
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare lesson content
+        env:
+          CONTENT_ZIP_URL: ${{ github.event.inputs.content_zip_url }}
+        run: |
+          mkdir -p app/public/content
+          if [ -n "$CONTENT_ZIP_URL" ]; then
+            echo "Downloading lesson pack from $CONTENT_ZIP_URL ..."
+            curl -fL "$CONTENT_ZIP_URL" -o /tmp/wedo-content.zip
+            unzip -qo /tmp/wedo-content.zip -d app/public/content
+            rm -f /tmp/wedo-content.zip
+            test -f app/public/content/catalog.json
+          elif [ ! -f app/public/content/catalog.json ]; then
+            echo "No content_zip_url provided — generating minimal demo content..."
+            python -m pip install --quiet Pillow
+            python tools/converter/create_demo_content.py
+          fi
+
+      - name: Build web app (excludes qa-report.html)
+        run: npm run build
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Sync Capacitor Android project
+        working-directory: app
+        run: npx cap sync android
+
+      - name: Build Debug APK with Gradle
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK artifact
+        env:
+          VERSION_INPUT: ${{ github.event.inputs.version_name }}
+        run: |
+          VERSION="${VERSION_INPUT:-1.0.0}"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/v}"
+          fi
+          mkdir -p dist-apk
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk "dist-apk/WeDoBuilder-v${VERSION}-debug.apk"
+          ls -lh dist-apk/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WeDoBuilder-android-apk
+          path: dist-apk/*.apk
+          retention-days: 30

@@ -6,9 +6,20 @@ node_modules/
 app/node_modules/
 pnpm-lock.yaml
 
-# Build outputs & generated slides
+# Build outputs, generated slides & packed content zips
 app/dist/
 app/public/content/
+release/
+dist-apk/
+
+# Android build intermediates & local SDK config (keep app/android source tracked)
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/app/src/main/assets/public/
+app/android/local.properties
+*.keystore
+*.jks
 
 # Converter cache & Python bytecode
 .converter-cache.json

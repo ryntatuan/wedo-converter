@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from './types/content';
 import { fetchCatalog } from './services/contentService';
 import { loadAllProgress } from './services/progressStore';
+import { registerAndroidBackHandler } from './services/nativeBridge';
 import { HomePage } from './pages/HomePage';
 import { CoursePage } from './pages/CoursePage';
 import { PlayerPage } from './pages/PlayerPage';
@@ -51,6 +52,18 @@ export function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  // Android hardware back handler for Home & Course screens (Player handles its own)
+  useEffect(() => {
+    if (route.view === 'player') return;
+    return registerAndroidBackHandler(() => {
+      if (route.view === 'course') {
+        setHash('/');
+        return true;
+      }
+      return false; // Exit app on Home screen
+    });
+  }, [route.view]);
 
   const refreshProgress = useCallback(() => {
     setProgress(loadAllProgress());

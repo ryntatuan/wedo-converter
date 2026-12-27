@@ -3,6 +3,11 @@ import type { CourseSummary, LessonManifest, LessonSummary } from '../types/cont
 import { fetchLessonManifest } from '../services/contentService';
 import { getLessonProgress, saveLessonProgress } from '../services/progressStore';
 import { isMuted, playCelebration, playStepClick, setMuted } from '../services/soundService';
+import {
+  enterPlayerMode,
+  exitPlayerMode,
+  registerAndroidBackHandler,
+} from '../services/nativeBridge';
 import { SlideStage } from '../components/SlideStage';
 import {
   PlayerBottomBar,
@@ -100,6 +105,32 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
     if (currentIndex <= 0) return;
     goToIndex(currentIndex - 1, true);
   }, [currentIndex, goToIndex]);
+
+  useEffect(() => {
+    enterPlayerMode();
+    return () => {
+      exitPlayerMode();
+    };
+  }, []);
+
+  useEffect(() => {
+    return registerAndroidBackHandler(() => {
+      if (showCelebration) {
+        setShowCelebration(false);
+        return true;
+      }
+      if (drawerOpen) {
+        setDrawerOpen(false);
+        return true;
+      }
+      if (zoomScale > 1.02) {
+        setResetSignal((n) => n + 1);
+        return true;
+      }
+      onBack();
+      return true;
+    });
+  }, [showCelebration, drawerOpen, zoomScale, onBack]);
 
   // Keyboard shortcuts for desktop/tablet keyboards
   useEffect(() => {
