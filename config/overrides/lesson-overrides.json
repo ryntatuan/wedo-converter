@@ -33,6 +33,9 @@
     "wedo2-0-nature-engineers-12-lessons": {
       "title": "Kỹ sư Thiên nhiên (12 Bài)"
     },
+    "wedo2-0-official-lego-core-set-45300": {
+      "title": "Bộ Chính hãng LEGO WeDo 2.0 (40 Bài)"
+    },
     "wedo2-0-phoenix-robot-12-lesson": {
       "title": "Robot Phoenix (12 Bài)"
     },
@@ -317,6 +320,127 @@
     },
     "wedo2-0-nature-engineers-12-lessons/turtle": {
       "title": "Chú rùa biển"
+    },
+
+    "wedo2-0-official-lego-core-set-45300/45300-easystart-m1": {
+      "title": "Khởi động 1: Ốc sên phát sáng"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-easystart-m2": {
+      "title": "Khởi động 2: Quạt làm mát"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-easystart-m3": {
+      "title": "Khởi động 3: Vệ tinh di động"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-easystart-m4": {
+      "title": "Khởi động 4: Robot gián điệp"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-16-milo": {
+      "title": "Robot thám hiểm Milo"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1": {
+      "title": "Milo: Cánh tay cảm biến chuyển động"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1-modified-24102016": {
+      "title": "Milo: Cánh tay cảm biến (Cải tiến)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-2": {
+      "title": "Milo: Cánh tay cảm biến nghiêng"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-16a-milo-twins-3": {
+      "title": "Milo: Bộ đôi xe thám hiểm"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-16a-luna-rover": {
+      "title": "Xe tự hành Mặt Trăng (Luna Rover)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-01a-pull": {
+      "title": "Robot kéo vật nặng"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-02a-race-car": {
+      "title": "Xe đua tốc độ"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-03a-earthquake": {
+      "title": "Máy mô phỏng động đất"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-04c-young-frog": {
+      "title": "Chú ếch con biến thái"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-05a-flower": {
+      "title": "Hoa và côn trùng thụ phấn"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-06a-floodgate": {
+      "title": "Cửa xả lũ tự động"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-7a-helicopter": {
+      "title": "Trực thăng cứu hộ"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-08a-recycling-truck": {
+      "title": "Xe phân loại rác tái chế"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-09a-robotic-arm": {
+      "title": "Cánh tay robot gắp vật"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-11a-alarm-device": {
+      "title": "Thiết bị báo động thiên tai"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-15b-joystick": {
+      "title": "Cần điều khiển (Joystick)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-01-wobble": {
+      "title": "Cơ cấu 1: Lắc lư (Wobble)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-02-drive": {
+      "title": "Cơ cấu 2: Truyền động xe (Drive)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-03-crank": {
+      "title": "Cơ cấu 3: Tay quay (Crank)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-04-walk": {
+      "title": "Cơ cấu 4: Bước đi (Walk)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-05-spin": {
+      "title": "Cơ cấu 5: Xoay tròn (Spin)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-06-flex": {
+      "title": "Cơ cấu 6: Gập uốn (Flex)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-07-reel": {
+      "title": "Cơ cấu 7: Cuộn dây tời (Reel)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-08-lift": {
+      "title": "Cơ cấu 8: Nâng hạ (Lift)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-09-grab": {
+      "title": "Cơ cấu 9: Kẹp gắp (Grab)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-10-push": {
+      "title": "Cơ cấu 10: Đẩy trượt (Push)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-11-revolve": {
+      "title": "Cơ cấu 11: Quay trục đứng (Revolve)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-12-steer": {
+      "title": "Cơ cấu 12: Bẻ lái (Steer)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-13-sweep": {
+      "title": "Cơ cấu 13: Quét gạt (Sweep)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-14-motion": {
+      "title": "Cơ cấu 14: Cảm biến chuyển động"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-15-tilt": {
+      "title": "Cơ cấu 15: Cảm biến nghiêng"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-16-turn": {
+      "title": "Cơ cấu 16: Rẽ hướng (Turn)"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-p01-cody": {
+      "title": "Dự án Cody: Robot cơ bản"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-p01a-cody-with-motion-sensor": {
+      "title": "Dự án Cody: Gắn cảm biến chuyển động"
+    },
+    "wedo2-0-official-lego-core-set-45300/45300-p01b-cody-with-tilt-sensor": {
+      "title": "Dự án Cody: Gắn cảm biến nghiêng"
     },
 
     "wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7": {

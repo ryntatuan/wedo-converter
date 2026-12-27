@@ -3,6 +3,7 @@
   "outputDir": "app/public/content",
   "cacheFile": ".converter-cache.json",
   "includeVideos": false,
+  "minSlides": 6,
   "webp": {
     "maxWidth": 1600,
     "quality": 80,

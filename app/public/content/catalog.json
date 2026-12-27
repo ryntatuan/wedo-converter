@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T00:38:09+07:00",
+  "generatedAt": "2026-12-28T00:59:15+07:00",
   "stats": {
     "courses": 13,
-    "lessons": 110,
-    "slides": 3030,
-    "totalSizeMB": 174.87
+    "lessons": 102,
+    "slides": 4129,
+    "totalSizeMB": 228.71
   },
   "courses": [
     {
@@ -85,270 +85,6 @@
           "slideCount": 27,
           "hasProgramSlide": false,
           "manifest": "courses/18th-bionic-engineering-building-diagram/20-christmas-carriage/manifest.json"
-        }
-      ]
-    },
-    {
-      "id": "wedo2-0-48-sections-with-program",
-      "title": "48 Bài Lắp ráp & Lập trình",
-      "cover": "courses/wedo2-0-48-sections-with-program/02intelligent-voice-robot/cover.webp",
-      "lessonCount": 32,
-      "lessons": [
-        {
-          "id": "02intelligent-voice-robot",
-          "title": "02. Robot điều khiển giọng nói",
-          "cover": "courses/wedo2-0-48-sections-with-program/02intelligent-voice-robot/cover.webp",
-          "slideCount": 4,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/02intelligent-voice-robot/manifest.json"
-        },
-        {
-          "id": "05football-shooter",
-          "title": "05. Máy sút bóng",
-          "cover": "courses/wedo2-0-48-sections-with-program/05football-shooter/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/05football-shooter/manifest.json"
-        },
-        {
-          "id": "06-puppy",
-          "title": "06. Chú cún con",
-          "cover": "courses/wedo2-0-48-sections-with-program/06-puppy/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/06-puppy/manifest.json"
-        },
-        {
-          "id": "07-mousetrap",
-          "title": "07. Bẫy chuột thông minh",
-          "cover": "courses/wedo2-0-48-sections-with-program/07-mousetrap/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/07-mousetrap/manifest.json"
-        },
-        {
-          "id": "08-turtle",
-          "title": "08. Chú rùa bò",
-          "cover": "courses/wedo2-0-48-sections-with-program/08-turtle/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/08-turtle/manifest.json"
-        },
-        {
-          "id": "10-crocodile",
-          "title": "10. Cá sấu há miệng",
-          "cover": "courses/wedo2-0-48-sections-with-program/10-crocodile/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/10-crocodile/manifest.json"
-        },
-        {
-          "id": "11-plant-pollination",
-          "title": "11. Thụ phấn cho hoa",
-          "cover": "courses/wedo2-0-48-sections-with-program/11-plant-pollination/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/11-plant-pollination/manifest.json"
-        },
-        {
-          "id": "12-venus-flytrap",
-          "title": "12. Cây bắt ruồi",
-          "cover": "courses/wedo2-0-48-sections-with-program/12-venus-flytrap/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/12-venus-flytrap/manifest.json"
-        },
-        {
-          "id": "13-lunar-rover",
-          "title": "13. Xe thám hiểm Mặt Trăng",
-          "cover": "courses/wedo2-0-48-sections-with-program/13-lunar-rover/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/13-lunar-rover/manifest.json"
-        },
-        {
-          "id": "14-car-tug-of-war",
-          "title": "14. Xe kéo co",
-          "cover": "courses/wedo2-0-48-sections-with-program/14-car-tug-of-war/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/14-car-tug-of-war/manifest.json"
-        },
-        {
-          "id": "18-gyro-launcher",
-          "title": "18. Máy phóng con quay",
-          "cover": "courses/wedo2-0-48-sections-with-program/18-gyro-launcher/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/18-gyro-launcher/manifest.json"
-        },
-        {
-          "id": "19-electric-fan",
-          "title": "19. Quạt điện",
-          "cover": "courses/wedo2-0-48-sections-with-program/19-electric-fan/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/19-electric-fan/manifest.json"
-        },
-        {
-          "id": "22-food-delivery-robot",
-          "title": "22. Robot giao đồ ăn",
-          "cover": "courses/wedo2-0-48-sections-with-program/22-food-delivery-robot/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/22-food-delivery-robot/manifest.json"
-        },
-        {
-          "id": "26-prosthetic-manipulator",
-          "title": "26. Cánh tay robot",
-          "cover": "courses/wedo2-0-48-sections-with-program/26-prosthetic-manipulator/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/26-prosthetic-manipulator/manifest.json"
-        },
-        {
-          "id": "27-monorail",
-          "title": "27. Tàu một ray",
-          "cover": "courses/wedo2-0-48-sections-with-program/27-monorail/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/27-monorail/manifest.json"
-        },
-        {
-          "id": "29-dump-truck",
-          "title": "29. Xe ben đổ đất",
-          "cover": "courses/wedo2-0-48-sections-with-program/29-dump-truck/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/29-dump-truck/manifest.json"
-        },
-        {
-          "id": "30forklift",
-          "title": "30. Xe nâng hàng",
-          "cover": "courses/wedo2-0-48-sections-with-program/30forklift/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/30forklift/manifest.json"
-        },
-        {
-          "id": "31-garbage-truck",
-          "title": "31. Xe chở rác",
-          "cover": "courses/wedo2-0-48-sections-with-program/31-garbage-truck/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/31-garbage-truck/manifest.json"
-        },
-        {
-          "id": "32-helicopters",
-          "title": "32. Máy bay trực thăng",
-          "cover": "courses/wedo2-0-48-sections-with-program/32-helicopters/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/32-helicopters/manifest.json"
-        },
-        {
-          "id": "33-elevator",
-          "title": "33. Thang máy tự động",
-          "cover": "courses/wedo2-0-48-sections-with-program/33-elevator/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/33-elevator/manifest.json"
-        },
-        {
-          "id": "34car-crane",
-          "title": "34. Xe cần cẩu",
-          "cover": "courses/wedo2-0-48-sections-with-program/34car-crane/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/34car-crane/manifest.json"
-        },
-        {
-          "id": "35-tower-crane",
-          "title": "35. Cần cẩu tháp (Mẫu 1)",
-          "cover": "courses/wedo2-0-48-sections-with-program/35-tower-crane/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/35-tower-crane/manifest.json"
-        },
-        {
-          "id": "35tower-crane",
-          "title": "35. Cần cẩu tháp (Mẫu 2)",
-          "cover": "courses/wedo2-0-48-sections-with-program/35tower-crane/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/35tower-crane/manifest.json"
-        },
-        {
-          "id": "37-big-bird-feeding",
-          "title": "37. Chim mẹ bón mồi",
-          "cover": "courses/wedo2-0-48-sections-with-program/37-big-bird-feeding/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/37-big-bird-feeding/manifest.json"
-        },
-        {
-          "id": "39-corsair",
-          "title": "39. Thuyền cướp biển lắc lư",
-          "cover": "courses/wedo2-0-48-sections-with-program/39-corsair/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/39-corsair/manifest.json"
-        },
-        {
-          "id": "41-rotating-flying-chair",
-          "title": "41. Đu quay ghế bay",
-          "cover": "courses/wedo2-0-48-sections-with-program/41-rotating-flying-chair/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/41-rotating-flying-chair/manifest.json"
-        },
-        {
-          "id": "42-shooting-machine-count",
-          "title": "42. Máy bắn bóng đếm điểm",
-          "cover": "courses/wedo2-0-48-sections-with-program/42-shooting-machine-count/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/42-shooting-machine-count/manifest.json"
-        },
-        {
-          "id": "43-money-counting-machine",
-          "title": "43. Máy đếm tiền",
-          "cover": "courses/wedo2-0-48-sections-with-program/43-money-counting-machine/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/43-money-counting-machine/manifest.json"
-        },
-        {
-          "id": "44-automatic-target-drone",
-          "title": "44. Bia ngắm tự động",
-          "cover": "courses/wedo2-0-48-sections-with-program/44-automatic-target-drone/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/44-automatic-target-drone/manifest.json"
-        },
-        {
-          "id": "45-earthquake-simulator",
-          "title": "45. Máy mô phỏng động đất",
-          "cover": "courses/wedo2-0-48-sections-with-program/45-earthquake-simulator/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/45-earthquake-simulator/manifest.json"
-        },
-        {
-          "id": "47vending-machines",
-          "title": "47. Máy bán hàng tự động",
-          "cover": "courses/wedo2-0-48-sections-with-program/47vending-machines/cover.webp",
-          "slideCount": 4,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/47vending-machines/manifest.json"
-        },
-        {
-          "id": "48-bipedal-robot",
-          "title": "48. Robot đi bằng hai chân",
-          "cover": "courses/wedo2-0-48-sections-with-program/48-bipedal-robot/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-48-sections-with-program/48-bipedal-robot/manifest.json"
         }
       ]
     },
@@ -809,10 +545,338 @@
       ]
     },
     {
+      "id": "wedo2-0-official-lego-core-set-45300",
+      "title": "Bộ Chính hãng LEGO WeDo 2.0 (40 Bài)",
+      "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/cover.webp",
+      "lessonCount": 40,
+      "lessons": [
+        {
+          "id": "45300-01-wobble",
+          "title": "Cơ cấu 1: Lắc lư (Wobble)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/cover.webp",
+          "slideCount": 15,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/manifest.json"
+        },
+        {
+          "id": "45300-01a-pull",
+          "title": "Robot kéo vật nặng",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01a-pull/cover.webp",
+          "slideCount": 36,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-01a-pull/manifest.json"
+        },
+        {
+          "id": "45300-02-drive",
+          "title": "Cơ cấu 2: Truyền động xe (Drive)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-02-drive/cover.webp",
+          "slideCount": 18,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-02-drive/manifest.json"
+        },
+        {
+          "id": "45300-02a-race-car",
+          "title": "Xe đua tốc độ",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-02a-race-car/cover.webp",
+          "slideCount": 29,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-02a-race-car/manifest.json"
+        },
+        {
+          "id": "45300-03-crank",
+          "title": "Cơ cấu 3: Tay quay (Crank)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-03-crank/cover.webp",
+          "slideCount": 15,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-03-crank/manifest.json"
+        },
+        {
+          "id": "45300-03a-earthquake",
+          "title": "Máy mô phỏng động đất",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-03a-earthquake/cover.webp",
+          "slideCount": 48,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-03a-earthquake/manifest.json"
+        },
+        {
+          "id": "45300-04-walk",
+          "title": "Cơ cấu 4: Bước đi (Walk)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-04-walk/cover.webp",
+          "slideCount": 22,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-04-walk/manifest.json"
+        },
+        {
+          "id": "45300-04c-young-frog",
+          "title": "Chú ếch con biến thái",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-04c-young-frog/cover.webp",
+          "slideCount": 32,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-04c-young-frog/manifest.json"
+        },
+        {
+          "id": "45300-05-spin",
+          "title": "Cơ cấu 5: Xoay tròn (Spin)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-05-spin/cover.webp",
+          "slideCount": 25,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-05-spin/manifest.json"
+        },
+        {
+          "id": "45300-05a-flower",
+          "title": "Hoa và côn trùng thụ phấn",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-05a-flower/cover.webp",
+          "slideCount": 51,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-05a-flower/manifest.json"
+        },
+        {
+          "id": "45300-06-flex",
+          "title": "Cơ cấu 6: Gập uốn (Flex)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-06-flex/cover.webp",
+          "slideCount": 27,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-06-flex/manifest.json"
+        },
+        {
+          "id": "45300-06a-floodgate",
+          "title": "Cửa xả lũ tự động",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-06a-floodgate/cover.webp",
+          "slideCount": 40,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-06a-floodgate/manifest.json"
+        },
+        {
+          "id": "45300-07-reel",
+          "title": "Cơ cấu 7: Cuộn dây tời (Reel)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-07-reel/cover.webp",
+          "slideCount": 28,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-07-reel/manifest.json"
+        },
+        {
+          "id": "45300-7a-helicopter",
+          "title": "Trực thăng cứu hộ",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-7a-helicopter/cover.webp",
+          "slideCount": 57,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-7a-helicopter/manifest.json"
+        },
+        {
+          "id": "45300-08-lift",
+          "title": "Cơ cấu 8: Nâng hạ (Lift)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-08-lift/cover.webp",
+          "slideCount": 34,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-08-lift/manifest.json"
+        },
+        {
+          "id": "45300-08a-recycling-truck",
+          "title": "Xe phân loại rác tái chế",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-08a-recycling-truck/cover.webp",
+          "slideCount": 50,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-08a-recycling-truck/manifest.json"
+        },
+        {
+          "id": "45300-09-grab",
+          "title": "Cơ cấu 9: Kẹp gắp (Grab)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-09-grab/cover.webp",
+          "slideCount": 31,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-09-grab/manifest.json"
+        },
+        {
+          "id": "45300-09a-robotic-arm",
+          "title": "Cánh tay robot gắp vật",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-09a-robotic-arm/cover.webp",
+          "slideCount": 85,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-09a-robotic-arm/manifest.json"
+        },
+        {
+          "id": "45300-10-push",
+          "title": "Cơ cấu 10: Đẩy trượt (Push)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-10-push/cover.webp",
+          "slideCount": 34,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-10-push/manifest.json"
+        },
+        {
+          "id": "45300-11-revolve",
+          "title": "Cơ cấu 11: Quay trục đứng (Revolve)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-11-revolve/cover.webp",
+          "slideCount": 34,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-11-revolve/manifest.json"
+        },
+        {
+          "id": "45300-11a-alarm-device",
+          "title": "Thiết bị báo động thiên tai",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-11a-alarm-device/cover.webp",
+          "slideCount": 71,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-11a-alarm-device/manifest.json"
+        },
+        {
+          "id": "45300-12-steer",
+          "title": "Cơ cấu 12: Bẻ lái (Steer)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-12-steer/cover.webp",
+          "slideCount": 41,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-12-steer/manifest.json"
+        },
+        {
+          "id": "45300-13-sweep",
+          "title": "Cơ cấu 13: Quét gạt (Sweep)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-13-sweep/cover.webp",
+          "slideCount": 22,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-13-sweep/manifest.json"
+        },
+        {
+          "id": "45300-14-motion",
+          "title": "Cơ cấu 14: Cảm biến chuyển động",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-14-motion/cover.webp",
+          "slideCount": 17,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-14-motion/manifest.json"
+        },
+        {
+          "id": "45300-15-tilt",
+          "title": "Cơ cấu 15: Cảm biến nghiêng",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-15-tilt/cover.webp",
+          "slideCount": 18,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-15-tilt/manifest.json"
+        },
+        {
+          "id": "45300-15b-joystick",
+          "title": "Cần điều khiển (Joystick)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-15b-joystick/cover.webp",
+          "slideCount": 22,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-15b-joystick/manifest.json"
+        },
+        {
+          "id": "45300-16-milo",
+          "title": "Robot thám hiểm Milo",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16-milo/cover.webp",
+          "slideCount": 32,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16-milo/manifest.json"
+        },
+        {
+          "id": "45300-16-turn",
+          "title": "Cơ cấu 16: Rẽ hướng (Turn)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16-turn/cover.webp",
+          "slideCount": 47,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16-turn/manifest.json"
+        },
+        {
+          "id": "45300-16a-luna-rover",
+          "title": "Xe tự hành Mặt Trăng (Luna Rover)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-luna-rover/cover.webp",
+          "slideCount": 75,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-luna-rover/manifest.json"
+        },
+        {
+          "id": "45300-16a-milo-arm-1-modified-24102016",
+          "title": "Milo: Cánh tay cảm biến (Cải tiến)",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1-modified-24102016/cover.webp",
+          "slideCount": 14,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1-modified-24102016/manifest.json"
+        },
+        {
+          "id": "45300-16a-milo-arm-1",
+          "title": "Milo: Cánh tay cảm biến chuyển động",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1/cover.webp",
+          "slideCount": 14,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1/manifest.json"
+        },
+        {
+          "id": "45300-16a-milo-arm-2",
+          "title": "Milo: Cánh tay cảm biến nghiêng",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-2/cover.webp",
+          "slideCount": 19,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-2/manifest.json"
+        },
+        {
+          "id": "45300-16a-milo-twins-3",
+          "title": "Milo: Bộ đôi xe thám hiểm",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-twins-3/cover.webp",
+          "slideCount": 20,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-twins-3/manifest.json"
+        },
+        {
+          "id": "45300-easystart-m1",
+          "title": "Khởi động 1: Ốc sên phát sáng",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m1/cover.webp",
+          "slideCount": 8,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m1/manifest.json"
+        },
+        {
+          "id": "45300-easystart-m2",
+          "title": "Khởi động 2: Quạt làm mát",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m2/cover.webp",
+          "slideCount": 11,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m2/manifest.json"
+        },
+        {
+          "id": "45300-easystart-m3",
+          "title": "Khởi động 3: Vệ tinh di động",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m3/cover.webp",
+          "slideCount": 19,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m3/manifest.json"
+        },
+        {
+          "id": "45300-easystart-m4",
+          "title": "Khởi động 4: Robot gián điệp",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m4/cover.webp",
+          "slideCount": 20,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m4/manifest.json"
+        },
+        {
+          "id": "45300-p01-cody",
+          "title": "Dự án Cody: Robot cơ bản",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-p01-cody/cover.webp",
+          "slideCount": 6,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01-cody/manifest.json"
+        },
+        {
+          "id": "45300-p01a-cody-with-motion-sensor",
+          "title": "Dự án Cody: Gắn cảm biến chuyển động",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-p01a-cody-with-motion-sensor/cover.webp",
+          "slideCount": 6,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01a-cody-with-motion-sensor/manifest.json"
+        },
+        {
+          "id": "45300-p01b-cody-with-tilt-sensor",
+          "title": "Dự án Cody: Gắn cảm biến nghiêng",
+          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-p01b-cody-with-tilt-sensor/cover.webp",
+          "slideCount": 6,
+          "hasProgramSlide": false,
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01b-cody-with-tilt-sensor/manifest.json"
+        }
+      ]
+    },
+    {
       "id": "wedo2-0-phoenix-robot-12-lesson",
       "title": "Robot Phoenix (12 Bài)",
       "cover": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/cover.webp",
-      "lessonCount": 9,
+      "lessonCount": 1,
       "lessons": [
         {
           "id": "ferris-wheel-lesson-7",
@@ -821,70 +885,6 @@
           "slideCount": 62,
           "hasProgramSlide": false,
           "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/manifest.json"
-        },
-        {
-          "id": "10automatic-hospital-bed",
-          "title": "10. Giường bệnh tự động",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/10automatic-hospital-bed/cover.webp",
-          "slideCount": 5,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/10automatic-hospital-bed/manifest.json"
-        },
-        {
-          "id": "12-money-counting-machine",
-          "title": "12. Máy đếm tiền",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/12-money-counting-machine/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/12-money-counting-machine/manifest.json"
-        },
-        {
-          "id": "13-mousetrap",
-          "title": "13. Bẫy chuột",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/13-mousetrap/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/13-mousetrap/manifest.json"
-        },
-        {
-          "id": "14-sensor-trash-can",
-          "title": "14. Thùng rác cảm ứng",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/14-sensor-trash-can/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/14-sensor-trash-can/manifest.json"
-        },
-        {
-          "id": "wedo-construction-picture-card-27",
-          "title": "Thẻ lắp ráp tổng hợp 27",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/wedo-construction-picture-card-27/cover.webp",
-          "slideCount": 4,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/wedo-construction-picture-card-27/manifest.json"
-        },
-        {
-          "id": "11",
-          "title": "Thùng rác cảm ứng (11 bước)",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/11/cover.webp",
-          "slideCount": 2,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/11/manifest.json"
-        },
-        {
-          "id": "13",
-          "title": "Bẫy chuột (13 bước)",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/13/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/13/manifest.json"
-        },
-        {
-          "id": "17",
-          "title": "Giường bệnh tự động (17 bước)",
-          "cover": "courses/wedo2-0-phoenix-robot-12-lesson/17/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/17/manifest.json"
         }
       ]
     },
@@ -892,7 +892,7 @@
       "id": "wedo2-0-self-developed-course-13-lessons",
       "title": "Khóa học Sáng tạo Tự phát triển (13 Bài)",
       "cover": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/cover.webp",
-      "lessonCount": 12,
+      "lessonCount": 4,
       "lessons": [
         {
           "id": "3b-dinosaur",
@@ -903,44 +903,12 @@
           "manifest": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/manifest.json"
         },
         {
-          "id": "4b-orangutan",
-          "title": "Đười ươi 4B",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/4b-orangutan/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/4b-orangutan/manifest.json"
-        },
-        {
-          "id": "cannon",
-          "title": "Súng thần công",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/cannon/cover.webp",
-          "slideCount": 5,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/cannon/manifest.json"
-        },
-        {
           "id": "forklift",
           "title": "Xe nâng hàng",
           "cover": "courses/wedo2-0-self-developed-course-13-lessons/forklift/cover.webp",
           "slideCount": 7,
           "hasProgramSlide": true,
           "manifest": "courses/wedo2-0-self-developed-course-13-lessons/forklift/manifest.json"
-        },
-        {
-          "id": "kowtow-machine",
-          "title": "Robot gật đầu chào",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/kowtow-machine/cover.webp",
-          "slideCount": 4,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/kowtow-machine/manifest.json"
-        },
-        {
-          "id": "mechanical-claw",
-          "title": "Càng gắp cơ khí",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/mechanical-claw/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/mechanical-claw/manifest.json"
         },
         {
           "id": "monkey",
@@ -951,44 +919,12 @@
           "manifest": "courses/wedo2-0-self-developed-course-13-lessons/monkey/manifest.json"
         },
         {
-          "id": "off-road-modification",
-          "title": "Xe địa hình cải tiến",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/off-road-modification/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/off-road-modification/manifest.json"
-        },
-        {
-          "id": "oscillating-fan",
-          "title": "Quạt xoay đảo chiều",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/oscillating-fan/cover.webp",
-          "slideCount": 1,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/oscillating-fan/manifest.json"
-        },
-        {
           "id": "password-box",
           "title": "Hộp mật khẩu",
           "cover": "courses/wedo2-0-self-developed-course-13-lessons/password-box/cover.webp",
           "slideCount": 7,
           "hasProgramSlide": true,
           "manifest": "courses/wedo2-0-self-developed-course-13-lessons/password-box/manifest.json"
-        },
-        {
-          "id": "speed-controllable-rotating-flying-chair",
-          "title": "Đu quay điều chỉnh tốc độ",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/speed-controllable-rotating-flying-chair/cover.webp",
-          "slideCount": 4,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/speed-controllable-rotating-flying-chair/manifest.json"
-        },
-        {
-          "id": "stimulation-facilities",
-          "title": "Trò chơi cảm giác mạnh",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/stimulation-facilities/cover.webp",
-          "slideCount": 3,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/stimulation-facilities/manifest.json"
         }
       ]
     }

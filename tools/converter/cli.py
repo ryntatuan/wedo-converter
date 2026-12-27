@@ -395,6 +395,7 @@ def main() -> int:
     output_dir = args.output or (REPO_ROOT / cfg.get("outputDir", "app/public/content"))
     cache_path = REPO_ROOT / cfg.get("cacheFile", ".converter-cache.json")
     webp_cfg = cfg.get("webp", {})
+    min_slides = int(cfg.get("minSlides", 1))
 
     profiles = cfg.get("profiles", {})
     profile_patterns = profiles.get(args.profile)
@@ -470,6 +471,13 @@ def main() -> int:
                     f"slides={len(manifest['slides'])}{flag}"
                 )
 
+            slide_count = len(manifest.get("slides", []))
+            if slide_count < min_slides:
+                if lesson_dir.exists():
+                    shutil.rmtree(lesson_dir)
+                print(f"  [SKIP]  {key} (only {slide_count} < minSlides={min_slides})")
+                continue
+
             # Register into course catalog
             course_ov = overrides_cfg.get("courses", {}).get(lesson.course_id, {})
             course_title = course_ov.get("title") or lesson.course_raw_name
@@ -519,6 +527,21 @@ def main() -> int:
 
     # Save cache
     cache_path.write_text(json.dumps(new_cache, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # On full generation, prune stale/skipped directories from output/courses
+    courses_root = output_dir / "courses"
+    if args.profile == "all" and not args.course and courses_root.exists():
+        active_lessons = {(c["id"], l["id"]) for c in courses_map.values() for l in c["lessons"]}
+        active_courses = {c["id"] for c in courses_map.values()}
+        for cdir in list(courses_root.iterdir()):
+            if not cdir.is_dir():
+                continue
+            if cdir.name not in active_courses:
+                shutil.rmtree(cdir)
+                continue
+            for ldir in list(cdir.iterdir()):
+                if ldir.is_dir() and (cdir.name, ldir.name) not in active_lessons:
+                    shutil.rmtree(ldir)
 
     # Compute total size of generated courses currently listed in catalog
     courses_list = list(courses_map.values())
