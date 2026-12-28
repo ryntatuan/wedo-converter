@@ -39,23 +39,15 @@ interface HomePageProps {
 type HomeFilter = 'all' | 'in-progress' | 'completed';
 type GroupMode = 'topics' | 'courses';
 
-/** Custom friendly LEGO brick mascot SVG (no emoji, scales crisply) */
+/** Cohesive WeDo Builder logo mark (matches favicon & Android launcher icon) */
 function BrickMascotSvg() {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      className="w-12 h-12 sm:w-14 sm:h-14 animate-bob shrink-0"
+    <img
+      src="./favicon.svg"
+      alt=""
       aria-hidden="true"
-    >
-      <rect x="14" y="8" width="14" height="10" rx="3" fill="#fbbf24" stroke="#92400e" strokeWidth="2.5" />
-      <rect x="36" y="8" width="14" height="10" rx="3" fill="#fbbf24" stroke="#92400e" strokeWidth="2.5" />
-      <rect x="8" y="16" width="48" height="38" rx="10" fill="#f59e0b" stroke="#92400e" strokeWidth="2.5" />
-      <circle cx="24" cy="33" r="4.2" fill="#0f172a" />
-      <circle cx="40" cy="33" r="4.2" fill="#0f172a" />
-      <circle cx="25.2" cy="31.7" r="1.3" fill="#ffffff" />
-      <circle cx="41.2" cy="31.7" r="1.3" fill="#ffffff" />
-      <path d="M24 42 Q32 48 40 42" fill="none" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
-    </svg>
+      className="w-13 h-13 sm:w-14 sm:h-14 animate-bob shrink-0 drop-shadow-sm"
+    />
   );
 }
 
