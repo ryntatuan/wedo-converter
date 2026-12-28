@@ -98,10 +98,10 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          ANDROID_VERSION_CODE: ${{ 100 + github.run_number }}
-          ANDROID_VERSION_NAME: 1.0.${{ github.run_number }}
         run: |
           chmod +x gradlew
+          export ANDROID_VERSION_CODE=$((100 + ${GITHUB_RUN_NUMBER:-1}))
+          export ANDROID_VERSION_NAME="1.0.${GITHUB_RUN_NUMBER:-0}"
           if [ -n "$KEYSTORE_B64" ]; then
             KS_FILE="${{ runner.temp }}/wedo-builder.jks"
             printf '%s' "$KEYSTORE_B64" | base64 -d > "$KS_FILE"
