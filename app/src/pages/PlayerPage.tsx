@@ -38,11 +38,12 @@ interface PlayerPageProps {
 
 export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: PlayerPageProps) {
   const realCourseId = lesson.courseId ?? course.id;
-  const { downloadedMap, progressMap, downloadLesson } = useOfflineLessons();
+  const { downloadedMap, progressMap, errorMap, downloadLesson } = useOfflineLessons();
   const oKey = offlineKey(realCourseId, lesson.id);
   const bundled = isLessonBundled(realCourseId, lesson.id);
   const isDownloaded = Boolean(downloadedMap[oKey]);
   const dlPct = progressMap[oKey];
+  const dlErr = errorMap[oKey];
   const offlineState: 'bundled' | 'downloaded' | 'downloading' | 'remote' | 'unconfigured' = bundled
     ? 'bundled'
     : isDownloaded
@@ -174,7 +175,12 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         if (e.key === 'Escape') setDrawerOpen(false);
         return;
       }
-      if (e.key === 'ArrowRight' || e.key === ' ') {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === ' ') {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return;
         e.preventDefault();
         handleNext();
       } else if (e.key === 'ArrowLeft') {
@@ -212,11 +218,26 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
     );
   }
 
-  if (!manifest || !currentSlide) {
+  if (!manifest) {
     return (
       <div className="h-full flex flex-col items-center justify-center bg-[#f4f7fb] gap-3">
         <div className="w-12 h-12 rounded-full border-4 border-[#006cb7]/25 border-t-[#006cb7] animate-spin" />
         <p className="text-sm font-bold text-slate-600">Đang mở hướng dẫn lắp ráp...</p>
+      </div>
+    );
+  }
+
+  if (!currentSlide) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center p-6 text-center bg-[#f4f7fb]">
+        <p className="text-lg font-extrabold text-red-600 mb-3">Bài học chưa có trang hướng dẫn</p>
+        <button
+          type="button"
+          onClick={onBack}
+          className="h-12 px-6 rounded-2xl bg-[#006cb7] text-white font-extrabold cursor-pointer"
+        >
+          Quay lại danh sách
+        </button>
       </div>
     );
   }
@@ -229,6 +250,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         muted={muted}
         offlineState={offlineState}
         downloadPct={dlPct}
+        downloadError={dlErr}
         onSaveOffline={() => void downloadLesson(realCourseId, lesson.id)}
         onBack={onBack}
         onToggleMuted={handleToggleMuted}

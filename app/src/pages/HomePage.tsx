@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   CheckCircle2,
@@ -130,11 +130,13 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
   const trimmed = query.trim();
   const normalizedQuery = normalizeVietnamese(trimmed);
 
-  // Auto-open panel once when a bulk download finishes with failed items, still allowing "Đóng"
+  // Auto-open panel once per failure transition, not on every HomePage remount
+  const prevFailedRef = useRef(bulk.failed);
   useEffect(() => {
-    if (bulk.failed > 0) {
+    if (bulk.failed > prevFailedRef.current) {
       setShowBulkPanel(true);
     }
+    prevFailedRef.current = bulk.failed;
   }, [bulk.failed]);
 
   const searchResults = useMemo(() => {

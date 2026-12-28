@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Blocks,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -20,6 +21,7 @@ interface TopBarProps {
   muted: boolean;
   offlineState?: 'bundled' | 'downloaded' | 'downloading' | 'remote' | 'unconfigured';
   downloadPct?: number;
+  downloadError?: string;
   onSaveOffline?: () => void;
   onBack: () => void;
   onToggleMuted: () => void;
@@ -48,6 +50,7 @@ export function PlayerTopBar({
   muted,
   offlineState,
   downloadPct,
+  downloadError,
   onSaveOffline,
   onBack,
   onToggleMuted,
@@ -55,7 +58,7 @@ export function PlayerTopBar({
 }: TopBarProps) {
   const badge = getKindBadge(slide);
   return (
-    <header className="min-h-[60px] sm:min-h-[68px] px-3 sm:px-5 pt-[env(safe-area-inset-top)] bg-[#f8fbff] border-b-2 border-slate-200 flex items-center justify-between gap-2.5 shrink-0 z-30">
+    <header className="min-h-[60px] sm:min-h-[68px] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-5 pt-[env(safe-area-inset-top)] bg-[#f8fbff] border-b-2 border-slate-200 flex items-center justify-between gap-2.5 shrink-0 z-30">
       <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
         <button
           type="button"
@@ -84,11 +87,16 @@ export function PlayerTopBar({
           <button
             type="button"
             onClick={onSaveOffline}
-            aria-label="Tải bài học về máy xem offline"
-            className="brick-btn min-h-[46px] px-3.5 rounded-2xl bg-amber-300 hover:bg-amber-400 border-2 border-amber-400 border-b-4 border-b-amber-500 text-amber-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+            title={downloadError || 'Tải bài học về máy xem offline'}
+            aria-label={downloadError ? `Thử tải lại offline (${downloadError})` : 'Tải bài học về máy xem offline'}
+            className={`brick-btn min-h-[46px] px-3.5 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
+              downloadError
+                ? 'bg-rose-100 hover:bg-rose-200 border-rose-300 border-b-rose-400 text-rose-800'
+                : 'bg-amber-300 hover:bg-amber-400 border-amber-400 border-b-amber-500 text-amber-950'
+            }`}
           >
             <Download className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Lưu offline</span>
+            <span className="hidden sm:inline">{downloadError ? 'Thử tải lại' : 'Lưu offline'}</span>
           </button>
         )}
         {offlineState === 'downloading' && (
@@ -180,7 +188,7 @@ interface BottomBarProps {
 export function PlayerBottomBar({ currentIndex, total, onOpenDrawer }: BottomBarProps) {
   const pct = total > 1 ? Math.round(((currentIndex + 1) / total) * 100) : 100;
   return (
-    <footer className="min-h-[60px] sm:min-h-[66px] px-3 sm:px-6 pb-[env(safe-area-inset-bottom)] bg-[#f8fbff] border-t-2 border-slate-200 flex items-center gap-3 sm:gap-4 shrink-0 z-30">
+    <footer className="min-h-[60px] sm:min-h-[66px] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 pb-[env(safe-area-inset-bottom)] bg-[#f8fbff] border-t-2 border-slate-200 flex items-center gap-3 sm:gap-4 shrink-0 z-30">
       <button
         type="button"
         onClick={onOpenDrawer}
@@ -220,6 +228,32 @@ interface ThumbnailDrawerProps {
   onClose: () => void;
 }
 
+function DrawerThumbImg({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (failed || !src) {
+    return (
+      <div className="w-full h-20 rounded-xl bg-slate-50 flex items-center justify-center text-slate-300">
+        <Blocks className="w-7 h-7" aria-hidden="true" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="w-full h-20 object-contain rounded-xl bg-slate-50"
+    />
+  );
+}
+
 export function ThumbnailDrawer({
   open,
   courseId,
@@ -248,10 +282,10 @@ export function ThumbnailDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
-        className="bg-white rounded-t-[28px] border-t-4 border-[#006cb7] shadow-2xl p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        className="bg-white rounded-t-[28px] border-t-4 border-[#006cb7] shadow-2xl max-h-[75dvh] flex flex-col pt-4 sm:pt-5 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between mb-3.5">
+        <div className="flex items-center justify-between mb-3.5 shrink-0">
           <h2 id="drawer-title" className="font-display text-lg font-extrabold text-slate-900">
             Chọn nhanh bước lắp ráp ({slides.length} trang)
           </h2>
@@ -296,11 +330,9 @@ export function ThumbnailDrawer({
                       : 'border-slate-200 hover:border-[#006cb7]/60'
                 }`}
               >
-                <img
+                <DrawerThumbImg
                   src={resolveLessonAssetUrl(courseId, lessonId, s.thumb)}
                   alt={label}
-                  loading="lazy"
-                  className="w-full h-20 object-contain rounded-xl bg-slate-50"
                 />
                 <div
                   className={`mt-1.5 text-xs font-extrabold truncate ${

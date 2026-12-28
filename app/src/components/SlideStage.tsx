@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Hand, Minus, Plus, RotateCcw, X } from 'lucide-react';
+import { Hand, Minus, Plus, RefreshCw, RotateCcw, WifiOff, X } from 'lucide-react';
 import type { SlideItem } from '../types/content';
 import { resolveLessonAssetUrl } from '../services/contentService';
 
@@ -32,6 +32,8 @@ export function SlideStage({
   const [scale, setScale] = useState(1);
   const [tx, setTx] = useState(0);
   const [ty, setTy] = useState(0);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
   const [showHint, setShowHint] = useState(() => {
     try {
       return localStorage.getItem(HINT_DISMISSED_KEY) !== '1';
@@ -44,6 +46,10 @@ export function SlideStage({
   const dragStartRef = useRef<{ x: number; y: number; tx: number; ty: number; scale: number } | null>(null);
   const pinchStartRef = useRef<{ dist: number; scale: number } | null>(null);
   const lastTapRef = useRef<number>(0);
+  const movedRef = useRef<boolean>(false);
+  const transformRef = useRef<{ scale: number; tx: number; ty: number }>({ scale: 1, tx: 0, ty: 0 });
+
+  transformRef.current = { scale, tx, ty };
 
   const dismissHint = () => {
     if (!showHint) return;
@@ -78,6 +84,7 @@ export function SlideStage({
 
   useEffect(() => {
     resetZoom();
+    setFailedKey(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, resetSignal]);
 
@@ -91,7 +98,8 @@ export function SlideStage({
 
   const applyScale = (nextScale: number) => {
     const s = clampScale(nextScale);
-    const clamped = clampTranslate(tx, ty, s);
+    const cur = transformRef.current;
+    const clamped = clampTranslate(cur.tx, cur.ty, s);
     setScale(s);
     setTx(clamped.x);
     setTy(clamped.y);
@@ -102,24 +110,28 @@ export function SlideStage({
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     e.currentTarget.setPointerCapture(e.pointerId);
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const cur = transformRef.current;
 
     if (pointersRef.current.size === 1) {
+      movedRef.current = false;
       const now = Date.now();
       if (now - lastTapRef.current < 270) {
         lastTapRef.current = 0;
         dismissHint();
-        if (scale > 1.05) resetZoom();
+        if (cur.scale > 1.05) resetZoom();
         else applyScale(2.2);
         return;
       }
       lastTapRef.current = now;
-      dragStartRef.current = { x: e.clientX, y: e.clientY, tx, ty, scale };
+      dragStartRef.current = { x: e.clientX, y: e.clientY, tx: cur.tx, ty: cur.ty, scale: cur.scale };
       pinchStartRef.current = null;
     } else if (pointersRef.current.size === 2) {
+      movedRef.current = true;
+      lastTapRef.current = 0;
       dismissHint();
       const pts = Array.from(pointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-      pinchStartRef.current = { dist: Math.max(dist, 1), scale };
+      pinchStartRef.current = { dist: Math.max(dist, 1), scale: cur.scale };
       dragStartRef.current = null;
     }
   };
@@ -127,12 +139,13 @@ export function SlideStage({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!pointersRef.current.has(e.pointerId)) return;
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const cur = transformRef.current;
 
     if (pointersRef.current.size === 2 && pinchStartRef.current) {
       const pts = Array.from(pointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       const nextScale = clampScale(pinchStartRef.current.scale * (dist / pinchStartRef.current.dist));
-      const clamped = clampTranslate(tx, ty, nextScale);
+      const clamped = clampTranslate(cur.tx, cur.ty, nextScale);
       setScale(nextScale);
       setTx(clamped.x);
       setTy(clamped.y);
@@ -140,21 +153,28 @@ export function SlideStage({
       return;
     }
 
-    if (pointersRef.current.size === 1 && dragStartRef.current && scale > 1.02) {
+    if (pointersRef.current.size === 1 && dragStartRef.current) {
       const dx = e.clientX - dragStartRef.current.x;
       const dy = e.clientY - dragStartRef.current.y;
-      const clamped = clampTranslate(dragStartRef.current.tx + dx, dragStartRef.current.ty + dy, scale);
-      setTx(clamped.x);
-      setTy(clamped.y);
+      if (Math.hypot(dx, dy) > 10) {
+        movedRef.current = true;
+        lastTapRef.current = 0;
+      }
+      if (cur.scale > 1.02) {
+        const clamped = clampTranslate(dragStartRef.current.tx + dx, dragStartRef.current.ty + dy, cur.scale);
+        setTx(clamped.x);
+        setTy(clamped.y);
+      }
     }
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current;
+    const cur = transformRef.current;
     pointersRef.current.delete(e.pointerId);
 
     // Swipe ONLY when scale === 1 (zero conflict with zoom panning)
-    if (pointersRef.current.size === 0 && start && start.scale <= 1.02 && scale <= 1.02) {
+    if (pointersRef.current.size === 0 && start && start.scale <= 1.02 && cur.scale <= 1.02) {
       const dx = e.clientX - start.x;
       const dy = e.clientY - start.y;
       if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -165,18 +185,33 @@ export function SlideStage({
     }
 
     if (pointersRef.current.size < 2) pinchStartRef.current = null;
-    if (pointersRef.current.size === 0) dragStartRef.current = null;
+
+    // Seamless transition from 2-finger pinch to 1-finger pan without lifting both fingers
+    if (pointersRef.current.size === 1) {
+      const [remaining] = Array.from(pointersRef.current.values());
+      dragStartRef.current = {
+        x: remaining.x,
+        y: remaining.y,
+        tx: cur.tx,
+        ty: cur.ty,
+        scale: cur.scale,
+      };
+    } else if (pointersRef.current.size === 0) {
+      dragStartRef.current = null;
+    }
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
-    e.preventDefault();
-    applyScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+    applyScale(transformRef.current.scale + (e.deltaY < 0 ? 0.25 : -0.25));
   };
 
   const windowIndices = [currentIndex - 1, currentIndex, currentIndex + 1].filter(
     (idx) => idx >= 0 && idx < slides.length,
   );
+  const activeSlide = slides[currentIndex];
+  const activeSlideKey = activeSlide ? `${courseId}/${lessonId}/${activeSlide.index}` : '';
+  const isCurrentFailed = Boolean(activeSlideKey && failedKey === activeSlideKey);
 
   return (
     <div
@@ -190,33 +225,70 @@ export function SlideStage({
         scale > 1.02 ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
       }`}
     >
-      {windowIndices.map((idx) => {
-        const slide = slides[idx];
-        const isCurrent = idx === currentIndex;
-        const src = resolveLessonAssetUrl(courseId, lessonId, slide.image);
-        return (
-          <img
-            key={slide.index}
-            src={src}
-            alt={slide.caption || `Trang hướng dẫn ${slide.index}`}
-            draggable={false}
-            className={`max-w-full max-h-full object-contain select-none will-change-transform ${
-              isCurrent
-                ? 'relative z-10 opacity-100 pointer-events-auto'
-                : 'absolute inset-0 m-auto opacity-0 pointer-events-none'
-            }`}
-            style={
-              isCurrent
-                ? {
-                    transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`,
-                    transition:
-                      dragStartRef.current || pinchStartRef.current ? 'none' : 'transform 160ms ease-out',
-                  }
-                : undefined
-            }
-          />
-        );
-      })}
+      {isCurrentFailed ? (
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          className="relative z-10 flex flex-col items-center justify-center text-center p-6 max-w-sm"
+        >
+          <div className="w-16 h-16 rounded-3xl bg-sky-50 border-2 border-sky-200 text-[#006cb7] flex items-center justify-center mb-3">
+            <WifiOff className="w-8 h-8" aria-hidden="true" />
+          </div>
+          <p className="font-display text-lg font-extrabold text-slate-900">
+            Chưa tải được trang hướng dẫn này
+          </p>
+          <p className="text-xs font-semibold text-slate-600 mt-1 mb-4">
+            Kiểm tra Wi-Fi hoặc bấm nút bên dưới để tải lại nhé.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setFailedKey(null);
+              setRetryToken((n) => n + 1);
+            }}
+            className="brick-btn min-h-[44px] px-5 rounded-2xl bg-[#006cb7] hover:bg-[#00589b] border-b-4 border-[#004274] text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer"
+          >
+            <RefreshCw className="w-4 h-4" aria-hidden="true" />
+            Thử tải lại
+          </button>
+        </div>
+      ) : (
+        windowIndices.map((idx) => {
+          const slide = slides[idx];
+          const isCurrent = idx === currentIndex;
+          const baseUrl = resolveLessonAssetUrl(courseId, lessonId, slide.image);
+          const src =
+            retryToken > 0 && baseUrl.startsWith('http')
+              ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}r=${retryToken}`
+              : baseUrl;
+          const keyId = `${courseId}/${lessonId}/${slide.index}`;
+          return (
+            <img
+              key={`${slide.index}-${retryToken}`}
+              src={src}
+              alt={slide.caption || `Trang hướng dẫn ${slide.index}`}
+              draggable={false}
+              onError={() => {
+                if (isCurrent) setFailedKey(keyId);
+              }}
+              className={`max-w-full max-h-full object-contain select-none will-change-transform ${
+                isCurrent
+                  ? 'relative z-10 opacity-100 pointer-events-auto'
+                  : 'absolute inset-0 m-auto opacity-0 pointer-events-none'
+              }`}
+              style={
+                isCurrent
+                  ? {
+                      transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`,
+                      transition:
+                        dragStartRef.current || pinchStartRef.current ? 'none' : 'transform 160ms ease-out',
+                    }
+                  : undefined
+              }
+            />
+          );
+        })
+      )}
 
       {/* Friendly swipe/zoom discovery hint on initial load */}
       {showHint && currentIndex === 0 && (
