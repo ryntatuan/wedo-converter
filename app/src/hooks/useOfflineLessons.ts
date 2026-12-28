@@ -41,8 +41,12 @@ let bulkState: BulkDownloadState = {
 };
 
 const dlListeners = new Set<() => void>();
+let lastNotifyAt = 0;
 
-function notifyDownloads() {
+function notifyDownloads(force = false) {
+  const now = Date.now();
+  if (!force && now - lastNotifyAt < 400) return;
+  lastNotifyAt = now;
   for (const cb of dlListeners) cb();
 }
 
@@ -131,19 +135,14 @@ export function useOfflineLessons() {
 
     if (pending.length === 0) return;
 
-    const requiredBytes = pending.reduce(
-      (sum, item) =>
-        sum + (item.lesson.sizeBytes ?? Math.round((item.lesson.sizeMB ?? 0) * 1024 * 1024)),
-      0,
-    );
-    const quota = await checkStorageQuota(requiredBytes);
+    const quota = await checkStorageQuota();
     if (!quota.ok) {
       bulkState = {
         ...bulkState,
         active: false,
-        lastError: 'Bộ nhớ trống trên máy không đủ để tải toàn bộ bài học.',
+        lastError: 'Bộ nhớ trống trên máy không đủ để tiếp tục tải.',
       };
-      notifyDownloads();
+      notifyDownloads(true);
       return;
     }
 
@@ -157,49 +156,60 @@ export function useOfflineLessons() {
       currentTitle: pending[0].lesson.title,
       lastError: null,
     };
-    notifyDownloads();
+    notifyDownloads(true);
 
-    let cursor = 0;
-    const workerCount = 2;
+    // Download 1 lesson at a time to keep Android WebView memory/GC stable
+    const retryQueue: typeof pending = [];
 
-    async function worker() {
-      while (cursor < pending.length && !bulkCancelRequested) {
-        const item = pending[cursor++];
-        const key = offlineKey(item.courseId, item.lesson.id);
-        if (isLessonDownloaded(item.courseId, item.lesson.id)) {
-          bulkState = { ...bulkState, completed: bulkState.completed + 1 };
-          notifyDownloads();
-          continue;
-        }
+    const runOne = async (item: (typeof pending)[number], isRetry: boolean) => {
+      const key = offlineKey(item.courseId, item.lesson.id);
+      if (isLessonDownloaded(item.courseId, item.lesson.id)) {
+        bulkState = { ...bulkState, completed: bulkState.completed + 1 };
+        notifyDownloads(true);
+        return;
+      }
 
-        bulkState = { ...bulkState, currentTitle: item.lesson.title };
-        activeDownloads.set(key, 1);
-        notifyDownloads();
+      bulkState = { ...bulkState, currentTitle: item.lesson.title };
+      activeDownloads.set(key, 1);
+      notifyDownloads(true);
 
-        try {
-          await downloadLessonOffline(item.courseId, item.lesson.id, item.baseUrl, (pct) => {
-            activeDownloads.set(key, pct);
-            notifyDownloads();
-          });
-          downloadErrors.delete(key);
-          bulkState = { ...bulkState, completed: bulkState.completed + 1 };
-        } catch (err: unknown) {
-          const msg = err instanceof Error ? err.message : 'Lỗi tải bài học';
+      try {
+        await downloadLessonOffline(item.courseId, item.lesson.id, item.baseUrl, (pct) => {
+          activeDownloads.set(key, pct);
+          notifyDownloads(false);
+        });
+        downloadErrors.delete(key);
+        bulkState = { ...bulkState, completed: bulkState.completed + 1 };
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : 'Lỗi tải bài học';
+        if (!isRetry) {
+          retryQueue.push(item);
+        } else {
           downloadErrors.set(key, msg);
           bulkState = {
             ...bulkState,
             failed: bulkState.failed + 1,
             lastError: msg,
           };
-        } finally {
-          activeDownloads.delete(key);
-          notifyDownloads();
         }
+      } finally {
+        activeDownloads.delete(key);
+        notifyDownloads(true);
       }
-    }
+    };
 
     try {
-      await Promise.all(Array.from({ length: Math.min(workerCount, pending.length) }, () => worker()));
+      for (const item of pending) {
+        if (bulkCancelRequested) break;
+        await runOne(item, false);
+      }
+      if (!bulkCancelRequested && retryQueue.length > 0) {
+        await new Promise((r) => setTimeout(r, 1500));
+        for (const item of retryQueue) {
+          if (bulkCancelRequested) break;
+          await runOne(item, true);
+        }
+      }
     } finally {
       bulkState = {
         ...bulkState,
@@ -207,7 +217,7 @@ export function useOfflineLessons() {
         stopping: false,
         currentTitle: '',
       };
-      notifyDownloads();
+      notifyDownloads(true);
     }
   }, []);
 

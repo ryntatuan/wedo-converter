@@ -190,17 +190,22 @@ async function fetchWithRetry(
   url: string,
   init: RequestInit,
   attempts = 3,
+  timeoutMs = 15000,
 ): Promise<Response> {
   let lastError: unknown;
   for (let i = 0; i < attempts; i += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, init);
+      const res = await fetch(url, { ...init, signal: controller.signal });
       if (res.ok || (res.status < 500 && res.status !== 429)) {
         return res;
       }
       lastError = new Error(`HTTP ${res.status}`);
     } catch (err) {
       lastError = err;
+    } finally {
+      clearTimeout(timer);
     }
     if (i < attempts - 1) {
       const delay = 400 * (i + 1) * (i + 1);
@@ -294,6 +299,7 @@ export async function downloadLessonOffline(
   });
 
   memoryLessons.set(record.key, record);
+  downloadedBlobs.clear();
   onProgress?.(100);
   notifyListeners();
   return record;
@@ -359,7 +365,7 @@ export function releaseLessonAssetUrls(courseId: string, lessonId: string): void
 }
 
 export async function checkStorageQuota(
-  requiredBytes: number,
+  minBytes = 32 * 1024 * 1024,
 ): Promise<{ ok: boolean; availableBytes?: number }> {
   try {
     if (typeof navigator !== 'undefined' && navigator.storage?.estimate) {
@@ -367,7 +373,7 @@ export async function checkStorageQuota(
       if (est.quota && est.quota > 0) {
         const available = est.quota - (est.usage ?? 0);
         return {
-          ok: available >= requiredBytes * 1.05,
+          ok: available >= minBytes,
           availableBytes: available,
         };
       }
