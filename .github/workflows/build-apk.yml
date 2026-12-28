@@ -91,20 +91,40 @@ jobs:
         working-directory: app
         run: npx cap sync android
 
-      - name: Build Debug APK with Gradle
+      - name: Build Signed APK with Gradle
         working-directory: app/android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_VERSION_CODE: ${{ 100 + github.run_number }}
+          ANDROID_VERSION_NAME: 1.0.${{ github.run_number }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          if [ -n "$KEYSTORE_B64" ]; then
+            KS_FILE="${{ runner.temp }}/wedo-builder.jks"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$KS_FILE"
+            export ANDROID_KEYSTORE_PATH="$KS_FILE"
+            ./gradlew assembleRelease --no-daemon
+            rm -f "$KS_FILE"
+          else
+            ./gradlew assembleDebug --no-daemon
+          fi
 
       - name: Prepare APK outputs
         env:
           VERSION_INPUT: ${{ github.event.inputs.version_name }}
         run: |
-          VERSION="${VERSION_INPUT:-1.0.0}"
+          VERSION="${VERSION_INPUT:-1.0.${{ github.run_number }}}"
           mkdir -p dist-apk
-          cp app/android/app/build/outputs/apk/debug/app-debug.apk "dist-apk/WeDoBuilder.apk"
-          cp app/android/app/build/outputs/apk/debug/app-debug.apk "dist-apk/WeDoBuilder-v${VERSION}-debug.apk"
+          if [ -f app/android/app/build/outputs/apk/release/app-release.apk ]; then
+            SRC_APK="app/android/app/build/outputs/apk/release/app-release.apk"
+          else
+            SRC_APK="app/android/app/build/outputs/apk/debug/app-debug.apk"
+          fi
+          cp "$SRC_APK" "dist-apk/WeDoBuilder.apk"
+          cp "$SRC_APK" "dist-apk/WeDoBuilder-v${VERSION}.apk"
           ls -lh dist-apk/
 
       - name: Upload APK artifact

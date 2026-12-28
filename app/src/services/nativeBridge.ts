@@ -66,3 +66,73 @@ export function registerAndroidBackHandler(handler: () => boolean): () => void {
     handleRef?.remove().catch(() => {});
   };
 }
+
+/**
+ * Prevent device screen from sleeping while using the Web app via Screen Wake Lock API.
+ * (Android native APK uses WindowManager.FLAG_KEEP_SCREEN_ON in MainActivity.)
+ */
+export function enableKeepScreenAwake(): () => void {
+  if (isNativeApp()) return () => {};
+  const nav = navigator as Navigator & {
+    wakeLock?: {
+      request(type: 'screen'): Promise<{
+        release(): Promise<void>;
+        addEventListener?: (type: 'release', listener: () => void, options?: { once?: boolean }) => void;
+      }>;
+    };
+  };
+  if (!nav.wakeLock) return () => {};
+
+  let active = true;
+  let sentinel: {
+    release(): Promise<void>;
+    addEventListener?: (type: 'release', listener: () => void, options?: { once?: boolean }) => void;
+  } | null = null;
+
+  const acquire = async () => {
+    if (!active || sentinel || document.visibilityState !== 'visible') return;
+    try {
+      const lock = await nav.wakeLock!.request('screen');
+      if (!active) {
+        lock.release().catch(() => {});
+        return;
+      }
+      sentinel = lock;
+      lock.addEventListener?.(
+        'release',
+        () => {
+          if (sentinel === lock) sentinel = null;
+        },
+        { once: true },
+      );
+    } catch {
+      // Browsers may reject if battery saver is active or before user gesture
+    }
+  };
+
+  const onVisibilityChange = () => {
+    if (document.visibilityState === 'visible') {
+      void acquire();
+    } else {
+      sentinel = null;
+    }
+  };
+
+  const onFirstInteraction = () => {
+    if (!sentinel) {
+      void acquire();
+    }
+  };
+
+  void acquire();
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('pointerdown', onFirstInteraction, { passive: true });
+
+  return () => {
+    active = false;
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    window.removeEventListener('pointerdown', onFirstInteraction);
+    sentinel?.release().catch(() => {});
+    sentinel = null;
+  };
+}

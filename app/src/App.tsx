@@ -3,7 +3,7 @@ import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from './types
 import { fetchCatalog } from './services/contentService';
 import { buildTopicCourses } from './services/topicCatalog';
 import { loadAllProgress } from './services/progressStore';
-import { registerAndroidBackHandler } from './services/nativeBridge';
+import { enableKeepScreenAwake, registerAndroidBackHandler } from './services/nativeBridge';
 import { HomePage } from './pages/HomePage';
 import { CoursePage } from './pages/CoursePage';
 import { PlayerPage } from './pages/PlayerPage';
@@ -46,6 +46,10 @@ export function App() {
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : 'Lỗi tải danh mục bài học');
       });
+  }, []);
+
+  useEffect(() => {
+    return enableKeepScreenAwake();
   }, []);
 
   useEffect(() => {
