@@ -80,7 +80,7 @@ export function useOfflineLessons() {
 
     const baseUrl = resolveRemoteLessonBaseUrl(courseId, lessonId);
     if (!baseUrl) {
-      downloadErrors.set(key, 'Chưa cấu hình địa chỉ Cloudflare R2 (VITE_R2_PUBLIC_URL).');
+      downloadErrors.set(key, 'Thư viện trực tuyến hiện chưa sẵn sàng để tải.');
       notifyDownloads();
       return;
     }
@@ -120,7 +120,7 @@ export function useOfflineLessons() {
         bulkState = {
           ...bulkState,
           active: false,
-          lastError: 'Chưa cấu hình địa chỉ Cloudflare R2 (VITE_R2_PUBLIC_URL).',
+          lastError: 'Thư viện trực tuyến hiện chưa sẵn sàng để tải.',
         };
         notifyDownloads();
         return;

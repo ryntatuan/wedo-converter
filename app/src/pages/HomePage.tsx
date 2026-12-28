@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   Award,
   CheckCircle2,
-  Cloud,
   Download,
   FolderKanban,
   LayoutGrid,
@@ -21,11 +20,7 @@ import {
   getLatestInProgress,
   progressKey,
 } from '../services/progressStore';
-import {
-  isR2Configured,
-  resolveContentUrl,
-  setCustomR2PublicUrl,
-} from '../services/contentService';
+import { isR2Configured, resolveContentUrl } from '../services/contentService';
 import { offlineKey } from '../services/offlineStore';
 import { useOfflineLessons } from '../hooks/useOfflineLessons';
 import { buildTopicCourses } from '../services/topicCatalog';
@@ -68,9 +63,8 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<HomeFilter>('all');
   const [groupMode, setGroupMode] = useState<GroupMode>('topics');
-  const [r2Input, setR2Input] = useState('');
-  const [r2Ready, setR2Ready] = useState(() => isR2Configured());
   const [showBulkPanel, setShowBulkPanel] = useState(false);
+  const r2Ready = isR2Configured();
 
   const {
     downloadedMap,
@@ -477,49 +471,6 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
           </>
         ) : (
           <>
-            {!r2Ready && catalog.remoteStats && catalog.remoteStats.lessons > 0 && (
-              <section className="mb-6 rounded-[24px] bg-amber-50 border-[3px] border-amber-300 p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-300 text-amber-950 flex items-center justify-center shrink-0">
-                    <Cloud className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-base font-extrabold text-amber-950">
-                      Kết nối thư viện {catalog.remoteStats.lessons} bài trên Cloudflare R2
-                    </h2>
-                    <p className="text-xs font-semibold text-amber-900/90 mt-0.5">
-                      {offlineCount} bài đặc sắc đã sẵn offline. Để xem & tải thêm bài từ R2, điền{' '}
-                      <code className="bg-amber-200/70 px-1 rounded">VITE_R2_PUBLIC_URL</code> trong{' '}
-                      <code className="bg-amber-200/70 px-1 rounded">.env</code> hoặc dán nhanh link R2 Public URL bên cạnh:
-                    </p>
-                  </div>
-                </div>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setCustomR2PublicUrl(r2Input);
-                    setR2Ready(isR2Configured());
-                  }}
-                  className="flex items-center gap-2 w-full md:w-auto shrink-0"
-                >
-                  <input
-                    type="url"
-                    value={r2Input}
-                    onChange={(e) => setR2Input(e.target.value)}
-                    placeholder="https://pub-xxxx.r2.dev"
-                    aria-label="Cloudflare R2 Public URL"
-                    className="h-11 px-3.5 rounded-xl bg-white border-2 border-amber-300 text-sm font-bold text-slate-900 w-full md:w-64 focus:outline-none focus:ring-4 focus:ring-amber-300"
-                  />
-                  <button
-                    type="submit"
-                    className="brick-btn h-11 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 border-b-4 border-amber-600 text-amber-950 font-extrabold text-xs sm:text-sm cursor-pointer shrink-0"
-                  >
-                    Kết nối
-                  </button>
-                </form>
-              </section>
-            )}
-
             <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
               <div>
                 <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">

@@ -6,7 +6,6 @@ import {
 } from './offlineStore';
 
 const CONTENT_ROOT = './content';
-const R2_URL_STORAGE_KEY = 'wedo_r2_public_url_v1';
 
 const bundledLessonKeys = new Set<string>();
 const remoteLessonKeys = new Set<string>();
@@ -22,23 +21,7 @@ function sanitizeR2Url(raw: string | undefined | null): string {
 }
 
 export function getR2PublicUrl(): string {
-  const envUrl = sanitizeR2Url(import.meta.env.VITE_R2_PUBLIC_URL as string | undefined);
-  if (envUrl) return envUrl;
-  try {
-    return sanitizeR2Url(localStorage.getItem(R2_URL_STORAGE_KEY));
-  } catch {
-    return '';
-  }
-}
-
-export function setCustomR2PublicUrl(url: string): void {
-  try {
-    const clean = sanitizeR2Url(url);
-    if (clean) localStorage.setItem(R2_URL_STORAGE_KEY, clean);
-    else localStorage.removeItem(R2_URL_STORAGE_KEY);
-  } catch {
-    // ignore storage quota errors
-  }
+  return sanitizeR2Url(import.meta.env.VITE_R2_PUBLIC_URL as string | undefined);
 }
 
 export function isR2Configured(): boolean {
@@ -205,7 +188,7 @@ export async function fetchLessonManifest(manifestRelPath: string): Promise<Less
 
     if (!isLessonBundled(parsed.courseId, parsed.lessonId) && !getR2PublicUrl()) {
       throw new Error(
-        'Bài học này nằm trên Cloudflare R2. Vui lòng nhập link R2 Public URL ở Trang chủ hoặc cấu hình VITE_R2_PUBLIC_URL để xem.',
+        'Thư viện bài học trực tuyến hiện chưa sẵn sàng. Bé hãy thử lại sau hoặc chọn các bài Có sẵn nhé!',
       );
     }
   }
