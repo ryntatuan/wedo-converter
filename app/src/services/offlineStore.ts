@@ -181,6 +181,30 @@ export async function loadOfflineLessonManifest(
   return manifest;
 }
 
+async function fetchWithRetry(
+  url: string,
+  init: RequestInit,
+  attempts = 3,
+): Promise<Response> {
+  let lastError: unknown;
+  for (let i = 0; i < attempts; i += 1) {
+    try {
+      const res = await fetch(url, init);
+      if (res.ok || (res.status < 500 && res.status !== 429)) {
+        return res;
+      }
+      lastError = new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      lastError = err;
+    }
+    if (i < attempts - 1) {
+      const delay = 400 * (i + 1) * (i + 1);
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error('Lỗi kết nối mạng');
+}
+
 export async function downloadLessonOffline(
   courseId: string,
   lessonId: string,
@@ -191,7 +215,11 @@ export async function downloadLessonOffline(
   const cleanBase = baseLessonUrl.replace(/\/+$/, '');
 
   onProgress?.(2);
-  const manifestRes = await fetch(`${cleanBase}/manifest.json`, { mode: 'cors', cache: 'no-store' });
+  const manifestRes = await fetchWithRetry(
+    `${cleanBase}/manifest.json`,
+    { mode: 'cors', cache: 'no-store' },
+    3,
+  );
   if (!manifestRes.ok) {
     throw new Error(`Không tải được thông tin bài học (HTTP ${manifestRes.status}).`);
   }
@@ -211,14 +239,14 @@ export async function downloadLessonOffline(
   let totalBytes = manifestBlob.size;
   let completed = 0;
   const totalCount = queue.length;
-  const concurrency = 4;
+  const concurrency = 3;
   let cursor = 0;
 
   async function worker(): Promise<void> {
     while (cursor < queue.length) {
       const idx = cursor++;
       const rel = queue[idx];
-      const res = await fetch(`${cleanBase}/${rel}`, { mode: 'cors' });
+      const res = await fetchWithRetry(`${cleanBase}/${rel}`, { mode: 'cors' }, 3);
       if (!res.ok) {
         throw new Error(`Lỗi tải tệp ${rel} (HTTP ${res.status}).`);
       }

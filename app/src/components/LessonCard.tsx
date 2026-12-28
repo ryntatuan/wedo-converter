@@ -6,7 +6,6 @@ import {
   FileStack,
   Play,
   Star,
-  Trash2,
 } from 'lucide-react';
 import type { LessonProgress, LessonSummary } from '../types/content';
 import { isLessonBundled, isR2Configured, resolveContentUrl } from '../services/contentService';
@@ -21,7 +20,6 @@ interface LessonCardProps {
   downloadError?: string;
   onOpen: (lesson: LessonSummary) => void;
   onDownloadOffline?: (courseId: string, lessonId: string) => void;
-  onRemoveOffline?: (courseId: string, lessonId: string) => void;
 }
 
 export function LessonCard({
@@ -33,7 +31,6 @@ export function LessonCard({
   downloadError,
   onOpen,
   onDownloadOffline,
-  onRemoveOffline,
 }: LessonCardProps) {
   const realCourseId = lesson.courseId ?? courseId;
   const bundled = isLessonBundled(realCourseId, lesson.id);
@@ -174,18 +171,6 @@ export function LessonCard({
               className="brick-btn w-11 h-11 rounded-2xl bg-slate-100 hover:bg-sky-100 border-2 border-slate-200 border-b-4 border-b-slate-300 text-[#006cb7] flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
             >
               <Download className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-            </button>
-          )}
-
-          {!bundled && isDownloaded && onRemoveOffline && (
-            <button
-              type="button"
-              onClick={() => onRemoveOffline(realCourseId, lesson.id)}
-              title="Xóa bản tải offline để tiết kiệm dung lượng"
-              aria-label={`Xóa dữ liệu offline bài ${lesson.title}`}
-              className="brick-btn w-11 h-11 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 border-b-4 border-b-rose-300 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
-            >
-              <Trash2 className="w-4 h-4 stroke-[2.4]" aria-hidden="true" />
             </button>
           )}
         </div>

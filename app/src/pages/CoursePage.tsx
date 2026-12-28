@@ -19,8 +19,7 @@ type LessonFilter = 'all' | 'offline' | 'todo' | 'done' | 'program';
 
 export function CoursePage({ course, progress, onBack, onSelectLesson }: CoursePageProps) {
   const [filter, setFilter] = useState<LessonFilter>('all');
-  const { downloadedMap, progressMap, errorMap, downloadLesson, removeLesson } =
-    useOfflineLessons();
+  const { downloadedMap, progressMap, errorMap, downloadLesson } = useOfflineLessons();
 
   const total = course.lessons.length;
   const completed = course.lessons.filter(
@@ -151,7 +150,6 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
                   downloadError={errorMap[oKey]}
                   onOpen={onSelectLesson}
                   onDownloadOffline={downloadLesson}
-                  onRemoveOffline={removeLesson}
                 />
               );
             })}

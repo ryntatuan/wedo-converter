@@ -10,7 +10,6 @@ import {
   Search,
   Sparkles,
   Star,
-  Trash2,
   X,
 } from 'lucide-react';
 import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from '../types/content';
@@ -67,8 +66,6 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
     downloadLesson,
     startBulkDownload,
     stopBulkDownload,
-    removeLesson,
-    clearAllOffline,
   } = useOfflineLessons();
 
   const totalStars = useMemo(() => countTotalStars(progress), [progress]);
@@ -322,9 +319,9 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
                   </h2>
                   <p className="text-xs font-semibold text-slate-600 truncate">
                     {bulk.active
-                      ? `Đang xử lý: ${bulk.currentTitle}${bulk.failed > 0 ? ` · Lỗi tạm ${bulk.failed}` : ''}`
+                      ? `Đang tải bài: ${bulk.currentTitle}`
                       : bulk.failed > 0
-                        ? `Hoàn tất lượt tải (${bulk.failed} bài gặp lỗi mạng — bấm Tải tiếp để thử lại).`
+                        ? `Hoàn tất lượt tải (${bulk.failed} bài gặp lỗi kết nối — bấm "Tải tiếp phần còn lại" để thử lại).`
                         : pendingRemoteLessons.length === 0
                           ? `Bộ nhớ offline đang giữ ${downloadedRemoteCount} bài tải về (~${(totalDownloadedBytes / (1024 * 1024)).toFixed(1)} MB).`
                           : 'Lưu toàn bộ slide về bộ nhớ máy để bé lắp mọi lúc không cần Wi-Fi.'}
@@ -353,17 +350,6 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
                       >
                         <Download className="w-4 h-4" aria-hidden="true" />
                         {downloadedRemoteCount > 0 ? 'Tải tiếp phần còn lại' : 'Bắt đầu tải ngay'}
-                      </button>
-                    )}
-
-                    {downloadedRemoteCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => void clearAllOffline()}
-                        className="brick-btn min-h-[44px] px-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 border-b-4 border-b-rose-300 text-rose-700 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" aria-hidden="true" />
-                        Xóa {downloadedRemoteCount} bài đã tải
                       </button>
                     )}
 
@@ -454,7 +440,6 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
                       downloadError={errorMap[oKey]}
                       onOpen={(l) => onSelectLesson(course, l)}
                       onDownloadOffline={downloadLesson}
-                      onRemoveOffline={removeLesson}
                     />
                   );
                 })}
