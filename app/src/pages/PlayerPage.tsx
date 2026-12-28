@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseSummary, LessonManifest, LessonSummary } from '../types/content';
-import { fetchLessonManifest } from '../services/contentService';
+import {
+  fetchLessonManifest,
+  isLessonBundled,
+  isR2Configured,
+} from '../services/contentService';
+import { offlineKey } from '../services/offlineStore';
+import { useOfflineLessons } from '../hooks/useOfflineLessons';
 import { getLessonProgress, saveLessonProgress } from '../services/progressStore';
 import {
   isMuted,
@@ -31,6 +37,22 @@ interface PlayerPageProps {
 }
 
 export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: PlayerPageProps) {
+  const realCourseId = lesson.courseId ?? course.id;
+  const { downloadedMap, progressMap, downloadLesson } = useOfflineLessons();
+  const oKey = offlineKey(realCourseId, lesson.id);
+  const bundled = isLessonBundled(realCourseId, lesson.id);
+  const isDownloaded = Boolean(downloadedMap[oKey]);
+  const dlPct = progressMap[oKey];
+  const offlineState: 'bundled' | 'downloaded' | 'downloading' | 'remote' | 'unconfigured' = bundled
+    ? 'bundled'
+    : isDownloaded
+      ? 'downloaded'
+      : typeof dlPct === 'number'
+        ? 'downloading'
+        : isR2Configured()
+          ? 'remote'
+          : 'unconfigured';
+
   const [manifest, setManifest] = useState<LessonManifest | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -51,7 +73,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
       .then((data) => {
         if (!active) return;
         setManifest(data);
-        const saved = getLessonProgress(course.id, lesson.id);
+        const saved = getLessonProgress(realCourseId, lesson.id);
         if (saved && saved.currentIndex >= 0 && saved.currentIndex < data.slides.length) {
           setCurrentIndex(saved.currentIndex);
         } else {
@@ -66,7 +88,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
     return () => {
       active = false;
     };
-  }, [course.id, lesson.id, lesson.manifest]);
+  }, [realCourseId, lesson.id, lesson.manifest]);
 
   const slides = manifest?.slides ?? [];
   const total = slides.length;
@@ -86,16 +108,16 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         triggerHaptic(10);
       }
       setCurrentIndex(clamped);
-      saveLessonProgress(course.id, lesson.id, { currentIndex: clamped });
+      saveLessonProgress(realCourseId, lesson.id, { currentIndex: clamped });
       onProgressUpdated();
     },
-    [course.id, lesson.id, currentIndex, total, onProgressUpdated],
+    [realCourseId, lesson.id, currentIndex, total, onProgressUpdated],
   );
 
   const handleNext = useCallback(() => {
     if (total === 0) return;
     if (currentIndex >= total - 1) {
-      saveLessonProgress(course.id, lesson.id, {
+      saveLessonProgress(realCourseId, lesson.id, {
         currentIndex: total - 1,
         completed: true,
         stars: 1,
@@ -107,7 +129,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
       return;
     }
     goToIndex(currentIndex + 1, true);
-  }, [total, currentIndex, course.id, lesson.id, goToIndex, onProgressUpdated]);
+  }, [total, currentIndex, realCourseId, lesson.id, goToIndex, onProgressUpdated]);
 
   const handlePrev = useCallback(() => {
     if (currentIndex <= 0) return;
@@ -200,6 +222,9 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         title={manifest.title}
         slide={currentSlide}
         muted={muted}
+        offlineState={offlineState}
+        downloadPct={dlPct}
+        onSaveOffline={() => void downloadLesson(realCourseId, lesson.id)}
         onBack={onBack}
         onToggleMuted={handleToggleMuted}
         onToggleDrawer={() => setDrawerOpen((v) => !v)}
@@ -207,7 +232,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
 
       <main className="relative flex-1 min-h-0 w-full">
         <SlideStage
-          courseId={course.id}
+          courseId={realCourseId}
           lessonId={lesson.id}
           slides={slides}
           currentIndex={currentIndex}
@@ -233,7 +258,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
 
       <ThumbnailDrawer
         open={drawerOpen}
-        courseId={course.id}
+        courseId={realCourseId}
         lessonId={lesson.id}
         slides={slides}
         currentIndex={currentIndex}

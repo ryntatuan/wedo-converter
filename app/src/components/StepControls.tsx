@@ -2,8 +2,10 @@ import { useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Download,
   Grid2x2,
   Volume2,
   VolumeX,
@@ -16,6 +18,9 @@ interface TopBarProps {
   title: string;
   slide: SlideItem;
   muted: boolean;
+  offlineState?: 'bundled' | 'downloaded' | 'downloading' | 'remote' | 'unconfigured';
+  downloadPct?: number;
+  onSaveOffline?: () => void;
   onBack: () => void;
   onToggleMuted: () => void;
   onToggleDrawer: () => void;
@@ -41,6 +46,9 @@ export function PlayerTopBar({
   title,
   slide,
   muted,
+  offlineState,
+  downloadPct,
+  onSaveOffline,
   onBack,
   onToggleMuted,
   onToggleDrawer,
@@ -72,6 +80,31 @@ export function PlayerTopBar({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
+        {offlineState === 'remote' && onSaveOffline && (
+          <button
+            type="button"
+            onClick={onSaveOffline}
+            aria-label="Tải bài học về máy xem offline"
+            className="brick-btn min-h-[46px] px-3.5 rounded-2xl bg-amber-300 hover:bg-amber-400 border-2 border-amber-400 border-b-4 border-b-amber-500 text-amber-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          >
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Lưu offline</span>
+          </button>
+        )}
+        {offlineState === 'downloading' && (
+          <span className="min-h-[46px] px-3.5 rounded-2xl bg-sky-100 border-2 border-sky-200 text-[#00528c] font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5">
+            Đang lưu {downloadPct ?? 0}%
+          </span>
+        )}
+        {offlineState === 'downloaded' && (
+          <span
+            title="Bài học đã được lưu offline trên máy"
+            className="min-h-[46px] px-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-extrabold text-xs hidden sm:inline-flex items-center gap-1"
+          >
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+            Đã lưu offline
+          </span>
+        )}
         <button
           type="button"
           onClick={onToggleDrawer}

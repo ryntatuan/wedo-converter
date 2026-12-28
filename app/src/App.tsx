@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from './types/content';
 import { fetchCatalog } from './services/contentService';
+import { buildTopicCourses } from './services/topicCatalog';
 import { loadAllProgress } from './services/progressStore';
 import { registerAndroidBackHandler } from './services/nativeBridge';
 import { HomePage } from './pages/HomePage';
@@ -69,6 +70,8 @@ export function App() {
     setProgress(loadAllProgress());
   }, []);
 
+  const topicCourses = useMemo(() => (catalog ? buildTopicCourses(catalog) : []), [catalog]);
+
   const openCourse = (course: CourseSummary) => {
     setHash(`/course/${encodeURIComponent(course.id)}`);
   };
@@ -100,7 +103,9 @@ export function App() {
   }
 
   if (route.view === 'course') {
-    const course = catalog.courses.find((c) => c.id === route.courseId);
+    const course =
+      topicCourses.find((c) => c.id === route.courseId) ??
+      catalog.courses.find((c) => c.id === route.courseId);
     if (course) {
       return (
         <CoursePage
@@ -114,7 +119,9 @@ export function App() {
   }
 
   if (route.view === 'player') {
-    const course = catalog.courses.find((c) => c.id === route.courseId);
+    const course =
+      topicCourses.find((c) => c.id === route.courseId) ??
+      catalog.courses.find((c) => c.id === route.courseId);
     const lesson = course?.lessons.find((l) => l.id === route.lessonId);
     if (course && lesson) {
       return (

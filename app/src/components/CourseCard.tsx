@@ -2,6 +2,7 @@ import { CheckCircle2, ChevronRight, Layers } from 'lucide-react';
 import type { CourseSummary } from '../types/content';
 import { resolveContentUrl } from '../services/contentService';
 import { getCourseTheme } from '../services/courseTheme';
+import { SafeCoverImg } from './SafeCoverImg';
 
 interface CourseCardProps {
   course: CourseSummary;
@@ -40,7 +41,7 @@ export function CourseCard({ course, index = 0, completedCount, onOpen }: Course
 
       {/* Model cover preview */}
       <div className="relative aspect-[16/10] bg-gradient-to-b from-slate-50 to-white overflow-hidden border-b-2 border-slate-100">
-        <img
+        <SafeCoverImg
           src={resolveContentUrl(course.cover)}
           alt={course.title}
           loading="lazy"
@@ -56,16 +57,23 @@ export function CourseCard({ course, index = 0, completedCount, onOpen }: Course
 
       {/* Card body */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-lg sm:text-[19px] font-extrabold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#006cb7] transition-colors">
-            {course.title}
-          </h3>
-          <span
-            className={`w-9 h-9 rounded-2xl ${theme.badgeBg} ${theme.badgeText} flex items-center justify-center shrink-0 mt-0.5 group-hover:translate-x-0.5 transition-transform`}
-            aria-hidden="true"
-          >
-            <ChevronRight className="w-5 h-5 stroke-[2.6]" />
-          </span>
+        <div>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-display text-lg sm:text-[19px] font-extrabold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#006cb7] transition-colors">
+              {course.title}
+            </h3>
+            <span
+              className={`w-9 h-9 rounded-2xl ${theme.badgeBg} ${theme.badgeText} flex items-center justify-center shrink-0 mt-0.5 group-hover:translate-x-0.5 transition-transform`}
+              aria-hidden="true"
+            >
+              <ChevronRight className="w-5 h-5 stroke-[2.6]" />
+            </span>
+          </div>
+          {course.description && (
+            <p className="mt-1.5 text-xs font-semibold text-slate-500 line-clamp-2 leading-relaxed">
+              {course.description}
+            </p>
+          )}
         </div>
 
         <div>

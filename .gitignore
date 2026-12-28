@@ -9,6 +9,7 @@ pnpm-lock.yaml
 # Build outputs, dev-only QA report & packed zips
 app/dist/
 app/public/content/qa-report.html
+build/
 release/
 dist-apk/
 

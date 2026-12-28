@@ -1,74 +1,30 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T00:59:15+07:00",
+  "generatedAt": "2026-12-28T02:40:49+07:00",
   "stats": {
-    "courses": 13,
-    "lessons": 102,
-    "slides": 4129,
-    "totalSizeMB": 228.71
+    "courses": 11,
+    "lessons": 74,
+    "slides": 3139,
+    "totalSizeMB": 168.54
   },
   "courses": [
     {
-      "id": "02-wedo2-0-ppt-45-sections",
-      "title": "Bộ 45 Bài giảng PPT (WeDo 2.0)",
-      "cover": "courses/02-wedo2-0-ppt-45-sections/4/cover.webp",
-      "lessonCount": 3,
-      "lessons": [
-        {
-          "id": "4",
-          "title": "Cá heo lắc lư",
-          "cover": "courses/02-wedo2-0-ppt-45-sections/4/cover.webp",
-          "slideCount": 8,
-          "hasProgramSlide": false,
-          "manifest": "courses/02-wedo2-0-ppt-45-sections/4/manifest.json"
-        },
-        {
-          "id": "4-2",
-          "title": "Cá bơi lội",
-          "cover": "courses/02-wedo2-0-ppt-45-sections/4-2/cover.webp",
-          "slideCount": 10,
-          "hasProgramSlide": true,
-          "manifest": "courses/02-wedo2-0-ppt-45-sections/4-2/manifest.json"
-        },
-        {
-          "id": "4a",
-          "title": "Chú ếch xanh 4A",
-          "cover": "courses/02-wedo2-0-ppt-45-sections/4a/cover.webp",
-          "slideCount": 6,
-          "hasProgramSlide": false,
-          "manifest": "courses/02-wedo2-0-ppt-45-sections/4a/manifest.json"
-        }
-      ]
-    },
-    {
       "id": "18th-bionic-engineering-building-diagram",
       "title": "Kỹ thuật Mô phỏng Sinh học (Khóa 18)",
-      "cover": "courses/18th-bionic-engineering-building-diagram/9-harvester/cover.webp",
-      "lessonCount": 5,
+      "cover": "courses/18th-bionic-engineering-building-diagram/10forklift/cover.webp",
+      "lessonCount": 2,
       "lessons": [
-        {
-          "id": "9-harvester",
-          "title": "9. Máy gặt",
-          "cover": "courses/18th-bionic-engineering-building-diagram/9-harvester/cover.webp",
-          "slideCount": 36,
-          "hasProgramSlide": false,
-          "manifest": "courses/18th-bionic-engineering-building-diagram/9-harvester/manifest.json"
-        },
         {
           "id": "10forklift",
           "title": "10. Xe nâng hàng",
           "cover": "courses/18th-bionic-engineering-building-diagram/10forklift/cover.webp",
           "slideCount": 25,
           "hasProgramSlide": false,
-          "manifest": "courses/18th-bionic-engineering-building-diagram/10forklift/manifest.json"
-        },
-        {
-          "id": "11-fixed-point-drawing-machine",
-          "title": "11. Máy vẽ cố định",
-          "cover": "courses/18th-bionic-engineering-building-diagram/11-fixed-point-drawing-machine/cover.webp",
-          "slideCount": 25,
-          "hasProgramSlide": false,
-          "manifest": "courses/18th-bionic-engineering-building-diagram/11-fixed-point-drawing-machine/manifest.json"
+          "manifest": "courses/18th-bionic-engineering-building-diagram/10forklift/manifest.json",
+          "courseId": "18th-bionic-engineering-building-diagram",
+          "sizeBytes": 1487918,
+          "sizeMB": 1.42,
+          "source": "bundled"
         },
         {
           "id": "13-goalkeeper",
@@ -76,15 +32,11 @@
           "cover": "courses/18th-bionic-engineering-building-diagram/13-goalkeeper/cover.webp",
           "slideCount": 17,
           "hasProgramSlide": false,
-          "manifest": "courses/18th-bionic-engineering-building-diagram/13-goalkeeper/manifest.json"
-        },
-        {
-          "id": "20-christmas-carriage",
-          "title": "20. Xe ngựa Giáng sinh",
-          "cover": "courses/18th-bionic-engineering-building-diagram/20-christmas-carriage/cover.webp",
-          "slideCount": 27,
-          "hasProgramSlide": false,
-          "manifest": "courses/18th-bionic-engineering-building-diagram/20-christmas-carriage/manifest.json"
+          "manifest": "courses/18th-bionic-engineering-building-diagram/13-goalkeeper/manifest.json",
+          "courseId": "18th-bionic-engineering-building-diagram",
+          "sizeBytes": 733279,
+          "sizeMB": 0.7,
+          "source": "bundled"
         }
       ]
     },
@@ -92,7 +44,7 @@
       "id": "wedo2-0-construction-manual-section-27",
       "title": "Sổ tay Lắp ráp (27 Bài)",
       "cover": "courses/wedo2-0-construction-manual-section-27/lesson-3-mobile-satellite/cover.webp",
-      "lessonCount": 3,
+      "lessonCount": 2,
       "lessons": [
         {
           "id": "lesson-3-mobile-satellite",
@@ -100,15 +52,11 @@
           "cover": "courses/wedo2-0-construction-manual-section-27/lesson-3-mobile-satellite/cover.webp",
           "slideCount": 19,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-construction-manual-section-27/lesson-3-mobile-satellite/manifest.json"
-        },
-        {
-          "id": "lesson-16-joystick",
-          "title": "Bài 16: Cần điều khiển (Joystick)",
-          "cover": "courses/wedo2-0-construction-manual-section-27/lesson-16-joystick/cover.webp",
-          "slideCount": 22,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-construction-manual-section-27/lesson-16-joystick/manifest.json"
+          "manifest": "courses/wedo2-0-construction-manual-section-27/lesson-3-mobile-satellite/manifest.json",
+          "courseId": "wedo2-0-construction-manual-section-27",
+          "sizeBytes": 908568,
+          "sizeMB": 0.87,
+          "source": "bundled"
         },
         {
           "id": "lesson-27-driving",
@@ -116,7 +64,11 @@
           "cover": "courses/wedo2-0-construction-manual-section-27/lesson-27-driving/cover.webp",
           "slideCount": 41,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-construction-manual-section-27/lesson-27-driving/manifest.json"
+          "manifest": "courses/wedo2-0-construction-manual-section-27/lesson-27-driving/manifest.json",
+          "courseId": "wedo2-0-construction-manual-section-27",
+          "sizeBytes": 2432797,
+          "sizeMB": 2.32,
+          "source": "bundled"
         }
       ]
     },
@@ -132,7 +84,11 @@
           "cover": "courses/wedo2-0-early-course-12/conver/cover.webp",
           "slideCount": 111,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-early-course-12/conver/manifest.json"
+          "manifest": "courses/wedo2-0-early-course-12/conver/manifest.json",
+          "courseId": "wedo2-0-early-course-12",
+          "sizeBytes": 6896742,
+          "sizeMB": 6.58,
+          "source": "bundled"
         },
         {
           "id": "small-glasses-robot",
@@ -140,7 +96,11 @@
           "cover": "courses/wedo2-0-early-course-12/small-glasses-robot/cover.webp",
           "slideCount": 85,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-early-course-12/small-glasses-robot/manifest.json"
+          "manifest": "courses/wedo2-0-early-course-12/small-glasses-robot/manifest.json",
+          "courseId": "wedo2-0-early-course-12",
+          "sizeBytes": 4594152,
+          "sizeMB": 4.38,
+          "source": "bundled"
         },
         {
           "id": "the-bus",
@@ -148,7 +108,11 @@
           "cover": "courses/wedo2-0-early-course-12/the-bus/cover.webp",
           "slideCount": 93,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-early-course-12/the-bus/manifest.json"
+          "manifest": "courses/wedo2-0-early-course-12/the-bus/manifest.json",
+          "courseId": "wedo2-0-early-course-12",
+          "sizeBytes": 6205069,
+          "sizeMB": 5.92,
+          "source": "bundled"
         },
         {
           "id": "walking-robot",
@@ -156,7 +120,11 @@
           "cover": "courses/wedo2-0-early-course-12/walking-robot/cover.webp",
           "slideCount": 87,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-early-course-12/walking-robot/manifest.json"
+          "manifest": "courses/wedo2-0-early-course-12/walking-robot/manifest.json",
+          "courseId": "wedo2-0-early-course-12",
+          "sizeBytes": 4513819,
+          "sizeMB": 4.3,
+          "source": "bundled"
         }
       ]
     },
@@ -164,7 +132,7 @@
       "id": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
       "title": "Khóa học Nâng cao (100 Bài)",
       "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/t-rex/cover.webp",
-      "lessonCount": 21,
+      "lessonCount": 15,
       "lessons": [
         {
           "id": "t-rex",
@@ -172,7 +140,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/t-rex/cover.webp",
           "slideCount": 126,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/t-rex/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/t-rex/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 8066308,
+          "sizeMB": 7.69,
+          "source": "bundled"
         },
         {
           "id": "17-suspension-bridge",
@@ -180,15 +152,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/17-suspension-bridge/cover.webp",
           "slideCount": 26,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/17-suspension-bridge/manifest.json"
-        },
-        {
-          "id": "19-rotating-plane",
-          "title": "19. Máy bay xoay vòng",
-          "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/19-rotating-plane/cover.webp",
-          "slideCount": 33,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/19-rotating-plane/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/17-suspension-bridge/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1032387,
+          "sizeMB": 0.98,
+          "source": "bundled"
         },
         {
           "id": "20-parasaurolophus",
@@ -196,7 +164,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/20-parasaurolophus/cover.webp",
           "slideCount": 142,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/20-parasaurolophus/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/20-parasaurolophus/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 9998179,
+          "sizeMB": 9.54,
+          "source": "bundled"
         },
         {
           "id": "31-sheep-drawing-string-waves",
@@ -204,23 +176,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/31-sheep-drawing-string-waves/cover.webp",
           "slideCount": 50,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/31-sheep-drawing-string-waves/manifest.json"
-        },
-        {
-          "id": "39-arthrithorax",
-          "title": "39. Bọ chân đốt cổ đại",
-          "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/39-arthrithorax/cover.webp",
-          "slideCount": 59,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/39-arthrithorax/manifest.json"
-        },
-        {
-          "id": "41-pull-car",
-          "title": "41. Xe kéo hàng",
-          "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/41-pull-car/cover.webp",
-          "slideCount": 34,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/41-pull-car/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/31-sheep-drawing-string-waves/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 2145644,
+          "sizeMB": 2.05,
+          "source": "bundled"
         },
         {
           "id": "42-the-donkey-pulling-the-mill",
@@ -228,7 +188,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/42-the-donkey-pulling-the-mill/cover.webp",
           "slideCount": 48,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/42-the-donkey-pulling-the-mill/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/42-the-donkey-pulling-the-mill/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1863736,
+          "sizeMB": 1.78,
+          "source": "bundled"
         },
         {
           "id": "43-rudolph-santa-claus",
@@ -236,7 +200,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/43-rudolph-santa-claus/cover.webp",
           "slideCount": 39,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/43-rudolph-santa-claus/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/43-rudolph-santa-claus/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1402009,
+          "sizeMB": 1.34,
+          "source": "bundled"
         },
         {
           "id": "54-robot-vacuum-cleaner",
@@ -244,15 +212,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/54-robot-vacuum-cleaner/cover.webp",
           "slideCount": 21,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/54-robot-vacuum-cleaner/manifest.json"
-        },
-        {
-          "id": "56-snowplow-turning",
-          "title": "56. Xe ủi tuyết rẽ hướng",
-          "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/56-snowplow-turning/cover.webp",
-          "slideCount": 33,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/56-snowplow-turning/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/54-robot-vacuum-cleaner/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 913718,
+          "sizeMB": 0.87,
+          "source": "bundled"
         },
         {
           "id": "57-plesiosaur",
@@ -260,7 +224,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/57-plesiosaur/cover.webp",
           "slideCount": 50,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/57-plesiosaur/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/57-plesiosaur/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1927060,
+          "sizeMB": 1.84,
+          "source": "bundled"
         },
         {
           "id": "61-tower-crane-full-rotation-version",
@@ -268,7 +236,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/61-tower-crane-full-rotation-version/cover.webp",
           "slideCount": 41,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/61-tower-crane-full-rotation-version/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/61-tower-crane-full-rotation-version/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1823940,
+          "sizeMB": 1.74,
+          "source": "bundled"
         },
         {
           "id": "71-pteranodon",
@@ -276,7 +248,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/71-pteranodon/cover.webp",
           "slideCount": 141,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/71-pteranodon/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/71-pteranodon/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 9129780,
+          "sizeMB": 8.71,
+          "source": "bundled"
         },
         {
           "id": "74-small-plane",
@@ -284,7 +260,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/74-small-plane/cover.webp",
           "slideCount": 25,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/74-small-plane/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/74-small-plane/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 917006,
+          "sizeMB": 0.87,
+          "source": "bundled"
         },
         {
           "id": "77-train",
@@ -292,7 +272,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/77-train/cover.webp",
           "slideCount": 38,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/77-train/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/77-train/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1849907,
+          "sizeMB": 1.76,
+          "source": "bundled"
         },
         {
           "id": "84-mobile-robot-wall-e-version",
@@ -300,15 +284,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/84-mobile-robot-wall-e-version/cover.webp",
           "slideCount": 49,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/84-mobile-robot-wall-e-version/manifest.json"
-        },
-        {
-          "id": "87-lunar-rover-steering",
-          "title": "87. Xe thám hiểm Mặt Trăng (Bẻ lái)",
-          "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/87-lunar-rover-steering/cover.webp",
-          "slideCount": 45,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/87-lunar-rover-steering/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/84-mobile-robot-wall-e-version/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1855423,
+          "sizeMB": 1.77,
+          "source": "bundled"
         },
         {
           "id": "90-smart-trash-can",
@@ -316,7 +296,11 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/90-smart-trash-can/cover.webp",
           "slideCount": 33,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/90-smart-trash-can/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/90-smart-trash-can/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 1607959,
+          "sizeMB": 1.53,
+          "source": "bundled"
         },
         {
           "id": "92-simple-car",
@@ -324,87 +308,31 @@
           "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/92-simple-car/cover.webp",
           "slideCount": 21,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/92-simple-car/manifest.json"
-        },
-        {
-          "id": "96-the-little-man-in-the-car",
-          "title": "96. Chú bé lái ô tô",
-          "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/96-the-little-man-in-the-car/cover.webp",
-          "slideCount": 42,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/96-the-little-man-in-the-car/manifest.json"
+          "manifest": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/92-simple-car/manifest.json",
+          "courseId": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
+          "sizeBytes": 894448,
+          "sizeMB": 0.85,
+          "source": "bundled"
         }
       ]
     },
     {
       "id": "wedo2-0-american-course-22-lessons",
       "title": "Khóa học Mỹ (22 Bài)",
-      "cover": "courses/wedo2-0-american-course-22-lessons/6/cover.webp",
-      "lessonCount": 8,
+      "cover": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-1/cover.webp",
+      "lessonCount": 1,
       "lessons": [
-        {
-          "id": "6",
-          "title": "Bài tập lắp ráp 06",
-          "cover": "courses/wedo2-0-american-course-22-lessons/6/cover.webp",
-          "slideCount": 30,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/6/manifest.json"
-        },
-        {
-          "id": "7",
-          "title": "Bài tập lắp ráp 07",
-          "cover": "courses/wedo2-0-american-course-22-lessons/7/cover.webp",
-          "slideCount": 24,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/7/manifest.json"
-        },
-        {
-          "id": "8",
-          "title": "Bài tập lắp ráp 08",
-          "cover": "courses/wedo2-0-american-course-22-lessons/8/cover.webp",
-          "slideCount": 30,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/8/manifest.json"
-        },
         {
           "id": "lao-maozi-course-1",
           "title": "Khóa Lao Maozi — Bài 1",
           "cover": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-1/cover.webp",
           "slideCount": 26,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-1/manifest.json"
-        },
-        {
-          "id": "lao-maozi-course-6",
-          "title": "Khóa Lao Maozi — Bài 6",
-          "cover": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-6/cover.webp",
-          "slideCount": 7,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-6/manifest.json"
-        },
-        {
-          "id": "lao-maozi-course-7",
-          "title": "Khóa Lao Maozi — Bài 7",
-          "cover": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-7/cover.webp",
-          "slideCount": 13,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-7/manifest.json"
-        },
-        {
-          "id": "lao-maozi-course-3",
-          "title": "Khóa Lao Maozi — Bài 3",
-          "cover": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-3/cover.webp",
-          "slideCount": 14,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-3/manifest.json"
-        },
-        {
-          "id": "lao-maozi-course-8",
-          "title": "Khóa Lao Maozi — Bài 8",
-          "cover": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-8/cover.webp",
-          "slideCount": 19,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-8/manifest.json"
+          "manifest": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-1/manifest.json",
+          "courseId": "wedo2-0-american-course-22-lessons",
+          "sizeBytes": 3295547,
+          "sizeMB": 3.14,
+          "source": "bundled"
         }
       ]
     },
@@ -412,7 +340,7 @@
       "id": "wedo2-0-dinosaur-series-12-lessons",
       "title": "Thế giới Khủng long (12 Bài)",
       "cover": "courses/wedo2-0-dinosaur-series-12-lessons/dino-x-67-page/cover.webp",
-      "lessonCount": 5,
+      "lessonCount": 3,
       "lessons": [
         {
           "id": "dino-x-67-page",
@@ -420,23 +348,11 @@
           "cover": "courses/wedo2-0-dinosaur-series-12-lessons/dino-x-67-page/cover.webp",
           "slideCount": 67,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/dino-x-67-page/manifest.json"
-        },
-        {
-          "id": "meganeura-page-152",
-          "title": "Chuồn chuồn khổng lồ Meganeura",
-          "cover": "courses/wedo2-0-dinosaur-series-12-lessons/meganeura-page-152/cover.webp",
-          "slideCount": 152,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/meganeura-page-152/manifest.json"
-        },
-        {
-          "id": "parasaurolophus-page-142",
-          "title": "Khủng long mào Parasaurolophus",
-          "cover": "courses/wedo2-0-dinosaur-series-12-lessons/parasaurolophus-page-142/cover.webp",
-          "slideCount": 142,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/parasaurolophus-page-142/manifest.json"
+          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/dino-x-67-page/manifest.json",
+          "courseId": "wedo2-0-dinosaur-series-12-lessons",
+          "sizeBytes": 4533736,
+          "sizeMB": 4.32,
+          "source": "bundled"
         },
         {
           "id": "plesiosaur-page-134",
@@ -444,7 +360,11 @@
           "cover": "courses/wedo2-0-dinosaur-series-12-lessons/plesiosaur-page-134/cover.webp",
           "slideCount": 134,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/plesiosaur-page-134/manifest.json"
+          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/plesiosaur-page-134/manifest.json",
+          "courseId": "wedo2-0-dinosaur-series-12-lessons",
+          "sizeBytes": 9161999,
+          "sizeMB": 8.74,
+          "source": "bundled"
         },
         {
           "id": "stegosaurus-page-135",
@@ -452,7 +372,11 @@
           "cover": "courses/wedo2-0-dinosaur-series-12-lessons/stegosaurus-page-135/cover.webp",
           "slideCount": 135,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/stegosaurus-page-135/manifest.json"
+          "manifest": "courses/wedo2-0-dinosaur-series-12-lessons/stegosaurus-page-135/manifest.json",
+          "courseId": "wedo2-0-dinosaur-series-12-lessons",
+          "sizeBytes": 8902597,
+          "sizeMB": 8.49,
+          "source": "bundled"
         }
       ]
     },
@@ -468,47 +392,11 @@
           "cover": "courses/wedo2-0-engineering-and-animals-10-lessons/crocodile/cover.webp",
           "slideCount": 29,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-engineering-and-animals-10-lessons/crocodile/manifest.json"
-        }
-      ]
-    },
-    {
-      "id": "wedo2-0-latest-official-course-24-lessons-including-program",
-      "title": "Khóa học Chính thức Mới nhất (24 Bài)",
-      "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/1-pata/cover.webp",
-      "lessonCount": 4,
-      "lessons": [
-        {
-          "id": "1-pata",
-          "title": "1. Bọ Pata Pata",
-          "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/1-pata/cover.webp",
-          "slideCount": 35,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-latest-official-course-24-lessons-including-program/1-pata/manifest.json"
-        },
-        {
-          "id": "5-sphinx-automatic-turning",
-          "title": "5. Nhân sư tự động xoay",
-          "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/5-sphinx-automatic-turning/cover.webp",
-          "slideCount": 38,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-latest-official-course-24-lessons-including-program/5-sphinx-automatic-turning/manifest.json"
-        },
-        {
-          "id": "15-toushiji",
-          "title": "15. Máy bắn đá",
-          "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/15-toushiji/cover.webp",
-          "slideCount": 48,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-latest-official-course-24-lessons-including-program/15-toushiji/manifest.json"
-        },
-        {
-          "id": "19-model-no-a088-walk-along-the-wall",
-          "title": "19. Robot dò tường (A088)",
-          "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/19-model-no-a088-walk-along-the-wall/cover.webp",
-          "slideCount": 37,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-latest-official-course-24-lessons-including-program/19-model-no-a088-walk-along-the-wall/manifest.json"
+          "manifest": "courses/wedo2-0-engineering-and-animals-10-lessons/crocodile/manifest.json",
+          "courseId": "wedo2-0-engineering-and-animals-10-lessons",
+          "sizeBytes": 1546739,
+          "sizeMB": 1.48,
+          "source": "bundled"
         }
       ]
     },
@@ -524,7 +412,11 @@
           "cover": "courses/wedo2-0-nature-engineers-12-lessons/bird/cover.webp",
           "slideCount": 61,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-nature-engineers-12-lessons/bird/manifest.json"
+          "manifest": "courses/wedo2-0-nature-engineers-12-lessons/bird/manifest.json",
+          "courseId": "wedo2-0-nature-engineers-12-lessons",
+          "sizeBytes": 3417976,
+          "sizeMB": 3.26,
+          "source": "bundled"
         },
         {
           "id": "frog",
@@ -532,7 +424,11 @@
           "cover": "courses/wedo2-0-nature-engineers-12-lessons/frog/cover.webp",
           "slideCount": 50,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-nature-engineers-12-lessons/frog/manifest.json"
+          "manifest": "courses/wedo2-0-nature-engineers-12-lessons/frog/manifest.json",
+          "courseId": "wedo2-0-nature-engineers-12-lessons",
+          "sizeBytes": 2750847,
+          "sizeMB": 2.62,
+          "source": "bundled"
         },
         {
           "id": "turtle",
@@ -540,7 +436,11 @@
           "cover": "courses/wedo2-0-nature-engineers-12-lessons/turtle/cover.webp",
           "slideCount": 40,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-nature-engineers-12-lessons/turtle/manifest.json"
+          "manifest": "courses/wedo2-0-nature-engineers-12-lessons/turtle/manifest.json",
+          "courseId": "wedo2-0-nature-engineers-12-lessons",
+          "sizeBytes": 2250446,
+          "sizeMB": 2.15,
+          "source": "bundled"
         }
       ]
     },
@@ -548,7 +448,7 @@
       "id": "wedo2-0-official-lego-core-set-45300",
       "title": "Bộ Chính hãng LEGO WeDo 2.0 (40 Bài)",
       "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/cover.webp",
-      "lessonCount": 40,
+      "lessonCount": 39,
       "lessons": [
         {
           "id": "45300-01-wobble",
@@ -556,7 +456,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/cover.webp",
           "slideCount": 15,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 806328,
+          "sizeMB": 0.77,
+          "source": "bundled"
         },
         {
           "id": "45300-01a-pull",
@@ -564,7 +468,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01a-pull/cover.webp",
           "slideCount": 36,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-01a-pull/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-01a-pull/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2151419,
+          "sizeMB": 2.05,
+          "source": "bundled"
         },
         {
           "id": "45300-02-drive",
@@ -572,7 +480,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-02-drive/cover.webp",
           "slideCount": 18,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-02-drive/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-02-drive/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1049623,
+          "sizeMB": 1.0,
+          "source": "bundled"
         },
         {
           "id": "45300-02a-race-car",
@@ -580,7 +492,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-02a-race-car/cover.webp",
           "slideCount": 29,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-02a-race-car/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-02a-race-car/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2109473,
+          "sizeMB": 2.01,
+          "source": "bundled"
         },
         {
           "id": "45300-03-crank",
@@ -588,7 +504,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-03-crank/cover.webp",
           "slideCount": 15,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-03-crank/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-03-crank/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 770004,
+          "sizeMB": 0.73,
+          "source": "bundled"
         },
         {
           "id": "45300-03a-earthquake",
@@ -596,7 +516,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-03a-earthquake/cover.webp",
           "slideCount": 48,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-03a-earthquake/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-03a-earthquake/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2199256,
+          "sizeMB": 2.1,
+          "source": "bundled"
         },
         {
           "id": "45300-04-walk",
@@ -604,7 +528,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-04-walk/cover.webp",
           "slideCount": 22,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-04-walk/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-04-walk/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1257403,
+          "sizeMB": 1.2,
+          "source": "bundled"
         },
         {
           "id": "45300-04c-young-frog",
@@ -612,7 +540,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-04c-young-frog/cover.webp",
           "slideCount": 32,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-04c-young-frog/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-04c-young-frog/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1815331,
+          "sizeMB": 1.73,
+          "source": "bundled"
         },
         {
           "id": "45300-05-spin",
@@ -620,7 +552,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-05-spin/cover.webp",
           "slideCount": 25,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-05-spin/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-05-spin/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1512320,
+          "sizeMB": 1.44,
+          "source": "bundled"
         },
         {
           "id": "45300-05a-flower",
@@ -628,7 +564,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-05a-flower/cover.webp",
           "slideCount": 51,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-05a-flower/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-05a-flower/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2805615,
+          "sizeMB": 2.68,
+          "source": "bundled"
         },
         {
           "id": "45300-06-flex",
@@ -636,7 +576,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-06-flex/cover.webp",
           "slideCount": 27,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-06-flex/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-06-flex/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1601372,
+          "sizeMB": 1.53,
+          "source": "bundled"
         },
         {
           "id": "45300-06a-floodgate",
@@ -644,7 +588,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-06a-floodgate/cover.webp",
           "slideCount": 40,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-06a-floodgate/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-06a-floodgate/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2210918,
+          "sizeMB": 2.11,
+          "source": "bundled"
         },
         {
           "id": "45300-07-reel",
@@ -652,7 +600,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-07-reel/cover.webp",
           "slideCount": 28,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-07-reel/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-07-reel/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1634881,
+          "sizeMB": 1.56,
+          "source": "bundled"
         },
         {
           "id": "45300-7a-helicopter",
@@ -660,7 +612,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-7a-helicopter/cover.webp",
           "slideCount": 57,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-7a-helicopter/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-7a-helicopter/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 3262996,
+          "sizeMB": 3.11,
+          "source": "bundled"
         },
         {
           "id": "45300-08-lift",
@@ -668,7 +624,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-08-lift/cover.webp",
           "slideCount": 34,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-08-lift/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-08-lift/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2083251,
+          "sizeMB": 1.99,
+          "source": "bundled"
         },
         {
           "id": "45300-08a-recycling-truck",
@@ -676,7 +636,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-08a-recycling-truck/cover.webp",
           "slideCount": 50,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-08a-recycling-truck/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-08a-recycling-truck/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 3183564,
+          "sizeMB": 3.04,
+          "source": "bundled"
         },
         {
           "id": "45300-09-grab",
@@ -684,7 +648,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-09-grab/cover.webp",
           "slideCount": 31,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-09-grab/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-09-grab/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1344876,
+          "sizeMB": 1.28,
+          "source": "bundled"
         },
         {
           "id": "45300-09a-robotic-arm",
@@ -692,7 +660,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-09a-robotic-arm/cover.webp",
           "slideCount": 85,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-09a-robotic-arm/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-09a-robotic-arm/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 3927611,
+          "sizeMB": 3.75,
+          "source": "bundled"
         },
         {
           "id": "45300-10-push",
@@ -700,7 +672,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-10-push/cover.webp",
           "slideCount": 34,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-10-push/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-10-push/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1639824,
+          "sizeMB": 1.56,
+          "source": "bundled"
         },
         {
           "id": "45300-11-revolve",
@@ -708,7 +684,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-11-revolve/cover.webp",
           "slideCount": 34,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-11-revolve/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-11-revolve/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2061161,
+          "sizeMB": 1.97,
+          "source": "bundled"
         },
         {
           "id": "45300-11a-alarm-device",
@@ -716,7 +696,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-11a-alarm-device/cover.webp",
           "slideCount": 71,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-11a-alarm-device/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-11a-alarm-device/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 3439762,
+          "sizeMB": 3.28,
+          "source": "bundled"
         },
         {
           "id": "45300-12-steer",
@@ -724,7 +708,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-12-steer/cover.webp",
           "slideCount": 41,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-12-steer/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-12-steer/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 2432799,
+          "sizeMB": 2.32,
+          "source": "bundled"
         },
         {
           "id": "45300-13-sweep",
@@ -732,7 +720,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-13-sweep/cover.webp",
           "slideCount": 22,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-13-sweep/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-13-sweep/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1218264,
+          "sizeMB": 1.16,
+          "source": "bundled"
         },
         {
           "id": "45300-14-motion",
@@ -740,7 +732,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-14-motion/cover.webp",
           "slideCount": 17,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-14-motion/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-14-motion/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 983768,
+          "sizeMB": 0.94,
+          "source": "bundled"
         },
         {
           "id": "45300-15-tilt",
@@ -748,7 +744,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-15-tilt/cover.webp",
           "slideCount": 18,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-15-tilt/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-15-tilt/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 590688,
+          "sizeMB": 0.56,
+          "source": "bundled"
         },
         {
           "id": "45300-15b-joystick",
@@ -756,7 +756,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-15b-joystick/cover.webp",
           "slideCount": 22,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-15b-joystick/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-15b-joystick/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1060741,
+          "sizeMB": 1.01,
+          "source": "bundled"
         },
         {
           "id": "45300-16-milo",
@@ -764,7 +768,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16-milo/cover.webp",
           "slideCount": 32,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16-milo/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16-milo/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1674192,
+          "sizeMB": 1.6,
+          "source": "bundled"
         },
         {
           "id": "45300-16-turn",
@@ -772,7 +780,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16-turn/cover.webp",
           "slideCount": 47,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16-turn/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16-turn/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1876657,
+          "sizeMB": 1.79,
+          "source": "bundled"
         },
         {
           "id": "45300-16a-luna-rover",
@@ -780,15 +792,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-luna-rover/cover.webp",
           "slideCount": 75,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-luna-rover/manifest.json"
-        },
-        {
-          "id": "45300-16a-milo-arm-1-modified-24102016",
-          "title": "Milo: Cánh tay cảm biến (Cải tiến)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1-modified-24102016/cover.webp",
-          "slideCount": 14,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1-modified-24102016/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-luna-rover/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 3149987,
+          "sizeMB": 3.0,
+          "source": "bundled"
         },
         {
           "id": "45300-16a-milo-arm-1",
@@ -796,7 +804,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1/cover.webp",
           "slideCount": 14,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1062835,
+          "sizeMB": 1.01,
+          "source": "bundled"
         },
         {
           "id": "45300-16a-milo-arm-2",
@@ -804,7 +816,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-2/cover.webp",
           "slideCount": 19,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-2/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-2/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1259484,
+          "sizeMB": 1.2,
+          "source": "bundled"
         },
         {
           "id": "45300-16a-milo-twins-3",
@@ -812,7 +828,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-twins-3/cover.webp",
           "slideCount": 20,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-twins-3/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16a-milo-twins-3/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 1398839,
+          "sizeMB": 1.33,
+          "source": "bundled"
         },
         {
           "id": "45300-easystart-m1",
@@ -820,7 +840,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m1/cover.webp",
           "slideCount": 8,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m1/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m1/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 311191,
+          "sizeMB": 0.3,
+          "source": "bundled"
         },
         {
           "id": "45300-easystart-m2",
@@ -828,7 +852,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m2/cover.webp",
           "slideCount": 11,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m2/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m2/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 512176,
+          "sizeMB": 0.49,
+          "source": "bundled"
         },
         {
           "id": "45300-easystart-m3",
@@ -836,7 +864,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m3/cover.webp",
           "slideCount": 19,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m3/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m3/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 908563,
+          "sizeMB": 0.87,
+          "source": "bundled"
         },
         {
           "id": "45300-easystart-m4",
@@ -844,7 +876,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m4/cover.webp",
           "slideCount": 20,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m4/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-easystart-m4/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 825738,
+          "sizeMB": 0.79,
+          "source": "bundled"
         },
         {
           "id": "45300-p01-cody",
@@ -852,7 +888,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-p01-cody/cover.webp",
           "slideCount": 6,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01-cody/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01-cody/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 521641,
+          "sizeMB": 0.5,
+          "source": "bundled"
         },
         {
           "id": "45300-p01a-cody-with-motion-sensor",
@@ -860,7 +900,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-p01a-cody-with-motion-sensor/cover.webp",
           "slideCount": 6,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01a-cody-with-motion-sensor/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01a-cody-with-motion-sensor/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 554621,
+          "sizeMB": 0.53,
+          "source": "bundled"
         },
         {
           "id": "45300-p01b-cody-with-tilt-sensor",
@@ -868,7 +912,11 @@
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-p01b-cody-with-tilt-sensor/cover.webp",
           "slideCount": 6,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01b-cody-with-tilt-sensor/manifest.json"
+          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-p01b-cody-with-tilt-sensor/manifest.json",
+          "courseId": "wedo2-0-official-lego-core-set-45300",
+          "sizeBytes": 555647,
+          "sizeMB": 0.53,
+          "source": "bundled"
         }
       ]
     },
@@ -884,7 +932,11 @@
           "cover": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/cover.webp",
           "slideCount": 62,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/manifest.json"
+          "manifest": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/manifest.json",
+          "courseId": "wedo2-0-phoenix-robot-12-lesson",
+          "sizeBytes": 2639907,
+          "sizeMB": 2.52,
+          "source": "bundled"
         }
       ]
     },
@@ -892,7 +944,7 @@
       "id": "wedo2-0-self-developed-course-13-lessons",
       "title": "Khóa học Sáng tạo Tự phát triển (13 Bài)",
       "cover": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/cover.webp",
-      "lessonCount": 4,
+      "lessonCount": 3,
       "lessons": [
         {
           "id": "3b-dinosaur",
@@ -900,15 +952,11 @@
           "cover": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/cover.webp",
           "slideCount": 8,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/manifest.json"
-        },
-        {
-          "id": "forklift",
-          "title": "Xe nâng hàng",
-          "cover": "courses/wedo2-0-self-developed-course-13-lessons/forklift/cover.webp",
-          "slideCount": 7,
-          "hasProgramSlide": true,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/forklift/manifest.json"
+          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/manifest.json",
+          "courseId": "wedo2-0-self-developed-course-13-lessons",
+          "sizeBytes": 502494,
+          "sizeMB": 0.48,
+          "source": "bundled"
         },
         {
           "id": "monkey",
@@ -916,7 +964,11 @@
           "cover": "courses/wedo2-0-self-developed-course-13-lessons/monkey/cover.webp",
           "slideCount": 7,
           "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/monkey/manifest.json"
+          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/monkey/manifest.json",
+          "courseId": "wedo2-0-self-developed-course-13-lessons",
+          "sizeBytes": 238723,
+          "sizeMB": 0.23,
+          "source": "bundled"
         },
         {
           "id": "password-box",
@@ -924,7 +976,11 @@
           "cover": "courses/wedo2-0-self-developed-course-13-lessons/password-box/cover.webp",
           "slideCount": 7,
           "hasProgramSlide": true,
-          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/password-box/manifest.json"
+          "manifest": "courses/wedo2-0-self-developed-course-13-lessons/password-box/manifest.json",
+          "courseId": "wedo2-0-self-developed-course-13-lessons",
+          "sizeBytes": 523158,
+          "sizeMB": 0.5,
+          "source": "bundled"
         }
       ]
     }

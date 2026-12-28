@@ -20,6 +20,7 @@ function excludeQaReport(): Plugin {
 
 export default defineConfig({
   base: './',
+  envDir: path.resolve(__dirname, '..'),
   plugins: [react(), tailwindcss(), excludeQaReport()],
   server: {
     port: 5173,

@@ -66,6 +66,8 @@ jobs:
           fi
 
       - name: Build web app (excludes qa-report.html)
+        env:
+          VITE_R2_PUBLIC_URL: ${{ vars.VITE_R2_PUBLIC_URL }}
         run: npm run build
 
       - name: Setup JDK 21
@@ -75,7 +77,15 @@ jobs:
           java-version: "21"
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMGR="$(command -v sdkmanager || ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -n 1)"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
+            "$SDKMGR" --sdk_root="$SDK" "platform-tools" "platforms;android-37" || true
+          fi
 
       - name: Sync Capacitor Android project
         working-directory: app

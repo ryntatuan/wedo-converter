@@ -1,5 +1,7 @@
 export type SlideKind = 'cover' | 'intro' | 'step' | 'program';
 
+export type LessonSource = 'bundled' | 'remote';
+
 export interface CatalogStats {
   courses: number;
   lessons: number;
@@ -9,17 +11,24 @@ export interface CatalogStats {
 
 export interface LessonSummary {
   id: string;
+  courseId?: string;
   title: string;
   cover: string;
   slideCount: number;
   hasProgramSlide: boolean;
   manifest: string;
+  topicId?: string;
+  sizeBytes?: number;
+  sizeMB?: number;
+  source?: LessonSource;
 }
 
 export interface CourseSummary {
   id: string;
   title: string;
+  description?: string;
   cover: string;
+  topicId?: string;
   lessonCount: number;
   lessons: LessonSummary[];
 }
@@ -28,6 +37,7 @@ export interface Catalog {
   version: string;
   generatedAt: string;
   stats: CatalogStats;
+  remoteStats?: CatalogStats;
   courses: CourseSummary[];
 }
 

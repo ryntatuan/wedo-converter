@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Code2, Star } from 'lucide-react';
+import { ArrowLeft, Code2, HardDriveDownload, Star } from 'lucide-react';
 import type { CourseSummary, LessonSummary, ProgressMap } from '../types/content';
-import { getCourseCompletion, progressKey } from '../services/progressStore';
+import { progressKey } from '../services/progressStore';
 import { getCourseTheme } from '../services/courseTheme';
+import { isLessonBundled } from '../services/contentService';
+import { offlineKey } from '../services/offlineStore';
+import { useOfflineLessons } from '../hooks/useOfflineLessons';
 import { LessonCard } from '../components/LessonCard';
 
 interface CoursePageProps {
@@ -12,11 +15,26 @@ interface CoursePageProps {
   onSelectLesson: (lesson: LessonSummary) => void;
 }
 
-type LessonFilter = 'all' | 'todo' | 'done' | 'program';
+type LessonFilter = 'all' | 'offline' | 'todo' | 'done' | 'program';
 
 export function CoursePage({ course, progress, onBack, onSelectLesson }: CoursePageProps) {
   const [filter, setFilter] = useState<LessonFilter>('all');
-  const { completed, total } = getCourseCompletion(course, progress);
+  const { downloadedMap, progressMap, errorMap, downloadLesson, removeLesson } =
+    useOfflineLessons();
+
+  const total = course.lessons.length;
+  const completed = course.lessons.filter(
+    (l) => progress[progressKey(l.courseId ?? course.id, l.id)]?.completed,
+  ).length;
+  const offlineReadyCount = useMemo(
+    () =>
+      course.lessons.filter((l) => {
+        const cid = l.courseId ?? course.id;
+        return isLessonBundled(cid, l.id) || Boolean(downloadedMap[offlineKey(cid, l.id)]);
+      }).length,
+    [course.id, course.lessons, downloadedMap],
+  );
+
   const theme = getCourseTheme(course.id);
   const hasAnyProgram = useMemo(
     () => course.lessons.some((l) => l.hasProgramSlide),
@@ -26,13 +44,16 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
   const visibleLessons = useMemo(() => {
     if (filter === 'all') return course.lessons;
     return course.lessons.filter((lesson) => {
-      const done = Boolean(progress[progressKey(course.id, lesson.id)]?.completed);
+      const cid = lesson.courseId ?? course.id;
+      const done = Boolean(progress[progressKey(cid, lesson.id)]?.completed);
+      const isOff = isLessonBundled(cid, lesson.id) || Boolean(downloadedMap[offlineKey(cid, lesson.id)]);
+      if (filter === 'offline') return isOff;
       if (filter === 'done') return done;
       if (filter === 'todo') return !done;
       if (filter === 'program') return lesson.hasProgramSlide;
       return true;
     });
-  }, [course.id, course.lessons, filter, progress]);
+  }, [course.id, course.lessons, downloadedMap, filter, progress]);
 
   return (
     <div className="min-h-full bg-stud-pattern flex flex-col">
@@ -53,8 +74,8 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
               <h1 className="font-display text-lg sm:text-2xl font-extrabold truncate leading-tight">
                 {course.title}
               </h1>
-              <p className="text-xs font-bold text-white/85">
-                {total} mô hình lắp ráp
+              <p className="text-xs font-bold text-white/90 truncate">
+                {course.description ? `${course.description} · ${total} bài` : `${total} mô hình lắp ráp`}
               </p>
             </div>
           </div>
@@ -74,6 +95,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
           {(
             [
               { id: 'all', label: `Tất cả (${total})` },
+              { id: 'offline', label: `Xem offline (${offlineReadyCount})` },
               { id: 'todo', label: 'Chưa xong' },
               { id: 'done', label: `Đã xong (${completed})` },
               ...(hasAnyProgram ? [{ id: 'program' as const, label: 'Có lập trình' }] : []),
@@ -93,6 +115,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
                 }`}
               >
                 {tab.id === 'program' && <Code2 className="w-4 h-4" aria-hidden="true" />}
+                {tab.id === 'offline' && <HardDriveDownload className="w-4 h-4" aria-hidden="true" />}
                 {tab.label}
               </button>
             );
@@ -114,14 +137,24 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {visibleLessons.map((lesson) => (
-              <LessonCard
-                key={lesson.id}
-                lesson={lesson}
-                progress={progress[progressKey(course.id, lesson.id)] ?? null}
-                onOpen={onSelectLesson}
-              />
-            ))}
+            {visibleLessons.map((lesson) => {
+              const realCourseId = lesson.courseId ?? course.id;
+              const oKey = offlineKey(realCourseId, lesson.id);
+              return (
+                <LessonCard
+                  key={oKey}
+                  lesson={lesson}
+                  courseId={course.id}
+                  progress={progress[progressKey(realCourseId, lesson.id)] ?? null}
+                  isDownloaded={Boolean(downloadedMap[oKey])}
+                  downloadProgress={progressMap[oKey]}
+                  downloadError={errorMap[oKey]}
+                  onOpen={onSelectLesson}
+                  onDownloadOffline={downloadLesson}
+                  onRemoveOffline={removeLesson}
+                />
+              );
+            })}
           </div>
         )}
       </main>
