@@ -95,27 +95,33 @@ export async function initOfflineStore(): Promise<void> {
   initPromise = (async () => {
     try {
       const db = await openDb();
-      const tx = db.transaction([STORE_LESSONS, STORE_ASSETS], 'readonly');
+      const lessonTx = db.transaction(STORE_LESSONS, 'readonly');
       const lessonRows = await idbReq<OfflineLessonRecord[]>(
-        tx.objectStore(STORE_LESSONS).getAll(),
+        lessonTx.objectStore(STORE_LESSONS).getAll(),
       );
-      const assetStore = tx.objectStore(STORE_ASSETS);
 
       memoryLessons.clear();
-      await Promise.all(
-        lessonRows.map(async (rec) => {
-          memoryLessons.set(rec.key, rec);
+      for (const rec of lessonRows) {
+        memoryLessons.set(rec.key, rec);
+      }
+
+      if (lessonRows.length > 0) {
+        const assetTx = db.transaction(STORE_ASSETS, 'readonly');
+        const assetStore = assetTx.objectStore(STORE_ASSETS);
+        const coverRequests = lessonRows.map((rec) => {
           const coverKey = assetKey(rec.courseId, rec.lessonId, 'cover.webp');
-          try {
-            const blob = await idbReq<Blob | undefined>(assetStore.get(coverKey));
-            if (blob instanceof Blob) {
-              cacheObjectUrl(coverKey, blob);
-            }
-          } catch {
-            // ignore missing cover blob
+          return idbReq<Blob | undefined>(assetStore.get(coverKey)).then((blob) => ({
+            coverKey,
+            blob,
+          }));
+        });
+        const covers = await Promise.all(coverRequests);
+        for (const { coverKey, blob } of covers) {
+          if (blob instanceof Blob) {
+            cacheObjectUrl(coverKey, blob);
           }
-        }),
-      );
+        }
+      }
       notifyListeners();
     } catch {
       // Allow retry if IndexedDB failed transiently
@@ -158,10 +164,9 @@ export async function loadOfflineLessonManifest(
   if (!memoryLessons.has(lKey)) return null;
 
   const db = await openDb();
-  const tx = db.transaction(STORE_ASSETS, 'readonly');
-  const store = tx.objectStore(STORE_ASSETS);
+  const manifestTx = db.transaction(STORE_ASSETS, 'readonly');
   const mBlob = await idbReq<Blob | undefined>(
-    store.get(assetKey(courseId, lessonId, 'manifest.json')),
+    manifestTx.objectStore(STORE_ASSETS).get(assetKey(courseId, lessonId, 'manifest.json')),
   );
   if (!(mBlob instanceof Blob)) return null;
 
@@ -172,16 +177,25 @@ export async function loadOfflineLessonManifest(
     rels.add(s.thumb);
   }
 
-  await Promise.all(
-    Array.from(rels).map(async (rel) => {
-      const k = assetKey(courseId, lessonId, rel);
-      if (memoryAssetUrls.has(k)) return;
-      const b = await idbReq<Blob | undefined>(store.get(k));
+  const missingKeys = Array.from(rels)
+    .map((rel) => assetKey(courseId, lessonId, rel))
+    .filter((k) => !memoryAssetUrls.has(k));
+
+  if (missingKeys.length > 0) {
+    // Open a fresh transaction AFTER awaiting mBlob.text() so IDB does not auto-commit mid-read
+    const assetsTx = db.transaction(STORE_ASSETS, 'readonly');
+    const assetsStore = assetsTx.objectStore(STORE_ASSETS);
+    const results = await Promise.all(
+      missingKeys.map((k) =>
+        idbReq<Blob | undefined>(assetsStore.get(k)).then((b) => ({ k, b })),
+      ),
+    );
+    for (const { k, b } of results) {
       if (b instanceof Blob) {
         cacheObjectUrl(k, b);
       }
-    }),
-  );
+    }
+  }
 
   return manifest;
 }

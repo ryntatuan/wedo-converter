@@ -1,6 +1,5 @@
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
-import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
 export function isNativeApp(): boolean {
@@ -14,20 +13,10 @@ export async function enterPlayerMode(): Promise<void> {
   } catch {
     // Ignore on platforms/devices that don't support StatusBar hiding
   }
-  try {
-    await ScreenOrientation.lock({ orientation: 'landscape' });
-  } catch {
-    // Ignore if device refuses orientation lock
-  }
 }
 
 export async function exitPlayerMode(): Promise<void> {
   if (!isNativeApp()) return;
-  try {
-    await ScreenOrientation.unlock();
-  } catch {
-    // ignore
-  }
   try {
     await StatusBar.show();
     await StatusBar.setStyle({ style: Style.Dark });

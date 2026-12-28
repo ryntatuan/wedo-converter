@@ -18,7 +18,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from library_translations import CATEGORY_META, TITLE_VI
+from library_translations import CATEGORY_META, TITLE_TOPIC_OVERRIDE, TITLE_VI
 from scanner import slugify
 
 REPO_ROOT = SCRIPT_DIR.parent.parent
@@ -159,7 +159,8 @@ def build_metadata(raw: list[dict[str, Any]], dest_root: Path) -> tuple[list[dic
         if en_title not in TITLE_VI:
             missing_titles.append(en_title)
 
-        course_id, course_title_vi, topic_id = CATEGORY_META[cat_raw]
+        course_id, course_title_vi, default_topic_id = CATEGORY_META[cat_raw]
+        topic_id = TITLE_TOPIC_OVERRIDE.get(en_title, default_topic_id)
         vi_title = TITLE_VI.get(en_title, en_title)
         m = _DRIVE_ID_RE.search(item["p"])
         if not m:

@@ -735,7 +735,7 @@
           "slideCount": 98,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/008-automatic-gate-with-car/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 5653655,
           "sizeMB": 5.39,
           "source": "remote"
@@ -748,7 +748,7 @@
           "slideCount": 47,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/014-angel/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1855616,
           "sizeMB": 1.77,
           "source": "remote"
@@ -761,7 +761,7 @@
           "slideCount": 38,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/015-android-with-screen/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-robots-space",
           "sizeBytes": 2200006,
           "sizeMB": 2.1,
           "source": "remote"
@@ -774,7 +774,7 @@
           "slideCount": 33,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/021-flat-atm/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2764600,
           "sizeMB": 2.64,
           "source": "remote"
@@ -787,7 +787,7 @@
           "slideCount": 24,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/025-chainsaw/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3061857,
           "sizeMB": 2.92,
           "source": "remote"
@@ -800,7 +800,7 @@
           "slideCount": 60,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/032-dental-drill/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2826562,
           "sizeMB": 2.7,
           "source": "remote"
@@ -813,7 +813,7 @@
           "slideCount": 41,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/035-squirrel/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-animals-nature",
           "sizeBytes": 2548724,
           "sizeMB": 2.43,
           "source": "remote"
@@ -839,7 +839,7 @@
           "slideCount": 18,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/045-tricycle/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-vehicles",
           "sizeBytes": 1254574,
           "sizeMB": 1.2,
           "source": "remote"
@@ -852,7 +852,7 @@
           "slideCount": 85,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/050-fan-on-a-cross-stand/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4735768,
           "sizeMB": 4.52,
           "source": "remote"
@@ -865,7 +865,7 @@
           "slideCount": 27,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/054-happy-robot/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-robots-space",
           "sizeBytes": 1658957,
           "sizeMB": 1.58,
           "source": "remote"
@@ -878,7 +878,7 @@
           "slideCount": 13,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/060-fishing-rod-with-reel/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1182056,
           "sizeMB": 1.13,
           "source": "remote"
@@ -891,7 +891,7 @@
           "slideCount": 85,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/063-wind-turbine/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4863729,
           "sizeMB": 4.64,
           "source": "remote"
@@ -904,7 +904,7 @@
           "slideCount": 33,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/077-guitar/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1719422,
           "sizeMB": 1.64,
           "source": "remote"
@@ -917,7 +917,7 @@
           "slideCount": 22,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/083-joystick/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-robots-space",
           "sizeBytes": 1060822,
           "sizeMB": 1.01,
           "source": "remote"
@@ -943,7 +943,7 @@
           "slideCount": 52,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/101-teapot/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3977837,
           "sizeMB": 3.79,
           "source": "remote"
@@ -956,7 +956,7 @@
           "slideCount": 113,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/103-railway-loader/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-vehicles",
           "sizeBytes": 3703365,
           "sizeMB": 3.53,
           "source": "remote"
@@ -969,7 +969,7 @@
           "slideCount": 48,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/110-earthquake/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2199352,
           "sizeMB": 2.1,
           "source": "remote"
@@ -982,7 +982,7 @@
           "slideCount": 82,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/116-cable-car-with-station/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3311511,
           "sizeMB": 3.16,
           "source": "remote"
@@ -995,7 +995,7 @@
           "slideCount": 32,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/118-carousel-with-seats/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1544837,
           "sizeMB": 1.47,
           "source": "remote"
@@ -1008,7 +1008,7 @@
           "slideCount": 22,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/119-carousel-breeze/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1513523,
           "sizeMB": 1.44,
           "source": "remote"
@@ -1021,7 +1021,7 @@
           "slideCount": 25,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/120-flat-cash-register/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1321615,
           "sizeMB": 1.26,
           "source": "remote"
@@ -1034,7 +1034,7 @@
           "slideCount": 19,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/122-catapult-on-a-rail/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 986123,
           "sizeMB": 0.94,
           "source": "remote"
@@ -1047,7 +1047,7 @@
           "slideCount": 46,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/123-bird-catapult/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2053630,
           "sizeMB": 1.96,
           "source": "remote"
@@ -1073,7 +1073,7 @@
           "slideCount": 96,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/156-checkpoint/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3829932,
           "sizeMB": 3.65,
           "source": "remote"
@@ -1086,7 +1086,7 @@
           "slideCount": 15,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/162-creeper/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1193507,
           "sizeMB": 1.14,
           "source": "remote"
@@ -1099,7 +1099,7 @@
           "slideCount": 39,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/186-lift-on-a-cable/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1881458,
           "sizeMB": 1.79,
           "source": "remote"
@@ -1112,7 +1112,7 @@
           "slideCount": 139,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/195-robotic-manipulator-with-grabber/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-robots-space",
           "sizeBytes": 4410954,
           "sizeMB": 4.21,
           "source": "remote"
@@ -1125,7 +1125,7 @@
           "slideCount": 56,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/196-useless-machine/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2315078,
           "sizeMB": 2.21,
           "source": "remote"
@@ -1138,7 +1138,7 @@
           "slideCount": 79,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/201-mill/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 5947733,
           "sizeMB": 5.67,
           "source": "remote"
@@ -1151,7 +1151,7 @@
           "slideCount": 79,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/213-mixer/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3793732,
           "sizeMB": 3.62,
           "source": "remote"
@@ -1164,7 +1164,7 @@
           "slideCount": 80,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/218-small-oil-pump/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2481652,
           "sizeMB": 2.37,
           "source": "remote"
@@ -1177,7 +1177,7 @@
           "slideCount": 30,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/234-penalty-kick/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1870089,
           "sizeMB": 1.78,
           "source": "remote"
@@ -1203,7 +1203,7 @@
           "slideCount": 29,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/246-press/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1609878,
           "sizeMB": 1.54,
           "source": "remote"
@@ -1216,7 +1216,7 @@
           "slideCount": 93,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/248-printer/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 5153341,
           "sizeMB": 4.91,
           "source": "remote"
@@ -1229,7 +1229,7 @@
           "slideCount": 20,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/256-scarecrow/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1190039,
           "sizeMB": 1.13,
           "source": "remote"
@@ -1242,7 +1242,7 @@
           "slideCount": 37,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/268-radio/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2506130,
           "sizeMB": 2.39,
           "source": "remote"
@@ -1255,7 +1255,7 @@
           "slideCount": 83,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/273-robot-arm-with-face/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-robots-space",
           "sizeBytes": 4165783,
           "sizeMB": 3.97,
           "source": "remote"
@@ -1268,7 +1268,7 @@
           "slideCount": 75,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/295-drill-press/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3177873,
           "sizeMB": 3.03,
           "source": "remote"
@@ -1281,7 +1281,7 @@
           "slideCount": 72,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/296-traffic-light-and-barrier/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2627228,
           "sizeMB": 2.51,
           "source": "remote"
@@ -1294,7 +1294,7 @@
           "slideCount": 57,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/297-safe/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1936445,
           "sizeMB": 1.85,
           "source": "remote"
@@ -1307,7 +1307,7 @@
           "slideCount": 71,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/298-alarm/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3439833,
           "sizeMB": 3.28,
           "source": "remote"
@@ -1320,7 +1320,7 @@
           "slideCount": 44,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/305-parts-sorter/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2119725,
           "sizeMB": 2.02,
           "source": "remote"
@@ -1346,7 +1346,7 @@
           "slideCount": 164,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/310-shooting-cannon/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4914154,
           "sizeMB": 4.69,
           "source": "remote"
@@ -1359,7 +1359,7 @@
           "slideCount": 86,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/311-shooting-launcher/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2373617,
           "sizeMB": 2.26,
           "source": "remote"
@@ -1372,7 +1372,7 @@
           "slideCount": 18,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/312-steve/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1055670,
           "sizeMB": 1.01,
           "source": "remote"
@@ -1385,7 +1385,7 @@
           "slideCount": 14,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/322-telegraph/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 946654,
           "sizeMB": 0.9,
           "source": "remote"
@@ -1411,7 +1411,7 @@
           "slideCount": 58,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/328-lathe/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2443493,
           "sizeMB": 2.33,
           "source": "remote"
@@ -1424,7 +1424,7 @@
           "slideCount": 60,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/336-turbo-fan/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3182831,
           "sizeMB": 3.04,
           "source": "remote"
@@ -1437,7 +1437,7 @@
           "slideCount": 28,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/343-funicular/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-vehicles",
           "sizeBytes": 1195997,
           "sizeMB": 1.14,
           "source": "remote"
@@ -1450,7 +1450,7 @@
           "slideCount": 29,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/358-crazy-fans-in-the-stands/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1875708,
           "sizeMB": 1.79,
           "source": "remote"
@@ -1463,7 +1463,7 @@
           "slideCount": 24,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/360-sewing-machine/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1360581,
           "sizeMB": 1.3,
           "source": "remote"
@@ -1476,7 +1476,7 @@
           "slideCount": 40,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/362-floodgate/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2210993,
           "sizeMB": 2.11,
           "source": "remote"
@@ -1489,7 +1489,7 @@
           "slideCount": 24,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/366-box-with-lever/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 765866,
           "sizeMB": 0.73,
           "source": "remote"
@@ -1502,7 +1502,7 @@
           "slideCount": 20,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/367-toy-gun/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1686875,
           "sizeMB": 1.61,
           "source": "remote"
@@ -1515,7 +1515,7 @@
           "slideCount": 15,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/372-automatic-barrier-gate/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1179184,
           "sizeMB": 1.12,
           "source": "remote"
@@ -1528,7 +1528,7 @@
           "slideCount": 21,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/374-fishing-rod-with-magnet/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1181342,
           "sizeMB": 1.13,
           "source": "remote"
@@ -1541,7 +1541,7 @@
           "slideCount": 79,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/375-tall-hoist/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4581093,
           "sizeMB": 4.37,
           "source": "remote"
@@ -1554,7 +1554,7 @@
           "slideCount": 48,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/394-catapult-with-long-arm/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2307620,
           "sizeMB": 2.2,
           "source": "remote"
@@ -1567,7 +1567,7 @@
           "slideCount": 34,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/410-winch-lift/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2083330,
           "sizeMB": 1.99,
           "source": "remote"
@@ -1580,7 +1580,7 @@
           "slideCount": 17,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/415-tilted-carousel/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1318254,
           "sizeMB": 1.26,
           "source": "remote"
@@ -1593,7 +1593,7 @@
           "slideCount": 52,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/424-tower-fan/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2848918,
           "sizeMB": 2.72,
           "source": "remote"
@@ -1606,7 +1606,7 @@
           "slideCount": 119,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/428-lift-in-a-shaft/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3292651,
           "sizeMB": 3.14,
           "source": "remote"
@@ -1619,7 +1619,7 @@
           "slideCount": 47,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/440-cash-register-with-sensor/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3759619,
           "sizeMB": 3.59,
           "source": "remote"
@@ -1632,7 +1632,7 @@
           "slideCount": 33,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/443-low-fan/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2128991,
           "sizeMB": 2.03,
           "source": "remote"
@@ -1645,7 +1645,7 @@
           "slideCount": 40,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/496-box-with-lid/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1613473,
           "sizeMB": 1.54,
           "source": "remote"
@@ -1671,7 +1671,7 @@
           "slideCount": 52,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/511-big-oil-pump/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4253136,
           "sizeMB": 4.06,
           "source": "remote"
@@ -1684,7 +1684,7 @@
           "slideCount": 49,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/518-catapult-with-sensor/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4975173,
           "sizeMB": 4.74,
           "source": "remote"
@@ -1697,7 +1697,7 @@
           "slideCount": 132,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/522-seesaw-carousel/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 9468011,
           "sizeMB": 9.03,
           "source": "remote"
@@ -1710,7 +1710,7 @@
           "slideCount": 75,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/526-fan-on-a-pole/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2158017,
           "sizeMB": 2.06,
           "source": "remote"
@@ -1723,7 +1723,7 @@
           "slideCount": 28,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/534-carousel-with-tower/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1611587,
           "sizeMB": 1.54,
           "source": "remote"
@@ -1736,7 +1736,7 @@
           "slideCount": 53,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/547-lift-with-flower/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-animals-nature",
           "sizeBytes": 2721623,
           "sizeMB": 2.6,
           "source": "remote"
@@ -1749,7 +1749,7 @@
           "slideCount": 41,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/555-catapult-on-wheels/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3588848,
           "sizeMB": 3.42,
           "source": "remote"
@@ -1762,7 +1762,7 @@
           "slideCount": 11,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/558-small-fan/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 512208,
           "sizeMB": 0.49,
           "source": "remote"
@@ -1775,7 +1775,7 @@
           "slideCount": 36,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/569-big-carousel/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3429698,
           "sizeMB": 3.27,
           "source": "remote"
@@ -1788,7 +1788,7 @@
           "slideCount": 71,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/580-catapult-with-tower/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2055103,
           "sizeMB": 1.96,
           "source": "remote"
@@ -1801,7 +1801,7 @@
           "slideCount": 36,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mechanisms/581-tall-atm/manifest.json",
-          "topicId": "topic-mechanisms",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2061150,
           "sizeMB": 1.97,
           "source": "remote"
@@ -2001,7 +2001,7 @@
           "slideCount": 53,
           "hasProgramSlide": false,
           "manifest": "courses/lib-defense/064-cannon/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2558525,
           "sizeMB": 2.44,
           "source": "remote"
@@ -2639,7 +2639,7 @@
           "slideCount": 29,
           "hasProgramSlide": false,
           "manifest": "courses/lib-walkers/031-swamp-buggy/manifest.json",
-          "topicId": "topic-robots-space",
+          "topicId": "topic-vehicles",
           "sizeBytes": 2510241,
           "sizeMB": 2.39,
           "source": "remote"
@@ -2652,7 +2652,7 @@
           "slideCount": 94,
           "hasProgramSlide": false,
           "manifest": "courses/lib-walkers/131-kangaroo/manifest.json",
-          "topicId": "topic-robots-space",
+          "topicId": "topic-animals-nature",
           "sizeBytes": 8652521,
           "sizeMB": 8.25,
           "source": "remote"
@@ -2691,7 +2691,7 @@
           "slideCount": 124,
           "hasProgramSlide": false,
           "manifest": "courses/lib-walkers/167-playing-cat/manifest.json",
-          "topicId": "topic-robots-space",
+          "topicId": "topic-animals-nature",
           "sizeBytes": 10446567,
           "sizeMB": 9.96,
           "source": "remote"
@@ -2713,7 +2713,7 @@
           "slideCount": 15,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/037-lever/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 770094,
           "sizeMB": 0.73,
           "source": "remote"
@@ -2726,7 +2726,7 @@
           "slideCount": 27,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/055-bend/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1601450,
           "sizeMB": 1.53,
           "source": "remote"
@@ -2739,7 +2739,7 @@
           "slideCount": 31,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/105-capture/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1344965,
           "sizeMB": 1.28,
           "source": "remote"
@@ -2791,7 +2791,7 @@
           "slideCount": 15,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/137-oscillation/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 806449,
           "sizeMB": 0.77,
           "source": "remote"
@@ -2804,7 +2804,7 @@
           "slideCount": 17,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/141-conveyor/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 983860,
           "sizeMB": 0.94,
           "source": "remote"
@@ -2817,7 +2817,7 @@
           "slideCount": 28,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/155-spool/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1634964,
           "sizeMB": 1.56,
           "source": "remote"
@@ -2830,7 +2830,7 @@
           "slideCount": 32,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/188-milo-the-science-rover/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 1674309,
           "sizeMB": 1.6,
           "source": "remote"
@@ -2843,7 +2843,7 @@
           "slideCount": 19,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/189-milo-with-tilt-sensor/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 1259603,
           "sizeMB": 1.2,
           "source": "remote"
@@ -2856,7 +2856,7 @@
           "slideCount": 14,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/190-milo-with-motion-sensor-in-front/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 1062971,
           "sizeMB": 1.01,
           "source": "remote"
@@ -2869,7 +2869,7 @@
           "slideCount": 20,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/191-milo-collaboration/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 1398945,
           "sizeMB": 1.33,
           "source": "remote"
@@ -2882,7 +2882,7 @@
           "slideCount": 18,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/219-tilt/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 590791,
           "sizeMB": 0.56,
           "source": "remote"
@@ -2895,7 +2895,7 @@
           "slideCount": 25,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/225-spinning-drill/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1512403,
           "sizeMB": 1.44,
           "source": "remote"
@@ -2908,7 +2908,7 @@
           "slideCount": 47,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/238-turning-car/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-vehicles",
           "sizeBytes": 1876758,
           "sizeMB": 1.79,
           "source": "remote"
@@ -2921,7 +2921,7 @@
           "slideCount": 34,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/244-push/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1639918,
           "sizeMB": 1.56,
           "source": "remote"
@@ -2934,7 +2934,7 @@
           "slideCount": 32,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/257-tadpole/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-animals-nature",
           "sizeBytes": 1815398,
           "sizeMB": 1.73,
           "source": "remote"
@@ -2947,7 +2947,7 @@
           "slideCount": 8,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/266-snail-flashlight/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-animals-nature",
           "sizeBytes": 311281,
           "sizeMB": 0.3,
           "source": "remote"
@@ -2960,7 +2960,7 @@
           "slideCount": 36,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/279-pulling-robot/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 2151527,
           "sizeMB": 2.05,
           "source": "remote"
@@ -2973,7 +2973,7 @@
           "slideCount": 20,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/285-spy-robot/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 825803,
           "sizeMB": 0.79,
           "source": "remote"
@@ -2986,7 +2986,7 @@
           "slideCount": 41,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/290-motion/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 2432930,
           "sizeMB": 2.32,
           "source": "remote"
@@ -2999,7 +2999,7 @@
           "slideCount": 50,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/293-dump-truck-with-load/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-vehicles",
           "sizeBytes": 3183647,
           "sizeMB": 3.04,
           "source": "remote"
@@ -3012,7 +3012,7 @@
           "slideCount": 22,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/331-trawl/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1218384,
           "sizeMB": 1.16,
           "source": "remote"
@@ -3025,7 +3025,7 @@
           "slideCount": 22,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/349-walking/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1257497,
           "sizeMB": 1.2,
           "source": "remote"
@@ -3038,7 +3038,7 @@
           "slideCount": 18,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/371-driving/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-mechanisms",
           "sizeBytes": 1049707,
           "sizeMB": 1.0,
           "source": "remote"
@@ -3051,7 +3051,7 @@
           "slideCount": 14,
           "hasProgramSlide": false,
           "manifest": "courses/lib-official-lego/540-milo-with-motion-sensor-below/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 978987,
           "sizeMB": 0.93,
           "source": "remote"
@@ -3073,7 +3073,7 @@
           "slideCount": 35,
           "hasProgramSlide": false,
           "manifest": "courses/lib-no-hub/040-wall-e-with-long-arms/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-robots-space",
           "sizeBytes": 1278957,
           "sizeMB": 1.22,
           "source": "remote"
@@ -3086,7 +3086,7 @@
           "slideCount": 45,
           "hasProgramSlide": false,
           "manifest": "courses/lib-no-hub/339-brick-semi-truck/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-vehicles",
           "sizeBytes": 1457768,
           "sizeMB": 1.39,
           "source": "remote"
@@ -3147,7 +3147,7 @@
           "slideCount": 14,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mini-models/051-helicopter-with-white-blades/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-vehicles",
           "sizeBytes": 856363,
           "sizeMB": 0.82,
           "source": "remote"
@@ -3303,7 +3303,7 @@
           "slideCount": 15,
           "hasProgramSlide": false,
           "manifest": "courses/lib-mini-models/330-brick-tractor/manifest.json",
-          "topicId": "topic-starter",
+          "topicId": "topic-vehicles",
           "sizeBytes": 1081966,
           "sizeMB": 1.03,
           "source": "remote"
@@ -3815,7 +3815,7 @@
           "slideCount": 44,
           "hasProgramSlide": false,
           "manifest": "courses/lib-robots/029-crazy-trash-can/manifest.json",
-          "topicId": "topic-robots-space",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2355783,
           "sizeMB": 2.25,
           "source": "remote"
@@ -4062,7 +4062,7 @@
           "slideCount": 16,
           "hasProgramSlide": false,
           "manifest": "courses/lib-robots/532-eggbot-on-a-frame/manifest.json",
-          "topicId": "topic-robots-space",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 859719,
           "sizeMB": 0.82,
           "source": "remote"
@@ -5511,7 +5511,7 @@
           "slideCount": 87,
           "hasProgramSlide": false,
           "manifest": "courses/lib-animals/078-two-headed-dragon/manifest.json",
-          "topicId": "topic-animals-nature",
+          "topicId": "topic-dinosaurs",
           "sizeBytes": 5136407,
           "sizeMB": 4.9,
           "source": "remote"
@@ -5524,7 +5524,7 @@
           "slideCount": 42,
           "hasProgramSlide": false,
           "manifest": "courses/lib-animals/090-dragon-on-a-stand/manifest.json",
-          "topicId": "topic-animals-nature",
+          "topicId": "topic-dinosaurs",
           "sizeBytes": 2342249,
           "sizeMB": 2.23,
           "source": "remote"
@@ -5537,7 +5537,7 @@
           "slideCount": 26,
           "hasProgramSlide": false,
           "manifest": "courses/lib-animals/091-little-dragon/manifest.json",
-          "topicId": "topic-animals-nature",
+          "topicId": "topic-dinosaurs",
           "sizeBytes": 2240890,
           "sizeMB": 2.14,
           "source": "remote"
@@ -5810,7 +5810,7 @@
           "slideCount": 38,
           "hasProgramSlide": false,
           "manifest": "courses/lib-animals/316-sphinx/manifest.json",
-          "topicId": "topic-animals-nature",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1458417,
           "sizeMB": 1.39,
           "source": "remote"
@@ -6682,7 +6682,7 @@
           "slideCount": 37,
           "hasProgramSlide": false,
           "manifest": "courses/lib-transport/508-cable-car-with-tower/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3032668,
           "sizeMB": 2.89,
           "source": "remote"
@@ -6986,7 +6986,7 @@
           "slideCount": 113,
           "hasProgramSlide": false,
           "manifest": "courses/lib-special-vehicles/024-tower-crane-with-load/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 6176511,
           "sizeMB": 5.89,
           "source": "remote"
@@ -6999,7 +6999,7 @@
           "slideCount": 87,
           "hasProgramSlide": false,
           "manifest": "courses/lib-special-vehicles/041-cargo-platform/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4096591,
           "sizeMB": 3.91,
           "source": "remote"
@@ -7129,7 +7129,7 @@
           "slideCount": 58,
           "hasProgramSlide": false,
           "manifest": "courses/lib-special-vehicles/242-harbor-crane/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 2282377,
           "sizeMB": 2.18,
           "source": "remote"
@@ -7155,7 +7155,7 @@
           "slideCount": 31,
           "hasProgramSlide": false,
           "manifest": "courses/lib-special-vehicles/261-low-hoist/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 1493406,
           "sizeMB": 1.42,
           "source": "remote"
@@ -7233,7 +7233,7 @@
           "slideCount": 115,
           "hasProgramSlide": false,
           "manifest": "courses/lib-special-vehicles/392-tower-crane-with-long-jib/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4687115,
           "sizeMB": 4.47,
           "source": "remote"
@@ -7350,7 +7350,7 @@
           "slideCount": 61,
           "hasProgramSlide": false,
           "manifest": "courses/lib-special-vehicles/477-tall-crane-with-hook/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 3500604,
           "sizeMB": 3.34,
           "source": "remote"
@@ -7467,7 +7467,7 @@
           "slideCount": 145,
           "hasProgramSlide": false,
           "manifest": "courses/lib-special-vehicles/568-tower-crane-with-grabber/manifest.json",
-          "topicId": "topic-vehicles",
+          "topicId": "topic-engineering-fun",
           "sizeBytes": 4248250,
           "sizeMB": 4.05,
           "source": "remote"
