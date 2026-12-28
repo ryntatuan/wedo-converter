@@ -545,6 +545,41 @@ def main() -> int:
 
     # Compute total size of generated courses currently listed in catalog
     courses_list = list(courses_map.values())
+    if args.profile != "all" or args.course:
+        existing_catalog_path = output_dir / "catalog.json"
+        if existing_catalog_path.exists():
+            try:
+                existing_catalog = json.loads(existing_catalog_path.read_text(encoding="utf-8"))
+                merged_map: dict[str, dict[str, Any]] = {}
+                for c in existing_catalog.get("courses", []):
+                    cid = c.get("id")
+                    if cid:
+                        merged_map[cid] = {
+                            **c,
+                            "lessons": list(c.get("lessons", [])),
+                        }
+                for c in courses_list:
+                    cid = c["id"]
+                    if cid not in merged_map:
+                        merged_map[cid] = c
+                        continue
+                    existing_lessons = {
+                        l["id"]: l for l in merged_map[cid].get("lessons", []) if "id" in l
+                    }
+                    for l in c.get("lessons", []):
+                        existing_lessons[l["id"]] = l
+                    merged_lessons = list(existing_lessons.values())
+                    merged_map[cid] = {
+                        **merged_map[cid],
+                        "title": c["title"],
+                        "lessons": merged_lessons,
+                        "lessonCount": len(merged_lessons),
+                        "cover": merged_lessons[0]["cover"] if merged_lessons else c["cover"],
+                    }
+                courses_list = list(merged_map.values())
+            except Exception as exc:
+                print(f"  [WARN]  Could not merge existing catalog.json: {exc}", file=sys.stderr)
+
     total_bytes = sum(
         _dir_size_bytes(output_dir / "courses" / c["id"] / l["id"])
         for c in courses_list

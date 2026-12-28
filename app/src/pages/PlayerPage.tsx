@@ -5,7 +5,7 @@ import {
   isLessonBundled,
   isR2Configured,
 } from '../services/contentService';
-import { offlineKey } from '../services/offlineStore';
+import { offlineKey, releaseLessonAssetUrls } from '../services/offlineStore';
 import { useOfflineLessons } from '../hooks/useOfflineLessons';
 import { getLessonProgress, saveLessonProgress } from '../services/progressStore';
 import {
@@ -87,6 +87,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
 
     return () => {
       active = false;
+      releaseLessonAssetUrls(realCourseId, lesson.id);
     };
   }, [realCourseId, lesson.id, lesson.manifest]);
 
@@ -167,6 +168,10 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
     const onKeyDown = (e: KeyboardEvent) => {
       if (showCelebration) {
         if (e.key === 'Escape') setShowCelebration(false);
+        return;
+      }
+      if (drawerOpen) {
+        if (e.key === 'Escape') setDrawerOpen(false);
         return;
       }
       if (e.key === 'ArrowRight' || e.key === ' ') {

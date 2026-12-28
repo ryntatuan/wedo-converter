@@ -15,16 +15,19 @@ type RouteState =
 
 function parseHash(): RouteState {
   const raw = window.location.hash.replace(/^#\/?/, '');
-  const parts = raw.split('/').filter(Boolean);
+  const [pathPart, queryPart] = raw.split('?');
+  const parts = (pathPart ?? '').split('/').filter(Boolean);
   if (parts[0] === 'course' && parts[1]) {
     return { view: 'course', courseId: decodeURIComponent(parts[1]) };
   }
   if (parts[0] === 'player' && parts[1] && parts[2]) {
+    const params = new URLSearchParams(queryPart ?? '');
+    const from = params.get('from') === 'home' ? 'home' : 'course';
     return {
       view: 'player',
       courseId: decodeURIComponent(parts[1]),
       lessonId: decodeURIComponent(parts[2]),
-      returnTo: 'course',
+      returnTo: from,
     };
   }
   return { view: 'home' };
@@ -81,18 +84,22 @@ export function App() {
   };
 
   const openLesson = (course: CourseSummary, lesson: LessonSummary, from: 'home' | 'course') => {
-    setRoute({ view: 'player', courseId: course.id, lessonId: lesson.id, returnTo: from });
-    setHash(`/player/${encodeURIComponent(course.id)}/${encodeURIComponent(lesson.id)}`);
+    const suffix = from === 'home' ? '?from=home' : '';
+    setHash(`/player/${encodeURIComponent(course.id)}/${encodeURIComponent(lesson.id)}${suffix}`);
   };
 
   if (error) {
     return (
       <div className="h-full flex flex-col items-center justify-center p-6 text-center bg-[#f4f7fb]">
         <h1 className="text-xl font-black text-red-600 mb-2">Chưa tải được thư viện bài học</h1>
-        <p className="text-sm text-slate-600 max-w-md mb-4">{error}</p>
-        <p className="text-xs text-slate-500">
-          Hãy chạy lệnh <code className="bg-slate-200 px-1.5 py-0.5 rounded">npm run generate:sample</code> trước khi mở app.
-        </p>
+        <p className="text-sm text-slate-600 max-w-md mb-5">{error}</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="brick-btn min-h-[44px] px-5 rounded-2xl bg-[#006cb7] border-b-4 border-[#00467a] text-white font-extrabold text-sm cursor-pointer"
+        >
+          Thử tải lại
+        </button>
       </div>
     );
   }

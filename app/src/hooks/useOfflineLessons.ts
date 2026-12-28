@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { LessonSummary } from '../types/content';
 import {
+  checkStorageQuota,
   clearAllOfflineLessons,
   downloadLessonOffline,
   getDownloadedLessonMap,
@@ -129,6 +130,22 @@ export function useOfflineLessons() {
     }
 
     if (pending.length === 0) return;
+
+    const requiredBytes = pending.reduce(
+      (sum, item) =>
+        sum + (item.lesson.sizeBytes ?? Math.round((item.lesson.sizeMB ?? 0) * 1024 * 1024)),
+      0,
+    );
+    const quota = await checkStorageQuota(requiredBytes);
+    if (!quota.ok) {
+      bulkState = {
+        ...bulkState,
+        active: false,
+        lastError: 'Bộ nhớ trống trên máy không đủ để tải toàn bộ bài học.',
+      };
+      notifyDownloads();
+      return;
+    }
 
     bulkCancelRequested = false;
     bulkState = {

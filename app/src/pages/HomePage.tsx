@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Award,
   CheckCircle2,
@@ -48,6 +48,14 @@ function BrickMascotSvg() {
       className="w-13 h-13 sm:w-14 sm:h-14 animate-bob shrink-0 drop-shadow-sm"
     />
   );
+}
+
+function normalizeVietnamese(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
 }
 
 export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: HomePageProps) {
@@ -119,23 +127,29 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
     return { course, lesson, progress: latest.progress };
   }, [catalog, progress]);
 
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = query.trim();
+  const normalizedQuery = normalizeVietnamese(trimmed);
+
+  // Auto-open panel once when a bulk download finishes with failed items, still allowing "Đóng"
+  useEffect(() => {
+    if (bulk.failed > 0) {
+      setShowBulkPanel(true);
+    }
+  }, [bulk.failed]);
 
   const searchResults = useMemo(() => {
-    if (!trimmed) return [];
+    if (!normalizedQuery) return [];
     const hits: Array<{ course: CourseSummary; lesson: LessonSummary }> = [];
     for (const course of catalog.courses) {
+      const courseMatch = normalizeVietnamese(course.title).includes(normalizedQuery);
       for (const lesson of course.lessons) {
-        if (
-          lesson.title.toLowerCase().includes(trimmed) ||
-          course.title.toLowerCase().includes(trimmed)
-        ) {
+        if (courseMatch || normalizeVietnamese(lesson.title).includes(normalizedQuery)) {
           hits.push({ course, lesson });
         }
       }
     }
     return hits;
-  }, [catalog, trimmed]);
+  }, [catalog, normalizedQuery]);
 
   const getGroupCompleted = (group: CourseSummary) =>
     group.lessons.filter((l) => progress[progressKey(l.courseId ?? group.id, l.id)]?.completed)
@@ -295,7 +309,7 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
       {/* Main Content */}
       <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-[max(2rem,env(safe-area-inset-bottom))] flex-1">
         {/* Bulk Offline Download Manager / Progress Panel */}
-        {r2Ready && (bulk.active || showBulkPanel || bulk.failed > 0) && (
+        {r2Ready && (bulk.active || showBulkPanel) && (
           <section
             aria-label="Tải toàn bộ bài học offline"
             className="mb-6 rounded-[24px] bg-white border-[3px] border-[#006cb7]/30 shadow-md p-4 sm:p-5 flex flex-col gap-3.5"
@@ -322,9 +336,11 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
                       ? `Đang tải bài: ${bulk.currentTitle}`
                       : bulk.failed > 0
                         ? `Hoàn tất lượt tải (${bulk.failed} bài gặp lỗi kết nối — bấm "Tải tiếp phần còn lại" để thử lại).`
-                        : pendingRemoteLessons.length === 0
-                          ? `Bộ nhớ offline đang giữ ${downloadedRemoteCount} bài tải về (~${(totalDownloadedBytes / (1024 * 1024)).toFixed(1)} MB).`
-                          : 'Lưu toàn bộ slide về bộ nhớ máy để bé lắp mọi lúc không cần Wi-Fi.'}
+                        : bulk.lastError
+                          ? bulk.lastError
+                          : pendingRemoteLessons.length === 0
+                            ? `Bộ nhớ offline đang giữ ${downloadedRemoteCount} bài tải về (~${(totalDownloadedBytes / (1024 * 1024)).toFixed(1)} MB).`
+                            : 'Lưu toàn bộ slide về bộ nhớ máy để bé lắp mọi lúc không cần Wi-Fi.'}
                   </p>
                 </div>
               </div>

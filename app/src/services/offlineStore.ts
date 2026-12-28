@@ -52,6 +52,7 @@ function openDb(): Promise<IDBDatabase> {
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') {
+      dbPromise = null;
       reject(new Error('IndexedDB không khả dụng trên trình duyệt này.'));
       return;
     }
@@ -66,7 +67,10 @@ function openDb(): Promise<IDBDatabase> {
       }
     };
     req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error ?? new Error('Không mở được kho lưu trữ offline.'));
+    req.onerror = () => {
+      dbPromise = null;
+      reject(req.error ?? new Error('Không mở được kho lưu trữ offline.'));
+    };
   });
   return dbPromise;
 }
@@ -114,7 +118,8 @@ export async function initOfflineStore(): Promise<void> {
       );
       notifyListeners();
     } catch {
-      // IndexedDB unavailable (e.g. restricted private mode)
+      // Allow retry if IndexedDB failed transiently
+      initPromise = null;
     }
   })();
   return initPromise;
@@ -340,6 +345,37 @@ export async function requestPersistentStorage(): Promise<boolean> {
     // ignore unsupported environments
   }
   return false;
+}
+
+export function releaseLessonAssetUrls(courseId: string, lessonId: string): void {
+  const prefix = `${courseId}/${lessonId}/`;
+  const coverKey = assetKey(courseId, lessonId, 'cover.webp');
+  for (const [k, url] of Array.from(memoryAssetUrls.entries())) {
+    if (k.startsWith(prefix) && k !== coverKey) {
+      URL.revokeObjectURL(url);
+      memoryAssetUrls.delete(k);
+    }
+  }
+}
+
+export async function checkStorageQuota(
+  requiredBytes: number,
+): Promise<{ ok: boolean; availableBytes?: number }> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.storage?.estimate) {
+      const est = await navigator.storage.estimate();
+      if (est.quota && est.quota > 0) {
+        const available = est.quota - (est.usage ?? 0);
+        return {
+          ok: available >= requiredBytes * 1.05,
+          availableBytes: available,
+        };
+      }
+    }
+  } catch {
+    // ignore unsupported environments
+  }
+  return { ok: true };
 }
 
 export async function clearAllOfflineLessons(): Promise<void> {
