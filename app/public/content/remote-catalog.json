@@ -1,16 +1,16 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T02:40:49+07:00",
+  "generatedAt": "2027-01-01T00:01:02+07:00",
   "stats": {
-    "courses": 33,
-    "lessons": 609,
-    "slides": 33144,
-    "totalSizeMB": 1828.18
+    "courses": 34,
+    "lessons": 618,
+    "slides": 33474,
+    "totalSizeMB": 1860.92
   },
   "courses": [
     {
       "id": "02-wedo2-0-ppt-45-sections",
-      "title": "Bộ 45 Bài giảng PPT (WeDo 2.0)",
+      "title": "WeDo: Bộ 45 Bài giảng PPT (WeDo 2.0)",
       "cover": "courses/02-wedo2-0-ppt-45-sections/4/cover.webp",
       "lessonCount": 3,
       "lessons": [
@@ -54,7 +54,7 @@
     },
     {
       "id": "18th-bionic-engineering-building-diagram",
-      "title": "Kỹ thuật Mô phỏng Sinh học (Khóa 18)",
+      "title": "WeDo: Kỹ thuật Mô phỏng Sinh học (Khóa 18)",
       "cover": "courses/18th-bionic-engineering-building-diagram/9-harvester/cover.webp",
       "lessonCount": 3,
       "lessons": [
@@ -98,7 +98,7 @@
     },
     {
       "id": "wedo2-0-construction-manual-section-27",
-      "title": "Sổ tay Lắp ráp (27 Bài)",
+      "title": "WeDo: Sổ tay Lắp ráp (27 Bài)",
       "cover": "courses/wedo2-0-construction-manual-section-27/lesson-16-joystick/cover.webp",
       "lessonCount": 1,
       "lessons": [
@@ -118,7 +118,7 @@
     },
     {
       "id": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
-      "title": "Khóa học Nâng cao (100 Bài)",
+      "title": "WeDo: Khóa học Nâng cao (100 Bài)",
       "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/19-rotating-plane/cover.webp",
       "lessonCount": 6,
       "lessons": [
@@ -198,7 +198,7 @@
     },
     {
       "id": "wedo2-0-american-course-22-lessons",
-      "title": "Khóa học Mỹ (22 Bài)",
+      "title": "WeDo: Khóa học Mỹ (22 Bài)",
       "cover": "courses/wedo2-0-american-course-22-lessons/6/cover.webp",
       "lessonCount": 7,
       "lessons": [
@@ -290,7 +290,7 @@
     },
     {
       "id": "wedo2-0-dinosaur-series-12-lessons",
-      "title": "Thế giới Khủng long (12 Bài)",
+      "title": "WeDo: Thế giới Khủng long (12 Bài)",
       "cover": "courses/wedo2-0-dinosaur-series-12-lessons/meganeura-page-152/cover.webp",
       "lessonCount": 2,
       "lessons": [
@@ -322,7 +322,7 @@
     },
     {
       "id": "wedo2-0-latest-official-course-24-lessons-including-program",
-      "title": "Khóa học Chính thức Mới nhất (24 Bài)",
+      "title": "WeDo: Khóa học Chính thức Mới nhất (24 Bài)",
       "cover": "courses/wedo2-0-latest-official-course-24-lessons-including-program/1-pata/cover.webp",
       "lessonCount": 4,
       "lessons": [
@@ -398,7 +398,7 @@
     },
     {
       "id": "wedo2-0-self-developed-course-13-lessons",
-      "title": "Khóa học Sáng tạo Tự phát triển (13 Bài)",
+      "title": "WeDo: Khóa học Sáng tạo Tự phát triển (13 Bài)",
       "cover": "courses/wedo2-0-self-developed-course-13-lessons/forklift/cover.webp",
       "lessonCount": 1,
       "lessons": [
@@ -412,6 +412,131 @@
           "courseId": "wedo2-0-self-developed-course-13-lessons",
           "sizeBytes": 509020,
           "sizeMB": 0.49,
+          "source": "remote"
+        }
+      ]
+    },
+    {
+      "id": "rebrickable-45300",
+      "title": "Rebrickable: Mô hình 45300 Chọn lọc",
+      "cover": "courses/rebrickable-45300/45300-crocodile-instructions/cover.webp",
+      "lessonCount": 9,
+      "lessons": [
+        {
+          "id": "45300-crocodile-instructions",
+          "courseId": "rebrickable-45300",
+          "title": "Cá sấu WeDo 2.0 (Rebrickable)",
+          "topicId": "topic-animals-nature",
+          "cover": "courses/rebrickable-45300/45300-crocodile-instructions/cover.webp",
+          "manifest": "courses/rebrickable-45300/45300-crocodile-instructions/manifest.json",
+          "slideCount": 20,
+          "hasProgramSlide": false,
+          "sizeBytes": 2068900,
+          "sizeMB": 1.97,
+          "source": "remote"
+        },
+        {
+          "id": "moc-114647-ellesheepy-45300-biengines-plane",
+          "courseId": "rebrickable-45300",
+          "title": "Máy bay 2 động cơ (Biengines Plane)",
+          "topicId": "topic-vehicles",
+          "cover": "courses/rebrickable-45300/moc-114647-ellesheepy-45300-biengines-plane/cover.webp",
+          "manifest": "courses/rebrickable-45300/moc-114647-ellesheepy-45300-biengines-plane/manifest.json",
+          "slideCount": 30,
+          "hasProgramSlide": false,
+          "sizeBytes": 4543101,
+          "sizeMB": 4.33,
+          "source": "remote"
+        },
+        {
+          "id": "moc-114744-ellesheepy-45300-helicopter-v1",
+          "courseId": "rebrickable-45300",
+          "title": "Trực thăng 45300 (Phiên bản 1)",
+          "topicId": "topic-vehicles",
+          "cover": "courses/rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v1/cover.webp",
+          "manifest": "courses/rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v1/manifest.json",
+          "slideCount": 42,
+          "hasProgramSlide": false,
+          "sizeBytes": 5194178,
+          "sizeMB": 4.95,
+          "source": "remote"
+        },
+        {
+          "id": "moc-114744-ellesheepy-45300-helicopter-v2",
+          "courseId": "rebrickable-45300",
+          "title": "Trực thăng 45300 (Phiên bản 2)",
+          "topicId": "topic-vehicles",
+          "cover": "courses/rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v2/cover.webp",
+          "manifest": "courses/rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v2/manifest.json",
+          "slideCount": 47,
+          "hasProgramSlide": false,
+          "sizeBytes": 5653134,
+          "sizeMB": 5.39,
+          "source": "remote"
+        },
+        {
+          "id": "moc-114744-ellesheepy-45300-helicopter-v3",
+          "courseId": "rebrickable-45300",
+          "title": "Trực thăng 45300 (Phiên bản 3)",
+          "topicId": "topic-vehicles",
+          "cover": "courses/rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v3/cover.webp",
+          "manifest": "courses/rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v3/manifest.json",
+          "slideCount": 49,
+          "hasProgramSlide": false,
+          "sizeBytes": 5813662,
+          "sizeMB": 5.54,
+          "source": "remote"
+        },
+        {
+          "id": "moc-115197-ellesheepy-45300-shuttle-launch-v1",
+          "courseId": "rebrickable-45300",
+          "title": "Bệ phóng Tàu con thoi (Shuttle Launch)",
+          "topicId": "topic-robots-space",
+          "cover": "courses/rebrickable-45300/moc-115197-ellesheepy-45300-shuttle-launch-v1/cover.webp",
+          "manifest": "courses/rebrickable-45300/moc-115197-ellesheepy-45300-shuttle-launch-v1/manifest.json",
+          "slideCount": 51,
+          "hasProgramSlide": false,
+          "sizeBytes": 5026247,
+          "sizeMB": 4.79,
+          "source": "remote"
+        },
+        {
+          "id": "moc-211334-lazzariya-skibidi-toilet",
+          "courseId": "rebrickable-45300",
+          "title": "Robot Skibidi Toilet",
+          "topicId": "topic-engineering-fun",
+          "cover": "courses/rebrickable-45300/moc-211334-lazzariya-skibidi-toilet/cover.webp",
+          "manifest": "courses/rebrickable-45300/moc-211334-lazzariya-skibidi-toilet/manifest.json",
+          "slideCount": 32,
+          "hasProgramSlide": false,
+          "sizeBytes": 2500362,
+          "sizeMB": 2.38,
+          "source": "remote"
+        },
+        {
+          "id": "moc-260916-lazzariya-steam-train",
+          "courseId": "rebrickable-45300",
+          "title": "Đầu máy xe lửa hơi nước (Steam Train)",
+          "topicId": "topic-vehicles",
+          "cover": "courses/rebrickable-45300/moc-260916-lazzariya-steam-train/cover.webp",
+          "manifest": "courses/rebrickable-45300/moc-260916-lazzariya-steam-train/manifest.json",
+          "slideCount": 36,
+          "hasProgramSlide": false,
+          "sizeBytes": 2684501,
+          "sizeMB": 2.56,
+          "source": "remote"
+        },
+        {
+          "id": "wedo2-tensegrity-spaceship-small",
+          "courseId": "rebrickable-45300",
+          "title": "Phi thuyền lơ lửng Tensegrity",
+          "topicId": "topic-robots-space",
+          "cover": "courses/rebrickable-45300/wedo2-tensegrity-spaceship-small/cover.webp",
+          "manifest": "courses/rebrickable-45300/wedo2-tensegrity-spaceship-small/manifest.json",
+          "slideCount": 23,
+          "hasProgramSlide": false,
+          "sizeBytes": 846298,
+          "sizeMB": 0.81,
           "source": "remote"
         }
       ]

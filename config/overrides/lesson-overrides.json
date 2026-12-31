@@ -1,46 +1,49 @@
 {
   "courses": {
     "02-wedo2-0-ppt-45-sections": {
-      "title": "Bộ 45 Bài giảng PPT (WeDo 2.0)"
+      "title": "WeDo: Bộ 45 Bài giảng PPT (WeDo 2.0)"
     },
     "18th-bionic-engineering-building-diagram": {
-      "title": "Kỹ thuật Mô phỏng Sinh học (Khóa 18)"
+      "title": "WeDo: Kỹ thuật Mô phỏng Sinh học (Khóa 18)"
     },
     "wedo2-0-48-sections-with-program": {
-      "title": "48 Bài Lắp ráp & Lập trình"
+      "title": "WeDo: 48 Bài Lắp ráp & Lập trình"
     },
     "wedo2-0-construction-manual-section-27": {
-      "title": "Sổ tay Lắp ráp (27 Bài)"
+      "title": "WeDo: Sổ tay Lắp ráp (27 Bài)"
     },
     "wedo2-0-early-course-12": {
-      "title": "Khóa học Nhập môn (12 Bài)"
+      "title": "WeDo: Khóa học Nhập môn (12 Bài)"
     },
     "wedo2-0-advanced-course-100-lessons-pdf-source-code": {
-      "title": "Khóa học Nâng cao (100 Bài)"
+      "title": "WeDo: Khóa học Nâng cao (100 Bài)"
     },
     "wedo2-0-american-course-22-lessons": {
-      "title": "Khóa học Mỹ (22 Bài)"
+      "title": "WeDo: Khóa học Mỹ (22 Bài)"
     },
     "wedo2-0-dinosaur-series-12-lessons": {
-      "title": "Thế giới Khủng long (12 Bài)"
+      "title": "WeDo: Thế giới Khủng long (12 Bài)"
     },
     "wedo2-0-engineering-and-animals-10-lessons": {
-      "title": "Kỹ thuật & Động vật (10 Bài)"
+      "title": "WeDo: Kỹ thuật & Động vật (10 Bài)"
     },
     "wedo2-0-latest-official-course-24-lessons-including-program": {
-      "title": "Khóa học Chính thức Mới nhất (24 Bài)"
+      "title": "WeDo: Khóa học Chính thức Mới nhất (24 Bài)"
     },
     "wedo2-0-nature-engineers-12-lessons": {
-      "title": "Kỹ sư Thiên nhiên (12 Bài)"
+      "title": "WeDo: Kỹ sư Thiên nhiên (12 Bài)"
     },
     "wedo2-0-official-lego-core-set-45300": {
       "title": "Bộ Chính hãng LEGO WeDo 2.0 (40 Bài)"
     },
     "wedo2-0-phoenix-robot-12-lesson": {
-      "title": "Robot Phoenix (12 Bài)"
+      "title": "WeDo: Robot Phoenix (12 Bài)"
     },
     "wedo2-0-self-developed-course-13-lessons": {
-      "title": "Khóa học Sáng tạo Tự phát triển (13 Bài)"
+      "title": "WeDo: Khóa học Sáng tạo Tự phát triển (13 Bài)"
+    },
+    "rebrickable-45300": {
+      "title": "Rebrickable: Mô hình 45300 Chọn lọc"
     }
   },
   "lessons": {
@@ -506,6 +509,43 @@
     },
     "wedo2-0-self-developed-course-13-lessons/stimulation-facilities": {
       "title": "Trò chơi cảm giác mạnh"
+    },
+
+    "rebrickable-45300/45300-crocodile-instructions": {
+      "title": "Cá sấu WeDo 2.0 (Rebrickable)",
+      "topicId": "topic-animals-nature"
+    },
+    "rebrickable-45300/moc-114647-ellesheepy-45300-biengines-plane": {
+      "title": "Máy bay 2 động cơ (Biengines Plane)",
+      "topicId": "topic-vehicles"
+    },
+    "rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v1": {
+      "title": "Trực thăng 45300 (Phiên bản 1)",
+      "topicId": "topic-vehicles"
+    },
+    "rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v2": {
+      "title": "Trực thăng 45300 (Phiên bản 2)",
+      "topicId": "topic-vehicles"
+    },
+    "rebrickable-45300/moc-114744-ellesheepy-45300-helicopter-v3": {
+      "title": "Trực thăng 45300 (Phiên bản 3)",
+      "topicId": "topic-vehicles"
+    },
+    "rebrickable-45300/moc-115197-ellesheepy-45300-shuttle-launch-v1": {
+      "title": "Bệ phóng Tàu con thoi (Shuttle Launch)",
+      "topicId": "topic-robots-space"
+    },
+    "rebrickable-45300/moc-211334-lazzariya-skibidi-toilet": {
+      "title": "Robot Skibidi Toilet",
+      "topicId": "topic-engineering-fun"
+    },
+    "rebrickable-45300/moc-260916-lazzariya-steam-train": {
+      "title": "Đầu máy xe lửa hơi nước (Steam Train)",
+      "topicId": "topic-vehicles"
+    },
+    "rebrickable-45300/wedo2-tensegrity-spaceship-small": {
+      "title": "Phi thuyền lơ lửng Tensegrity",
+      "topicId": "topic-robots-space"
     }
   }
 }

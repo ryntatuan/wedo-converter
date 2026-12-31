@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T02:40:49+07:00",
+  "generatedAt": "2027-01-01T00:01:01+07:00",
   "stats": {
     "courses": 11,
     "lessons": 74,
@@ -10,7 +10,7 @@
   "courses": [
     {
       "id": "18th-bionic-engineering-building-diagram",
-      "title": "Kỹ thuật Mô phỏng Sinh học (Khóa 18)",
+      "title": "WeDo: Kỹ thuật Mô phỏng Sinh học (Khóa 18)",
       "cover": "courses/18th-bionic-engineering-building-diagram/10forklift/cover.webp",
       "lessonCount": 2,
       "lessons": [
@@ -42,7 +42,7 @@
     },
     {
       "id": "wedo2-0-construction-manual-section-27",
-      "title": "Sổ tay Lắp ráp (27 Bài)",
+      "title": "WeDo: Sổ tay Lắp ráp (27 Bài)",
       "cover": "courses/wedo2-0-construction-manual-section-27/lesson-3-mobile-satellite/cover.webp",
       "lessonCount": 2,
       "lessons": [
@@ -74,7 +74,7 @@
     },
     {
       "id": "wedo2-0-early-course-12",
-      "title": "Khóa học Nhập môn (12 Bài)",
+      "title": "WeDo: Khóa học Nhập môn (12 Bài)",
       "cover": "courses/wedo2-0-early-course-12/conver/cover.webp",
       "lessonCount": 4,
       "lessons": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "wedo2-0-advanced-course-100-lessons-pdf-source-code",
-      "title": "Khóa học Nâng cao (100 Bài)",
+      "title": "WeDo: Khóa học Nâng cao (100 Bài)",
       "cover": "courses/wedo2-0-advanced-course-100-lessons-pdf-source-code/t-rex/cover.webp",
       "lessonCount": 15,
       "lessons": [
@@ -318,7 +318,7 @@
     },
     {
       "id": "wedo2-0-american-course-22-lessons",
-      "title": "Khóa học Mỹ (22 Bài)",
+      "title": "WeDo: Khóa học Mỹ (22 Bài)",
       "cover": "courses/wedo2-0-american-course-22-lessons/lao-maozi-course-1/cover.webp",
       "lessonCount": 1,
       "lessons": [
@@ -338,7 +338,7 @@
     },
     {
       "id": "wedo2-0-dinosaur-series-12-lessons",
-      "title": "Thế giới Khủng long (12 Bài)",
+      "title": "WeDo: Thế giới Khủng long (12 Bài)",
       "cover": "courses/wedo2-0-dinosaur-series-12-lessons/dino-x-67-page/cover.webp",
       "lessonCount": 3,
       "lessons": [
@@ -382,7 +382,7 @@
     },
     {
       "id": "wedo2-0-engineering-and-animals-10-lessons",
-      "title": "Kỹ thuật & Động vật (10 Bài)",
+      "title": "WeDo: Kỹ thuật & Động vật (10 Bài)",
       "cover": "courses/wedo2-0-engineering-and-animals-10-lessons/crocodile/cover.webp",
       "lessonCount": 1,
       "lessons": [
@@ -402,7 +402,7 @@
     },
     {
       "id": "wedo2-0-nature-engineers-12-lessons",
-      "title": "Kỹ sư Thiên nhiên (12 Bài)",
+      "title": "WeDo: Kỹ sư Thiên nhiên (12 Bài)",
       "cover": "courses/wedo2-0-nature-engineers-12-lessons/bird/cover.webp",
       "lessonCount": 3,
       "lessons": [
@@ -922,7 +922,7 @@
     },
     {
       "id": "wedo2-0-phoenix-robot-12-lesson",
-      "title": "Robot Phoenix (12 Bài)",
+      "title": "WeDo: Robot Phoenix (12 Bài)",
       "cover": "courses/wedo2-0-phoenix-robot-12-lesson/ferris-wheel-lesson-7/cover.webp",
       "lessonCount": 1,
       "lessons": [
@@ -942,7 +942,7 @@
     },
     {
       "id": "wedo2-0-self-developed-course-13-lessons",
-      "title": "Khóa học Sáng tạo Tự phát triển (13 Bài)",
+      "title": "WeDo: Khóa học Sáng tạo Tự phát triển (13 Bài)",
       "cover": "courses/wedo2-0-self-developed-course-13-lessons/3b-dinosaur/cover.webp",
       "lessonCount": 3,
       "lessons": [
