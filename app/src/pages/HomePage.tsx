@@ -70,7 +70,7 @@ export function HomePage({
 }: HomePageProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<HomeFilter>('all');
-  const [groupMode, setGroupMode] = useState<GroupMode>('topics');
+  const [groupMode, setGroupMode] = useState<GroupMode>('courses');
   const [showBulkPanel, setShowBulkPanel] = useState(false);
   const [searchVisibleCount, setSearchVisibleCount] = useState(SEARCH_PAGE_SIZE);
   const searchSentinelRef = useRef<HTMLDivElement | null>(null);
@@ -522,25 +522,12 @@ export function HomePage({
                 </p>
               </div>
 
-              {/* View Mode Switcher: Topics vs Original Courses */}
+              {/* View Mode Switcher: Original Courses (default) vs Topics */}
               <div
                 className="inline-flex bg-white p-1 rounded-2xl border-2 border-slate-200 shadow-sm"
                 role="group"
                 aria-label="Cách sắp xếp bài học"
               >
-                <button
-                  type="button"
-                  aria-pressed={groupMode === 'topics'}
-                  onClick={() => setGroupMode('topics')}
-                  className={`min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
-                    groupMode === 'topics'
-                      ? 'bg-[#006cb7] text-white shadow'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <LayoutGrid className="w-4 h-4" aria-hidden="true" />
-                  Theo Chủ đề ({topicCourses.length})
-                </button>
                 <button
                   type="button"
                   aria-pressed={groupMode === 'courses'}
@@ -553,6 +540,19 @@ export function HomePage({
                 >
                   <FolderKanban className="w-4 h-4" aria-hidden="true" />
                   Theo Khóa gốc ({catalog.courses.length})
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={groupMode === 'topics'}
+                  onClick={() => setGroupMode('topics')}
+                  className={`min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
+                    groupMode === 'topics'
+                      ? 'bg-[#006cb7] text-white shadow'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+                  Theo Chủ đề ({topicCourses.length})
                 </button>
               </div>
             </div>
