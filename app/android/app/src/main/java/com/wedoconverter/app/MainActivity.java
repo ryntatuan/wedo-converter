@@ -1,9 +1,11 @@
 package com.wedoconverter.app;
 
+import android.content.ComponentCallbacks2;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -56,6 +58,18 @@ public class MainActivity extends BridgeActivity {
                     .build();
             });
             ViewCompat.requestApplyInsets(contentView);
+        }
+    }
+
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            WebView webView = getBridge() != null ? getBridge().getWebView() : null;
+            if (webView != null) {
+                // Free in-memory WebView cache only; IndexedDB offline lessons stay intact
+                webView.clearCache(false);
+            }
         }
     }
 }

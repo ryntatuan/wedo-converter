@@ -15,8 +15,12 @@ export interface OfflineLessonRecord {
   downloadedAt: number;
 }
 
+const MAX_CACHED_COVERS = 48;
+
 const memoryLessons = new Map<string, OfflineLessonRecord>();
 const memoryAssetUrls = new Map<string, string>();
+const coverKeysLru = new Set<string>();
+const pendingAssetLoads = new Map<string, Promise<string | null>>();
 const listeners = new Set<() => void>();
 
 let dbPromise: Promise<IDBDatabase> | null = null;
@@ -82,11 +86,36 @@ function idbReq<T>(req: IDBRequest<T>): Promise<T> {
   });
 }
 
+function evictCoversTo(maxKeep: number): void {
+  while (coverKeysLru.size > maxKeep) {
+    const oldest = coverKeysLru.values().next().value;
+    if (!oldest) break;
+    coverKeysLru.delete(oldest);
+    const url = memoryAssetUrls.get(oldest);
+    if (url) {
+      URL.revokeObjectURL(url);
+      memoryAssetUrls.delete(oldest);
+    }
+  }
+}
+
 function cacheObjectUrl(fullAssetKey: string, blob: Blob): string {
   const existing = memoryAssetUrls.get(fullAssetKey);
-  if (existing) return existing;
+  if (existing) {
+    memoryAssetUrls.delete(fullAssetKey);
+    memoryAssetUrls.set(fullAssetKey, existing);
+    if (fullAssetKey.endsWith('/cover.webp')) {
+      coverKeysLru.delete(fullAssetKey);
+      coverKeysLru.add(fullAssetKey);
+    }
+    return existing;
+  }
   const url = URL.createObjectURL(blob);
   memoryAssetUrls.set(fullAssetKey, url);
+  if (fullAssetKey.endsWith('/cover.webp')) {
+    coverKeysLru.add(fullAssetKey);
+    evictCoversTo(MAX_CACHED_COVERS);
+  }
   return url;
 }
 
@@ -104,24 +133,7 @@ export async function initOfflineStore(): Promise<void> {
       for (const rec of lessonRows) {
         memoryLessons.set(rec.key, rec);
       }
-
-      if (lessonRows.length > 0) {
-        const assetTx = db.transaction(STORE_ASSETS, 'readonly');
-        const assetStore = assetTx.objectStore(STORE_ASSETS);
-        const coverRequests = lessonRows.map((rec) => {
-          const coverKey = assetKey(rec.courseId, rec.lessonId, 'cover.webp');
-          return idbReq<Blob | undefined>(assetStore.get(coverKey)).then((blob) => ({
-            coverKey,
-            blob,
-          }));
-        });
-        const covers = await Promise.all(coverRequests);
-        for (const { coverKey, blob } of covers) {
-          if (blob instanceof Blob) {
-            cacheObjectUrl(coverKey, blob);
-          }
-        }
-      }
+      // Covers and slide assets are now loaded lazily on demand to keep startup fast
       notifyListeners();
     } catch {
       // Allow retry if IndexedDB failed transiently
@@ -152,7 +164,101 @@ export function getDownloadedTotalBytes(): number {
 }
 
 export function getOfflineAssetUrl(courseId: string, lessonId: string, relPath: string): string | null {
-  return memoryAssetUrls.get(assetKey(courseId, lessonId, relPath)) ?? null;
+  const fullKey = assetKey(courseId, lessonId, relPath);
+  const url = memoryAssetUrls.get(fullKey);
+  if (!url) return null;
+  // Refresh LRU recency
+  memoryAssetUrls.delete(fullKey);
+  memoryAssetUrls.set(fullKey, url);
+  if (fullKey.endsWith('/cover.webp')) {
+    coverKeysLru.delete(fullKey);
+    coverKeysLru.add(fullKey);
+  }
+  return url;
+}
+
+export async function loadOfflineAssetUrl(
+  courseId: string,
+  lessonId: string,
+  relPath: string,
+): Promise<string | null> {
+  const fullKey = assetKey(courseId, lessonId, relPath);
+  const cached = memoryAssetUrls.get(fullKey);
+  if (cached) return cached;
+
+  const inflight = pendingAssetLoads.get(fullKey);
+  if (inflight) return inflight;
+
+  const promise = (async () => {
+    await initOfflineStore();
+    if (!memoryLessons.has(offlineKey(courseId, lessonId))) return null;
+    const db = await openDb();
+    const tx = db.transaction(STORE_ASSETS, 'readonly');
+    const blob = await idbReq<Blob | undefined>(tx.objectStore(STORE_ASSETS).get(fullKey));
+    if (blob instanceof Blob) {
+      return cacheObjectUrl(fullKey, blob);
+    }
+    return null;
+  })().finally(() => {
+    pendingAssetLoads.delete(fullKey);
+  });
+
+  pendingAssetLoads.set(fullKey, promise);
+  return promise;
+}
+
+export async function ensureOfflineAssets(
+  courseId: string,
+  lessonId: string,
+  relPaths: string[],
+): Promise<void> {
+  await initOfflineStore();
+  if (!memoryLessons.has(offlineKey(courseId, lessonId))) return;
+
+  const missingKeys = Array.from(new Set(relPaths))
+    .map((rel) => assetKey(courseId, lessonId, rel))
+    .filter((k) => !memoryAssetUrls.has(k) && !pendingAssetLoads.has(k));
+
+  if (missingKeys.length === 0) {
+    const waiting = relPaths
+      .map((rel) => pendingAssetLoads.get(assetKey(courseId, lessonId, rel)))
+      .filter((p): p is Promise<string | null> => Boolean(p));
+    if (waiting.length > 0) await Promise.all(waiting);
+    return;
+  }
+
+  let resolveBatch!: () => void;
+  const batchPromise = new Promise<void>((res) => {
+    resolveBatch = res;
+  });
+
+  for (const k of missingKeys) {
+    pendingAssetLoads.set(
+      k,
+      batchPromise.then(() => memoryAssetUrls.get(k) ?? null),
+    );
+  }
+
+  try {
+    const db = await openDb();
+    const assetsTx = db.transaction(STORE_ASSETS, 'readonly');
+    const assetsStore = assetsTx.objectStore(STORE_ASSETS);
+    const results = await Promise.all(
+      missingKeys.map((k) =>
+        idbReq<Blob | undefined>(assetsStore.get(k)).then((b) => ({ k, b })),
+      ),
+    );
+    for (const { k, b } of results) {
+      if (b instanceof Blob) {
+        cacheObjectUrl(k, b);
+      }
+    }
+  } finally {
+    resolveBatch();
+    for (const k of missingKeys) {
+      pendingAssetLoads.delete(k);
+    }
+  }
 }
 
 export async function loadOfflineLessonManifest(
@@ -170,34 +276,8 @@ export async function loadOfflineLessonManifest(
   );
   if (!(mBlob instanceof Blob)) return null;
 
-  const manifest = JSON.parse(await mBlob.text()) as LessonManifest;
-  const rels = new Set<string>(['cover.webp']);
-  for (const s of manifest.slides) {
-    rels.add(s.image);
-    rels.add(s.thumb);
-  }
-
-  const missingKeys = Array.from(rels)
-    .map((rel) => assetKey(courseId, lessonId, rel))
-    .filter((k) => !memoryAssetUrls.has(k));
-
-  if (missingKeys.length > 0) {
-    // Open a fresh transaction AFTER awaiting mBlob.text() so IDB does not auto-commit mid-read
-    const assetsTx = db.transaction(STORE_ASSETS, 'readonly');
-    const assetsStore = assetsTx.objectStore(STORE_ASSETS);
-    const results = await Promise.all(
-      missingKeys.map((k) =>
-        idbReq<Blob | undefined>(assetsStore.get(k)).then((b) => ({ k, b })),
-      ),
-    );
-    for (const { k, b } of results) {
-      if (b instanceof Blob) {
-        cacheObjectUrl(k, b);
-      }
-    }
-  }
-
-  return manifest;
+  // Return manifest immediately; slides and thumbnails are loaded lazily per visible window
+  return JSON.parse(await mBlob.text()) as LessonManifest;
 }
 
 async function fetchWithRetry(
@@ -350,6 +430,7 @@ export async function removeOfflineLesson(courseId: string, lessonId: string): P
     if (k.startsWith(prefix)) {
       URL.revokeObjectURL(url);
       memoryAssetUrls.delete(k);
+      coverKeysLru.delete(k);
     }
   }
   memoryLessons.delete(lKey);
@@ -376,6 +457,27 @@ export function releaseLessonAssetUrls(courseId: string, lessonId: string): void
       memoryAssetUrls.delete(k);
     }
   }
+}
+
+export function pruneLessonAssetUrls(
+  courseId: string,
+  lessonId: string,
+  keepRelPaths: Set<string>,
+): void {
+  const prefix = `${courseId}/${lessonId}/`;
+  const coverKey = assetKey(courseId, lessonId, 'cover.webp');
+  for (const [k, url] of Array.from(memoryAssetUrls.entries())) {
+    if (!k.startsWith(prefix) || k === coverKey) continue;
+    const rel = k.slice(prefix.length);
+    if (!keepRelPaths.has(rel)) {
+      URL.revokeObjectURL(url);
+      memoryAssetUrls.delete(k);
+    }
+  }
+}
+
+export function trimCoverAssetCache(maxKeep = 12): void {
+  evictCoversTo(maxKeep);
 }
 
 export async function checkStorageQuota(
@@ -413,6 +515,7 @@ export async function clearAllOfflineLessons(): Promise<void> {
     URL.revokeObjectURL(url);
   }
   memoryAssetUrls.clear();
+  coverKeysLru.clear();
   memoryLessons.clear();
   notifyListeners();
 }

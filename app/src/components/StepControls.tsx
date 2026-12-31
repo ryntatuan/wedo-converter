@@ -2,18 +2,24 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Blocks,
-  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Code2,
   Download,
   Grid2x2,
+  Maximize2,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
 import type { SlideItem } from '../types/content';
 import { resolveLessonAssetUrl } from '../services/contentService';
+import {
+  getOfflineAssetUrl,
+  isLessonDownloaded,
+  loadOfflineAssetUrl,
+} from '../services/offlineStore';
 
 interface TopBarProps {
   title: string;
@@ -22,6 +28,9 @@ interface TopBarProps {
   offlineState?: 'bundled' | 'downloaded' | 'downloading' | 'remote' | 'unconfigured';
   downloadPct?: number;
   downloadError?: string;
+  hasProgramSlide?: boolean;
+  onGoToProgram?: () => void;
+  onToggleFocusMode?: () => void;
   onSaveOffline?: () => void;
   onBack: () => void;
   onToggleMuted: () => void;
@@ -51,6 +60,9 @@ export function PlayerTopBar({
   offlineState,
   downloadPct,
   downloadError,
+  hasProgramSlide,
+  onGoToProgram,
+  onToggleFocusMode,
   onSaveOffline,
   onBack,
   onToggleMuted,
@@ -83,6 +95,17 @@ export function PlayerTopBar({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
+        {hasProgramSlide && onGoToProgram && (
+          <button
+            type="button"
+            onClick={onGoToProgram}
+            aria-label="Mở sơ đồ lập trình"
+            className="brick-btn min-h-[46px] px-3.5 rounded-2xl bg-violet-100 hover:bg-violet-200 border-2 border-violet-300 border-b-4 border-b-violet-400 text-violet-900 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          >
+            <Code2 className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+            <span className="hidden md:inline">Lập trình</span>
+          </button>
+        )}
         {offlineState === 'remote' && onSaveOffline && (
           <button
             type="button"
@@ -107,7 +130,7 @@ export function PlayerTopBar({
         {offlineState === 'downloaded' && (
           <span
             title="Bài học đã được lưu offline trên máy"
-            className="min-h-[46px] px-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-extrabold text-xs hidden sm:inline-flex items-center gap-1"
+            className="min-h-[46px] px-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-extrabold text-xs hidden lg:inline-flex items-center gap-1"
           >
             <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
             Đã lưu offline
@@ -121,6 +144,17 @@ export function PlayerTopBar({
           <Grid2x2 className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
           <span className="hidden sm:inline">Chọn bước</span>
         </button>
+        {onToggleFocusMode && (
+          <button
+            type="button"
+            onClick={onToggleFocusMode}
+            title="Xem toàn màn hình"
+            aria-label="Xem toàn màn hình"
+            className="brick-btn w-12 h-12 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 border-b-4 border-b-slate-300 text-slate-700 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          >
+            <Maximize2 className="w-5 h-5 text-[#006cb7]" aria-hidden="true" />
+          </button>
+        )}
         <button
           type="button"
           onClick={onToggleMuted}
@@ -141,12 +175,12 @@ export function PlayerTopBar({
 
 interface NavArrowsProps {
   canPrev: boolean;
-  isLast: boolean;
+  canNext: boolean;
   onPrev: () => void;
   onNext: () => void;
 }
 
-export function PlayerNavArrows({ canPrev, isLast, onPrev, onNext }: NavArrowsProps) {
+export function PlayerNavArrows({ canPrev, canNext, onPrev, onNext }: NavArrowsProps) {
   return (
     <>
       <button
@@ -154,26 +188,19 @@ export function PlayerNavArrows({ canPrev, isLast, onPrev, onNext }: NavArrowsPr
         onClick={onPrev}
         disabled={!canPrev}
         aria-label="Bước trước"
-        className="brick-btn absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-[74px] sm:h-[74px] rounded-full bg-white/95 hover:bg-[#e0f0fb] text-[#006cb7] border-2 border-[#006cb7]/35 border-b-4 border-b-[#006cb7]/50 shadow-xl flex items-center justify-center disabled:opacity-25 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+        className="brick-btn absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-13 h-13 sm:w-[68px] sm:h-[68px] rounded-full bg-white/95 hover:bg-[#e0f0fb] text-[#006cb7] border-2 border-[#006cb7]/35 border-b-4 border-b-[#006cb7]/50 shadow-xl flex items-center justify-center disabled:opacity-25 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
       >
-        <ChevronLeft className="w-9 h-9 sm:w-10 sm:h-10 stroke-[2.8]" aria-hidden="true" />
+        <ChevronLeft className="w-8 h-8 sm:w-9 sm:h-9 stroke-[2.8]" aria-hidden="true" />
       </button>
 
       <button
         type="button"
         onClick={onNext}
-        aria-label={isLast ? 'Hoàn thành bài học' : 'Bước tiếp theo'}
-        className={`brick-btn absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 sm:w-[74px] sm:h-[74px] rounded-full border-2 border-b-4 shadow-xl flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
-          isLast
-            ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 border-b-emerald-800'
-            : 'bg-[#006cb7] hover:bg-[#00589b] text-white border-[#00589b] border-b-[#003c6b]'
-        }`}
+        disabled={!canNext}
+        aria-label={canNext ? 'Bước tiếp theo' : 'Đã đến bước cuối cùng'}
+        className="brick-btn absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-13 h-13 sm:w-[68px] sm:h-[68px] rounded-full bg-[#006cb7] hover:bg-[#00589b] text-white border-2 border-[#00589b] border-b-4 border-b-[#003c6b] shadow-xl flex items-center justify-center disabled:opacity-25 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
       >
-        {isLast ? (
-          <Check className="w-8 h-8 sm:w-10 sm:h-10 stroke-[3]" aria-hidden="true" />
-        ) : (
-          <ChevronRight className="w-9 h-9 sm:w-10 sm:h-10 stroke-[2.8]" aria-hidden="true" />
-        )}
+        <ChevronRight className="w-8 h-8 sm:w-9 sm:h-9 stroke-[2.8]" aria-hidden="true" />
       </button>
     </>
   );
@@ -183,10 +210,25 @@ interface BottomBarProps {
   currentIndex: number;
   total: number;
   onOpenDrawer: () => void;
+  onSeek: (index: number) => void;
 }
 
-export function PlayerBottomBar({ currentIndex, total, onOpenDrawer }: BottomBarProps) {
-  const pct = total > 1 ? Math.round(((currentIndex + 1) / total) * 100) : 100;
+export function PlayerBottomBar({ currentIndex, total, onOpenDrawer, onSeek }: BottomBarProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [scrubIndex, setScrubIndex] = useState<number | null>(null);
+
+  const indexFromClientX = (clientX: number): number => {
+    const el = trackRef.current;
+    if (!el || total <= 1) return 0;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+    return Math.round(ratio * (total - 1));
+  };
+
+  const displayIndex = scrubIndex ?? currentIndex;
+  const pct = total > 1 ? Math.round((displayIndex / (total - 1)) * 100) : 100;
+  const fillPct = total > 1 ? Math.round(((displayIndex + 1) / total) * 100) : 100;
+
   return (
     <footer className="min-h-[60px] sm:min-h-[66px] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 pb-[env(safe-area-inset-bottom)] bg-[#f8fbff] border-t-2 border-slate-200 flex items-center gap-3 sm:gap-4 shrink-0 z-30">
       <button
@@ -195,24 +237,74 @@ export function PlayerBottomBar({ currentIndex, total, onOpenDrawer }: BottomBar
         aria-label={`Đang ở trang ${currentIndex + 1} trên ${total}. Bấm để chọn nhanh bước`}
         className="brick-btn min-h-[44px] px-4 rounded-2xl bg-amber-300 hover:bg-amber-400 border-b-4 border-amber-500 text-amber-950 font-extrabold text-sm sm:text-base tabular-nums shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#006cb7]"
       >
-        {currentIndex + 1} / {total}
+        {displayIndex + 1} / {total}
       </button>
 
+      {/* Scrubbable progress bar */}
       <div
-        className="flex-1 h-4 sm:h-5 rounded-full bg-white border-2 border-slate-200 p-0.5 overflow-hidden shadow-inner"
-        role="progressbar"
-        aria-valuenow={currentIndex + 1}
+        ref={trackRef}
+        role="slider"
+        tabIndex={0}
+        aria-label="Kéo để chuyển nhanh bước lắp ráp"
         aria-valuemin={1}
         aria-valuemax={total}
+        aria-valuenow={displayIndex + 1}
+        onPointerDown={(e) => {
+          if (total <= 1) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setScrubIndex(indexFromClientX(e.clientX));
+        }}
+        onPointerMove={(e) => {
+          if (scrubIndex === null) return;
+          setScrubIndex(indexFromClientX(e.clientX));
+        }}
+        onPointerUp={(e) => {
+          if (scrubIndex === null) return;
+          const target = indexFromClientX(e.clientX);
+          setScrubIndex(null);
+          if (target !== currentIndex) onSeek(target);
+        }}
+        onPointerCancel={() => setScrubIndex(null)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            onSeek(Math.min(total - 1, currentIndex + 1));
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            onSeek(Math.max(0, currentIndex - 1));
+          }
+        }}
+        className="relative flex-1 h-10 flex items-center touch-none cursor-pointer select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 rounded-xl"
       >
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-[#006cb7] via-[#0ea5e9] to-emerald-500 transition-all duration-200"
-          style={{ width: `${pct}%` }}
-        />
+        {scrubIndex !== null && (
+          <div
+            className="absolute -top-9 -translate-x-1/2 px-2.5 py-1 rounded-xl bg-slate-900 text-white text-xs font-extrabold shadow-lg whitespace-nowrap pointer-events-none tabular-nums"
+            style={{ left: `${Math.max(6, Math.min(94, pct))}%` }}
+          >
+            Bước {scrubIndex + 1} / {total}
+          </div>
+        )}
+
+        <div className="w-full h-4 sm:h-5 rounded-full bg-white border-2 border-slate-200 p-0.5 overflow-hidden shadow-inner">
+          <div
+            className={`h-full rounded-full bg-gradient-to-r from-[#006cb7] via-[#0ea5e9] to-emerald-500 ${
+              scrubIndex === null ? 'transition-all duration-200' : ''
+            }`}
+            style={{ width: `${fillPct}%` }}
+          />
+        </div>
+
+        {total > 1 && (
+          <span
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white border-[3px] border-[#006cb7] shadow-md pointer-events-none"
+            style={{ left: `${pct}%` }}
+            aria-hidden="true"
+          />
+        )}
       </div>
 
       <span className="min-w-[46px] text-center px-2.5 py-1 rounded-xl bg-[#e0f0fb] text-xs sm:text-sm font-extrabold text-[#00528c] tabular-nums shrink-0">
-        {pct}%
+        {fillPct}%
       </span>
     </footer>
   );
@@ -228,12 +320,75 @@ interface ThumbnailDrawerProps {
   onClose: () => void;
 }
 
-function DrawerThumbImg({ src, alt }: { src: string; alt: string }) {
+function DrawerThumbImg({
+  courseId,
+  lessonId,
+  relPath,
+  alt,
+}: {
+  courseId: string;
+  lessonId: string;
+  relPath: string;
+  alt: string;
+}) {
+  const initialOffline = getOfflineAssetUrl(courseId, lessonId, relPath);
+  const downloaded = isLessonDownloaded(courseId, lessonId);
+  const [offlineUrl, setOfflineUrl] = useState<string | null>(initialOffline);
   const [failed, setFailed] = useState(false);
+  const holderRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setFailed(false);
-  }, [src]);
+    if (!downloaded) {
+      setOfflineUrl(null);
+      return;
+    }
+    const existing = getOfflineAssetUrl(courseId, lessonId, relPath);
+    if (existing) {
+      setOfflineUrl(existing);
+      return;
+    }
+    let active = true;
+    const loadNow = () => {
+      void loadOfflineAssetUrl(courseId, lessonId, relPath).then((u) => {
+        if (active && u) setOfflineUrl(u);
+      });
+    };
+    const el = holderRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      loadNow();
+      return () => {
+        active = false;
+      };
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          loadNow();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(el);
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [courseId, lessonId, relPath, downloaded]);
+
+  const src = offlineUrl ?? (downloaded ? '' : resolveLessonAssetUrl(courseId, lessonId, relPath));
+
+  if (downloaded && !offlineUrl) {
+    return (
+      <div
+        ref={holderRef}
+        className="w-full h-20 rounded-xl bg-slate-50 flex items-center justify-center text-slate-200"
+      >
+        <Blocks className="w-6 h-6" aria-hidden="true" />
+      </div>
+    );
+  }
 
   if (failed || !src) {
     return (
@@ -248,6 +403,7 @@ function DrawerThumbImg({ src, alt }: { src: string; alt: string }) {
       src={src}
       alt={alt}
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className="w-full h-20 object-contain rounded-xl bg-slate-50"
     />
@@ -275,7 +431,7 @@ export function ThumbnailDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col justify-end bg-slate-900/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-40 flex flex-col justify-end bg-slate-900/50"
       onClick={onClose}
     >
       <div
@@ -331,7 +487,9 @@ export function ThumbnailDrawer({
                 }`}
               >
                 <DrawerThumbImg
-                  src={resolveLessonAssetUrl(courseId, lessonId, s.thumb)}
+                  courseId={courseId}
+                  lessonId={lessonId}
+                  relPath={s.thumb}
                   alt={label}
                 />
                 <div

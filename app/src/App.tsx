@@ -4,6 +4,7 @@ import { fetchCatalog } from './services/contentService';
 import { buildTopicCourses } from './services/topicCatalog';
 import { loadAllProgress } from './services/progressStore';
 import { enableKeepScreenAwake, registerAndroidBackHandler } from './services/nativeBridge';
+import { trimCoverAssetCache } from './services/offlineStore';
 import { HomePage } from './pages/HomePage';
 import { CoursePage } from './pages/CoursePage';
 import { PlayerPage } from './pages/PlayerPage';
@@ -53,6 +54,17 @@ export function App() {
 
   useEffect(() => {
     return enableKeepScreenAwake();
+  }, []);
+
+  // Trim cached cover ObjectURLs when the app moves to background to avoid OOM kills
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        trimCoverAssetCache(12);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, []);
 
   useEffect(() => {
@@ -153,6 +165,7 @@ export function App() {
   return (
     <HomePage
       catalog={catalog}
+      topicCourses={topicCourses}
       progress={progress}
       onSelectCourse={openCourse}
       onSelectLesson={(course, lesson) => openLesson(course, lesson, 'home')}

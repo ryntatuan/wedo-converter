@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Minimize2 } from 'lucide-react';
 import type { CourseSummary, LessonManifest, LessonSummary } from '../types/content';
 import {
   fetchLessonManifest,
@@ -10,7 +11,6 @@ import { useOfflineLessons } from '../hooks/useOfflineLessons';
 import { getLessonProgress, saveLessonProgress } from '../services/progressStore';
 import {
   isMuted,
-  playCelebration,
   playStepClick,
   setMuted,
   triggerHaptic,
@@ -27,7 +27,6 @@ import {
   PlayerTopBar,
   ThumbnailDrawer,
 } from '../components/StepControls';
-import { CelebrationModal } from '../components/CelebrationModal';
 
 interface PlayerPageProps {
   course: CourseSummary;
@@ -57,8 +56,9 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
   const [manifest, setManifest] = useState<LessonManifest | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [slideDir, setSlideDir] = useState<'next' | 'prev' | 'jump'>('jump');
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [showCelebration, setShowCelebration] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [muted, setMutedState] = useState(() => isMuted());
   const [zoomScale, setZoomScale] = useState(1);
   const [resetSignal, setResetSignal] = useState(0);
@@ -67,15 +67,24 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
     let active = true;
     setError(null);
     setManifest(null);
-    setShowCelebration(false);
     setDrawerOpen(false);
+    setFocusMode(false);
+    setSlideDir('jump');
 
     fetchLessonManifest(lesson.manifest)
       .then((data) => {
         if (!active) return;
         setManifest(data);
         const saved = getLessonProgress(realCourseId, lesson.id);
-        if (saved && saved.currentIndex >= 0 && saved.currentIndex < data.slides.length) {
+        // When reopening a completed lesson that stopped at the last page, restart from page 1
+        const shouldRestart =
+          Boolean(saved?.completed) && (saved?.currentIndex ?? 0) >= data.slides.length - 1;
+        if (
+          saved &&
+          !shouldRestart &&
+          saved.currentIndex >= 0 &&
+          saved.currentIndex < data.slides.length
+        ) {
           setCurrentIndex(saved.currentIndex);
         } else {
           setCurrentIndex(0);
@@ -105,33 +114,33 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
     (idx: number, playSound = true) => {
       if (total === 0) return;
       const clamped = Math.max(0, Math.min(total - 1, idx));
-      if (clamped !== currentIndex && playSound) {
-        playStepClick(clamped > currentIndex);
-        triggerHaptic(10);
+      if (clamped !== currentIndex) {
+        setSlideDir(clamped > currentIndex ? 'next' : 'prev');
+        if (playSound) {
+          playStepClick(clamped > currentIndex);
+          triggerHaptic(10);
+        }
       }
       setCurrentIndex(clamped);
-      saveLessonProgress(realCourseId, lesson.id, { currentIndex: clamped });
+      if (clamped >= total - 1) {
+        // Quietly mark completed when reaching the last slide (no modal/confetti)
+        saveLessonProgress(realCourseId, lesson.id, {
+          currentIndex: clamped,
+          completed: true,
+          stars: 1,
+        });
+      } else {
+        saveLessonProgress(realCourseId, lesson.id, { currentIndex: clamped });
+      }
       onProgressUpdated();
     },
     [realCourseId, lesson.id, currentIndex, total, onProgressUpdated],
   );
 
   const handleNext = useCallback(() => {
-    if (total === 0) return;
-    if (currentIndex >= total - 1) {
-      saveLessonProgress(realCourseId, lesson.id, {
-        currentIndex: total - 1,
-        completed: true,
-        stars: 1,
-      });
-      onProgressUpdated();
-      playCelebration();
-      triggerHaptic(35);
-      setShowCelebration(true);
-      return;
-    }
+    if (total === 0 || currentIndex >= total - 1) return;
     goToIndex(currentIndex + 1, true);
-  }, [total, currentIndex, realCourseId, lesson.id, goToIndex, onProgressUpdated]);
+  }, [total, currentIndex, goToIndex]);
 
   const handlePrev = useCallback(() => {
     if (currentIndex <= 0) return;
@@ -147,12 +156,12 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
 
   useEffect(() => {
     return registerAndroidBackHandler(() => {
-      if (showCelebration) {
-        setShowCelebration(false);
-        return true;
-      }
       if (drawerOpen) {
         setDrawerOpen(false);
+        return true;
+      }
+      if (focusMode) {
+        setFocusMode(false);
         return true;
       }
       if (zoomScale > 1.02) {
@@ -162,15 +171,11 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
       onBack();
       return true;
     });
-  }, [showCelebration, drawerOpen, zoomScale, onBack]);
+  }, [drawerOpen, focusMode, zoomScale, onBack]);
 
   // Keyboard shortcuts for desktop/tablet keyboards
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (showCelebration) {
-        if (e.key === 'Escape') setShowCelebration(false);
-        return;
-      }
       if (drawerOpen) {
         if (e.key === 'Escape') setDrawerOpen(false);
         return;
@@ -187,14 +192,14 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         e.preventDefault();
         handlePrev();
       } else if (e.key === 'Escape') {
-        if (drawerOpen) setDrawerOpen(false);
+        if (focusMode) setFocusMode(false);
         else if (zoomScale > 1.02) setResetSignal((n) => n + 1);
         else onBack();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleNext, handlePrev, drawerOpen, zoomScale, showCelebration, onBack]);
+  }, [handleNext, handlePrev, drawerOpen, focusMode, zoomScale, onBack]);
 
   const handleToggleMuted = () => {
     const next = !muted;
@@ -244,25 +249,48 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
 
   return (
     <div className="h-full w-full flex flex-col bg-white overflow-hidden">
-      <PlayerTopBar
-        title={manifest.title}
-        slide={currentSlide}
-        muted={muted}
-        offlineState={offlineState}
-        downloadPct={dlPct}
-        downloadError={dlErr}
-        onSaveOffline={() => void downloadLesson(realCourseId, lesson.id)}
-        onBack={onBack}
-        onToggleMuted={handleToggleMuted}
-        onToggleDrawer={() => setDrawerOpen((v) => !v)}
-      />
+      {!focusMode && (
+        <PlayerTopBar
+          title={manifest.title}
+          slide={currentSlide}
+          muted={muted}
+          offlineState={offlineState}
+          downloadPct={dlPct}
+          downloadError={dlErr}
+          hasProgramSlide={firstProgramIndex >= 0}
+          onGoToProgram={() => {
+            if (firstProgramIndex >= 0) goToIndex(firstProgramIndex, true);
+          }}
+          onToggleFocusMode={() => setFocusMode(true)}
+          onSaveOffline={() => void downloadLesson(realCourseId, lesson.id)}
+          onBack={onBack}
+          onToggleMuted={handleToggleMuted}
+          onToggleDrawer={() => setDrawerOpen((v) => !v)}
+        />
+      )}
 
       <main className="relative flex-1 min-h-0 w-full">
+        {focusMode && (
+          <button
+            type="button"
+            onClick={() => setFocusMode(false)}
+            aria-label="Hiện lại thanh điều khiển"
+            className="brick-btn absolute top-3 right-3 sm:top-4 sm:right-4 z-30 min-h-[42px] px-3.5 rounded-2xl bg-white/95 hover:bg-[#e0f0fb] border-2 border-slate-200 border-b-4 border-b-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          >
+            <span className="tabular-nums text-[#00528c]">
+              {currentIndex + 1}/{total}
+            </span>
+            <Minimize2 className="w-4 h-4 text-[#006cb7]" aria-hidden="true" />
+            <span className="hidden sm:inline">Hiện thanh</span>
+          </button>
+        )}
+
         <SlideStage
           courseId={realCourseId}
           lessonId={lesson.id}
           slides={slides}
           currentIndex={currentIndex}
+          direction={slideDir}
           onNext={handleNext}
           onPrev={handlePrev}
           onScaleChange={setZoomScale}
@@ -271,17 +299,20 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
 
         <PlayerNavArrows
           canPrev={currentIndex > 0}
-          isLast={currentIndex >= total - 1}
+          canNext={currentIndex < total - 1}
           onPrev={handlePrev}
           onNext={handleNext}
         />
       </main>
 
-      <PlayerBottomBar
-        currentIndex={currentIndex}
-        total={total}
-        onOpenDrawer={() => setDrawerOpen(true)}
-      />
+      {!focusMode && (
+        <PlayerBottomBar
+          currentIndex={currentIndex}
+          total={total}
+          onOpenDrawer={() => setDrawerOpen(true)}
+          onSeek={(idx) => goToIndex(idx, false)}
+        />
+      )}
 
       <ThumbnailDrawer
         open={drawerOpen}
@@ -291,25 +322,6 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         currentIndex={currentIndex}
         onSelect={(idx) => goToIndex(idx, true)}
         onClose={() => setDrawerOpen(false)}
-      />
-
-      <CelebrationModal
-        open={showCelebration}
-        lessonTitle={manifest.title}
-        hasProgramSlide={firstProgramIndex >= 0}
-        onClose={() => setShowCelebration(false)}
-        onViewProgram={() => {
-          setShowCelebration(false);
-          if (firstProgramIndex >= 0) goToIndex(firstProgramIndex, true);
-        }}
-        onRestart={() => {
-          setShowCelebration(false);
-          goToIndex(0, true);
-        }}
-        onGoHome={() => {
-          setShowCelebration(false);
-          onBack();
-        }}
       />
     </div>
   );

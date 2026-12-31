@@ -2,12 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { Hand, Minus, Plus, RefreshCw, RotateCcw, WifiOff, X } from 'lucide-react';
 import type { SlideItem } from '../types/content';
 import { resolveLessonAssetUrl } from '../services/contentService';
+import {
+  ensureOfflineAssets,
+  isLessonDownloaded,
+  pruneLessonAssetUrls,
+} from '../services/offlineStore';
 
 interface SlideStageProps {
   courseId: string;
   lessonId: string;
   slides: SlideItem[];
   currentIndex: number;
+  direction?: 'next' | 'prev' | 'jump';
   onNext: () => void;
   onPrev: () => void;
   onScaleChange?: (scale: number) => void;
@@ -23,15 +29,18 @@ export function SlideStage({
   lessonId,
   slides,
   currentIndex,
+  direction = 'jump',
   onNext,
   onPrev,
   onScaleChange,
   resetSignal,
 }: SlideStageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const activeImgRef = useRef<HTMLImageElement | null>(null);
   const [scale, setScale] = useState(1);
   const [tx, setTx] = useState(0);
   const [ty, setTy] = useState(0);
+  const [assetTick, setAssetTick] = useState(0);
   const [failedKey, setFailedKey] = useState<string | null>(null);
   const [retryToken, setRetryToken] = useState(0);
   const [showHint, setShowHint] = useState(() => {
@@ -46,7 +55,6 @@ export function SlideStage({
   const dragStartRef = useRef<{ x: number; y: number; tx: number; ty: number; scale: number } | null>(null);
   const pinchStartRef = useRef<{ dist: number; scale: number } | null>(null);
   const lastTapRef = useRef<number>(0);
-  const movedRef = useRef<boolean>(false);
   const transformRef = useRef<{ scale: number; tx: number; ty: number }>({ scale: 1, tx: 0, ty: 0 });
 
   transformRef.current = { scale, tx, ty };
@@ -75,11 +83,23 @@ export function SlideStage({
     };
   };
 
+  const applyDomTransform = (s: number, nextTx: number, nextTy: number, immediate = true) => {
+    const img = activeImgRef.current;
+    if (!img) return;
+    if (immediate) img.style.transition = 'none';
+    img.style.transform = `translate3d(${nextTx}px, ${nextTy}px, 0) scale(${s})`;
+  };
+
+  const commitTransform = (s: number, nextTx: number, nextTy: number) => {
+    transformRef.current = { scale: s, tx: nextTx, ty: nextTy };
+    setScale(s);
+    setTx(nextTx);
+    setTy(nextTy);
+    onScaleChange?.(s);
+  };
+
   const resetZoom = () => {
-    setScale(1);
-    setTx(0);
-    setTy(0);
-    onScaleChange?.(1);
+    commitTransform(1, 0, 0);
   };
 
   useEffect(() => {
@@ -88,22 +108,51 @@ export function SlideStage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, resetSignal]);
 
-  // Preload slide N+2 for instant navigation
+  // Lazily load offline IDB assets ONLY for the active window [i-1, i, i+1, i+2]
+  useEffect(() => {
+    if (!isLessonDownloaded(courseId, lessonId)) return;
+    const rels: string[] = [];
+    for (let i = currentIndex - 1; i <= currentIndex + 2; i += 1) {
+      const s = slides[i];
+      if (s) rels.push(s.image);
+    }
+    if (rels.length === 0) return;
+
+    let active = true;
+    void ensureOfflineAssets(courseId, lessonId, rels).then(() => {
+      if (active) setAssetTick((n) => n + 1);
+    });
+
+    // Keep only a sliding window of ±6 slides/thumbs in RAM for long lessons
+    const keepSet = new Set<string>();
+    for (let i = currentIndex - 6; i <= currentIndex + 6; i += 1) {
+      const s = slides[i];
+      if (!s) continue;
+      keepSet.add(s.image.replace(/^\/+/, ''));
+      keepSet.add(s.thumb.replace(/^\/+/, ''));
+    }
+    pruneLessonAssetUrls(courseId, lessonId, keepSet);
+
+    return () => {
+      active = false;
+    };
+  }, [courseId, lessonId, slides, currentIndex]);
+
+  // Preload slide N+2 for instant navigation (network / bundled)
   useEffect(() => {
     const ahead = slides[currentIndex + 2];
     if (!ahead) return;
+    const url = resolveLessonAssetUrl(courseId, lessonId, ahead.image);
+    if (!url) return;
     const img = new Image();
-    img.src = resolveLessonAssetUrl(courseId, lessonId, ahead.image);
-  }, [courseId, lessonId, slides, currentIndex]);
+    img.src = url;
+  }, [courseId, lessonId, slides, currentIndex, assetTick]);
 
   const applyScale = (nextScale: number) => {
     const s = clampScale(nextScale);
     const cur = transformRef.current;
     const clamped = clampTranslate(cur.tx, cur.ty, s);
-    setScale(s);
-    setTx(clamped.x);
-    setTy(clamped.y);
-    onScaleChange?.(s);
+    commitTransform(s, clamped.x, clamped.y);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -113,20 +162,27 @@ export function SlideStage({
     const cur = transformRef.current;
 
     if (pointersRef.current.size === 1) {
-      movedRef.current = false;
       const now = Date.now();
       if (now - lastTapRef.current < 270) {
         lastTapRef.current = 0;
         dismissHint();
-        if (cur.scale > 1.05) resetZoom();
-        else applyScale(2.2);
+        if (cur.scale > 1.05) {
+          resetZoom();
+        } else {
+          // Zoom directly toward the tapped point so kids can inspect piece counts easily
+          const targetScale = 2.2;
+          const rect = e.currentTarget.getBoundingClientRect();
+          const dx = e.clientX - rect.left - rect.width / 2;
+          const dy = e.clientY - rect.top - rect.height / 2;
+          const clamped = clampTranslate(-dx * (targetScale - 1), -dy * (targetScale - 1), targetScale);
+          commitTransform(targetScale, clamped.x, clamped.y);
+        }
         return;
       }
       lastTapRef.current = now;
       dragStartRef.current = { x: e.clientX, y: e.clientY, tx: cur.tx, ty: cur.ty, scale: cur.scale };
       pinchStartRef.current = null;
     } else if (pointersRef.current.size === 2) {
-      movedRef.current = true;
       lastTapRef.current = 0;
       dismissHint();
       const pts = Array.from(pointersRef.current.values());
@@ -146,10 +202,9 @@ export function SlideStage({
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       const nextScale = clampScale(pinchStartRef.current.scale * (dist / pinchStartRef.current.dist));
       const clamped = clampTranslate(cur.tx, cur.ty, nextScale);
-      setScale(nextScale);
-      setTx(clamped.x);
-      setTy(clamped.y);
-      onScaleChange?.(nextScale);
+      transformRef.current = { scale: nextScale, tx: clamped.x, ty: clamped.y };
+      // Direct DOM mutation keeps pinch 60fps on low-end tablets
+      applyDomTransform(nextScale, clamped.x, clamped.y, true);
       return;
     }
 
@@ -157,13 +212,12 @@ export function SlideStage({
       const dx = e.clientX - dragStartRef.current.x;
       const dy = e.clientY - dragStartRef.current.y;
       if (Math.hypot(dx, dy) > 10) {
-        movedRef.current = true;
         lastTapRef.current = 0;
       }
       if (cur.scale > 1.02) {
         const clamped = clampTranslate(dragStartRef.current.tx + dx, dragStartRef.current.ty + dy, cur.scale);
-        setTx(clamped.x);
-        setTy(clamped.y);
+        transformRef.current = { scale: cur.scale, tx: clamped.x, ty: clamped.y };
+        applyDomTransform(cur.scale, clamped.x, clamped.y, true);
       }
     }
   };
@@ -198,6 +252,13 @@ export function SlideStage({
       };
     } else if (pointersRef.current.size === 0) {
       dragStartRef.current = null;
+      // Commit direct-DOM transform to React state on gesture end
+      if (cur.scale !== scale || cur.tx !== tx || cur.ty !== ty) {
+        if (activeImgRef.current) {
+          activeImgRef.current.style.transition = 'transform 160ms ease-out';
+        }
+        commitTransform(cur.scale, cur.tx, cur.ty);
+      }
     }
   };
 
@@ -212,6 +273,10 @@ export function SlideStage({
   const activeSlide = slides[currentIndex];
   const activeSlideKey = activeSlide ? `${courseId}/${lessonId}/${activeSlide.index}` : '';
   const isCurrentFailed = Boolean(activeSlideKey && failedKey === activeSlideKey);
+  const slideAnimClass =
+    direction === 'next' ? 'slide-enter-next' : direction === 'prev' ? 'slide-enter-prev' : '';
+  // Reserve side gutters at 100% zoom so floating < > buttons never overlap LEGO details
+  const safeSidePad = scale <= 1.02 ? 'px-16 sm:px-24' : 'px-0';
 
   return (
     <div
@@ -221,7 +286,7 @@ export function SlideStage({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       onWheel={handleWheel}
-      className={`relative w-full h-full overflow-hidden bg-white touch-none flex items-center justify-center ${
+      className={`relative w-full h-full overflow-hidden bg-white touch-none flex items-center justify-center ${safeSidePad} ${
         scale > 1.02 ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
       }`}
     >
@@ -257,34 +322,49 @@ export function SlideStage({
           const slide = slides[idx];
           const isCurrent = idx === currentIndex;
           const baseUrl = resolveLessonAssetUrl(courseId, lessonId, slide.image);
+          const isOfflinePending = !baseUrl && isLessonDownloaded(courseId, lessonId);
           const src =
             retryToken > 0 && baseUrl.startsWith('http')
               ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}r=${retryToken}`
               : baseUrl;
           const keyId = `${courseId}/${lessonId}/${slide.index}`;
-          return (
+          if (isOfflinePending) {
+            return isCurrent ? (
+              <div
+                key={`wait-${slide.index}`}
+                className="relative z-10 w-10 h-10 rounded-full border-4 border-[#006cb7]/20 border-t-[#006cb7] animate-spin"
+              />
+            ) : null;
+          }
+          if (!src) return null;
+          return isCurrent ? (
+            <div
+              key={`${slide.index}-${retryToken}`}
+              className={`relative z-10 w-full h-full flex items-center justify-center ${slideAnimClass}`}
+            >
+              <img
+                ref={activeImgRef}
+                src={src}
+                alt={slide.caption || `Trang hướng dẫn ${slide.index}`}
+                draggable={false}
+                decoding="async"
+                onError={() => setFailedKey(keyId)}
+                className="max-w-full max-h-full object-contain select-none will-change-transform opacity-100 pointer-events-auto"
+                style={{
+                  transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`,
+                  transition: 'transform 160ms ease-out',
+                }}
+              />
+            </div>
+          ) : (
             <img
               key={`${slide.index}-${retryToken}`}
               src={src}
-              alt={slide.caption || `Trang hướng dẫn ${slide.index}`}
+              alt=""
+              aria-hidden="true"
               draggable={false}
-              onError={() => {
-                if (isCurrent) setFailedKey(keyId);
-              }}
-              className={`max-w-full max-h-full object-contain select-none will-change-transform ${
-                isCurrent
-                  ? 'relative z-10 opacity-100 pointer-events-auto'
-                  : 'absolute inset-0 m-auto opacity-0 pointer-events-none'
-              }`}
-              style={
-                isCurrent
-                  ? {
-                      transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`,
-                      transition:
-                        dragStartRef.current || pinchStartRef.current ? 'none' : 'transform 160ms ease-out',
-                    }
-                  : undefined
-              }
+              decoding="async"
+              className="absolute inset-0 m-auto max-w-full max-h-full object-contain select-none opacity-0 pointer-events-none"
             />
           );
         })
@@ -310,15 +390,15 @@ export function SlideStage({
         </div>
       )}
 
-      {/* Tactile 3D Zoom Pill */}
+      {/* Tactile 3D Zoom Pill (solid-ish bg without costly backdrop-blur on weak tablets) */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
         onPointerUp={(e) => e.stopPropagation()}
-        className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur border-2 border-slate-200 rounded-2xl p-1 shadow-md"
+        className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-1.5 bg-white/95 border-2 border-slate-200 rounded-2xl p-1 shadow-md"
       >
         <button
           type="button"
-          onClick={() => applyScale(scale - 0.5)}
+          onClick={() => applyScale(transformRef.current.scale - 0.5)}
           disabled={scale <= MIN_SCALE}
           aria-label="Thu nhỏ"
           className="brick-btn w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 hover:bg-[#e0f0fb] hover:text-[#006cb7] disabled:opacity-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"
@@ -342,7 +422,7 @@ export function SlideStage({
         </button>
         <button
           type="button"
-          onClick={() => applyScale(scale + 0.5)}
+          onClick={() => applyScale(transformRef.current.scale + 0.5)}
           disabled={scale >= MAX_SCALE}
           aria-label="Phóng to"
           className="brick-btn w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 hover:bg-[#e0f0fb] hover:text-[#006cb7] disabled:opacity-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"

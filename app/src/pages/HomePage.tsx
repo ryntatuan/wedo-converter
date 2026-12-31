@@ -20,9 +20,9 @@ import {
   progressKey,
 } from '../services/progressStore';
 import { isR2Configured, resolveContentUrl } from '../services/contentService';
+import { isNativeApp } from '../services/nativeBridge';
 import { offlineKey } from '../services/offlineStore';
 import { useOfflineLessons } from '../hooks/useOfflineLessons';
-import { buildTopicCourses } from '../services/topicCatalog';
 import { CourseCard } from '../components/CourseCard';
 import { LessonCard } from '../components/LessonCard';
 import { SafeCoverImg } from '../components/SafeCoverImg';
@@ -30,6 +30,7 @@ import { ApkDownloadSection } from '../components/ApkDownloadSection';
 
 interface HomePageProps {
   catalog: Catalog;
+  topicCourses: CourseSummary[];
   progress: ProgressMap;
   onSelectCourse: (course: CourseSummary) => void;
   onSelectLesson: (course: CourseSummary, lesson: LessonSummary) => void;
@@ -58,11 +59,21 @@ function normalizeVietnamese(input: string): string {
     .replace(/đ/g, 'd');
 }
 
-export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: HomePageProps) {
+const SEARCH_PAGE_SIZE = isNativeApp() ? 16 : 24;
+
+export function HomePage({
+  catalog,
+  topicCourses,
+  progress,
+  onSelectCourse,
+  onSelectLesson,
+}: HomePageProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<HomeFilter>('all');
   const [groupMode, setGroupMode] = useState<GroupMode>('topics');
   const [showBulkPanel, setShowBulkPanel] = useState(false);
+  const [searchVisibleCount, setSearchVisibleCount] = useState(SEARCH_PAGE_SIZE);
+  const searchSentinelRef = useRef<HTMLDivElement | null>(null);
   const r2Ready = isR2Configured();
 
   const {
@@ -78,7 +89,6 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
 
   const totalStars = useMemo(() => countTotalStars(progress), [progress]);
   const completedTotal = useMemo(() => countCompletedLessons(progress), [progress]);
-  const topicCourses = useMemo(() => buildTopicCourses(catalog), [catalog]);
 
   const { allLessons, pendingRemoteLessons, pendingSizeMB, downloadedRemoteCount } = useMemo(() => {
     const all: LessonSummary[] = [];
@@ -152,6 +162,26 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
     }
     return hits;
   }, [catalog, normalizedQuery]);
+
+  useEffect(() => {
+    setSearchVisibleCount(SEARCH_PAGE_SIZE);
+  }, [normalizedQuery]);
+
+  useEffect(() => {
+    if (!normalizedQuery || searchVisibleCount >= searchResults.length) return;
+    const el = searchSentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setSearchVisibleCount((n) => Math.min(searchResults.length, n + SEARCH_PAGE_SIZE));
+        }
+      },
+      { rootMargin: '400px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [normalizedQuery, searchVisibleCount, searchResults.length]);
 
   const getGroupCompleted = (group: CourseSummary) =>
     group.lessons.filter((l) => progress[progressKey(l.courseId ?? group.id, l.id)]?.completed)
@@ -407,6 +437,9 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
               <SafeCoverImg
                 src={resolveContentUrl(resumeItem.lesson.cover)}
                 alt={resumeItem.lesson.title}
+                offlineCourseId={resumeItem.lesson.courseId ?? resumeItem.course.id}
+                offlineLessonId={resumeItem.lesson.id}
+                offlineAssetRel="cover.webp"
                 className="w-20 h-14 sm:w-24 sm:h-16 object-contain rounded-2xl bg-white p-1.5 border-2 border-white/60 shrink-0"
               />
               <div className="min-w-0">
@@ -443,25 +476,34 @@ export function HomePage({ catalog, progress, onSelectCourse, onSelectLesson }: 
                 Chưa tìm thấy mô hình phù hợp. Con thử gõ từ khóa khác (như “khủng long”, “xe”, “robot”) nhé!
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                {searchResults.map(({ course, lesson }) => {
-                  const realCourseId = lesson.courseId ?? course.id;
-                  const oKey = offlineKey(realCourseId, lesson.id);
-                  return (
-                    <LessonCard
-                      key={oKey}
-                      lesson={lesson}
-                      courseId={course.id}
-                      progress={progress[progressKey(realCourseId, lesson.id)] ?? null}
-                      isDownloaded={Boolean(downloadedMap[oKey])}
-                      downloadProgress={progressMap[oKey]}
-                      downloadError={errorMap[oKey]}
-                      onOpen={(l) => onSelectLesson(course, l)}
-                      onDownloadOffline={downloadLesson}
-                    />
-                  );
-                })}
-              </div>
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  {searchResults.slice(0, searchVisibleCount).map(({ course, lesson }) => {
+                    const realCourseId = lesson.courseId ?? course.id;
+                    const oKey = offlineKey(realCourseId, lesson.id);
+                    return (
+                      <LessonCard
+                        key={oKey}
+                        lesson={lesson}
+                        courseId={course.id}
+                        progress={progress[progressKey(realCourseId, lesson.id)] ?? null}
+                        isDownloaded={Boolean(downloadedMap[oKey])}
+                        downloadProgress={progressMap[oKey]}
+                        downloadError={errorMap[oKey]}
+                        onOpen={(l) => onSelectLesson(course, l)}
+                        onDownloadOffline={downloadLesson}
+                      />
+                    );
+                  })}
+                </div>
+                {searchVisibleCount < searchResults.length && (
+                  <div ref={searchSentinelRef} className="h-12 flex items-center justify-center mt-4">
+                    <span className="text-xs font-bold text-slate-500">
+                      Đang hiển thị {searchVisibleCount}/{searchResults.length} kết quả...
+                    </span>
+                  </div>
+                )}
+              </>
             )}
           </>
         ) : (

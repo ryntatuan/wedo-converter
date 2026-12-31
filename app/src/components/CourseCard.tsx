@@ -1,6 +1,6 @@
 import { CheckCircle2, ChevronRight, Layers } from 'lucide-react';
 import type { CourseSummary } from '../types/content';
-import { resolveContentUrl } from '../services/contentService';
+import { parseCourseAssetPath, resolveContentUrl } from '../services/contentService';
 import { getCourseTheme } from '../services/courseTheme';
 import { SafeCoverImg } from './SafeCoverImg';
 
@@ -16,6 +16,7 @@ export function CourseCard({ course, index = 0, completedCount, onOpen }: Course
   const pct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
   const isFinished = total > 0 && completedCount === total;
   const theme = getCourseTheme(course.id, index);
+  const parsedCover = parseCourseAssetPath(course.cover);
 
   return (
     <button
@@ -45,6 +46,9 @@ export function CourseCard({ course, index = 0, completedCount, onOpen }: Course
           src={resolveContentUrl(course.cover)}
           alt={course.title}
           loading="lazy"
+          offlineCourseId={parsedCover?.courseId}
+          offlineLessonId={parsedCover?.lessonId}
+          offlineAssetRel={parsedCover?.assetRel}
           className="w-full h-full object-contain p-3.5 group-hover:scale-105 transition-transform duration-300"
         />
         {isFinished && (

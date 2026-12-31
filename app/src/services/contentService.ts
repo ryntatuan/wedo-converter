@@ -2,6 +2,8 @@ import type { Catalog, CourseSummary, LessonManifest, LessonSummary } from '../t
 import {
   getOfflineAssetUrl,
   initOfflineStore,
+  isLessonDownloaded,
+  loadOfflineAssetUrl,
   loadOfflineLessonManifest,
 } from './offlineStore';
 
@@ -29,7 +31,7 @@ export function isR2Configured(): boolean {
 }
 
 /** Parse `courses/<courseId>/<lessonId>/<assetRel>` into parts when present */
-function parseCourseAssetPath(relativePath: string): {
+export function parseCourseAssetPath(relativePath: string): {
   courseId: string;
   lessonId: string;
   assetRel: string;
@@ -88,11 +90,32 @@ export function resolveLessonAssetUrl(
   return '';
 }
 
+export async function resolveLessonAssetUrlAsync(
+  courseId: string,
+  lessonId: string,
+  assetRel: string,
+): Promise<string> {
+  const clean = assetRel.replace(/^\/+/, '');
+  const offlineUrl = getOfflineAssetUrl(courseId, lessonId, clean);
+  if (offlineUrl) return offlineUrl;
+
+  if (isLessonDownloaded(courseId, lessonId)) {
+    const loaded = await loadOfflineAssetUrl(courseId, lessonId, clean);
+    if (loaded) return loaded;
+  }
+
+  return resolveLessonAssetUrl(courseId, lessonId, clean);
+}
+
 export async function fetchCatalog(force = false): Promise<Catalog> {
   if (cachedCatalog && !force) return cachedCatalog;
   await initOfflineStore();
 
-  const bundledRes = await fetch(`${CONTENT_ROOT}/catalog.json`, { cache: 'no-store' });
+  const [bundledRes, remoteRes] = await Promise.all([
+    fetch(`${CONTENT_ROOT}/catalog.json`, { cache: 'no-store' }),
+    fetch(`${CONTENT_ROOT}/remote-catalog.json`, { cache: 'no-store' }).catch(() => null),
+  ]);
+
   if (!bundledRes.ok) {
     throw new Error(`Không tải được danh mục bài học (HTTP ${bundledRes.status}).`);
   }
@@ -121,8 +144,7 @@ export async function fetchCatalog(force = false): Promise<Catalog> {
 
   let remoteStats: Catalog['stats'] | undefined;
   try {
-    const remoteRes = await fetch(`${CONTENT_ROOT}/remote-catalog.json`, { cache: 'no-store' });
-    if (remoteRes.ok) {
+    if (remoteRes && remoteRes.ok) {
       const remote = (await remoteRes.json()) as Catalog;
       remoteStats = remote.stats;
       for (const rc of remote.courses) {

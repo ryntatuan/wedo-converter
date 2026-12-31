@@ -60,6 +60,9 @@ export function LessonCard({
             src={resolveContentUrl(lesson.cover)}
             alt={lesson.title}
             loading="lazy"
+            offlineCourseId={realCourseId}
+            offlineLessonId={lesson.id}
+            offlineAssetRel="cover.webp"
             className="w-full h-full object-contain p-3.5 group-hover:scale-105 transition-transform duration-300"
           />
 
