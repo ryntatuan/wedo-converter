@@ -33,23 +33,6 @@ FEATURED_KEYS: set[str] = {
     "wedo2-0-early-course-12/conver",
     "wedo2-0-early-course-12/small-glasses-robot",
     "wedo2-0-early-course-12/walking-robot",
-    # 2. Mechanisms (all 16 official core LEGO mechanisms)
-    "wedo2-0-official-lego-core-set-45300/45300-01-wobble",
-    "wedo2-0-official-lego-core-set-45300/45300-02-drive",
-    "wedo2-0-official-lego-core-set-45300/45300-03-crank",
-    "wedo2-0-official-lego-core-set-45300/45300-04-walk",
-    "wedo2-0-official-lego-core-set-45300/45300-05-spin",
-    "wedo2-0-official-lego-core-set-45300/45300-06-flex",
-    "wedo2-0-official-lego-core-set-45300/45300-07-reel",
-    "wedo2-0-official-lego-core-set-45300/45300-08-lift",
-    "wedo2-0-official-lego-core-set-45300/45300-09-grab",
-    "wedo2-0-official-lego-core-set-45300/45300-10-push",
-    "wedo2-0-official-lego-core-set-45300/45300-11-revolve",
-    "wedo2-0-official-lego-core-set-45300/45300-12-steer",
-    "wedo2-0-official-lego-core-set-45300/45300-13-sweep",
-    "wedo2-0-official-lego-core-set-45300/45300-14-motion",
-    "wedo2-0-official-lego-core-set-45300/45300-15-tilt",
-    "wedo2-0-official-lego-core-set-45300/45300-16-turn",
     # 3. Robots & Space
     "wedo2-0-official-lego-core-set-45300/45300-16-milo",
     "wedo2-0-official-lego-core-set-45300/45300-16a-milo-arm-1",
@@ -241,23 +224,36 @@ def main() -> int:
             shutil.rmtree(course_dir)
 
     # 2. Merge all library courses from build/r2-content/catalog.json
+    excluded_remote_courses = {"lib-official-lego"}
+    excluded_remote_lessons = {
+        "lib-mechanisms/298-alarm",
+        "lib-insects/130-flower-and-bee",
+    }
     for rc in r2_cat.get("courses", []):
         cid = rc["id"]
+        if cid in excluded_remote_courses:
+            continue
+        filtered_lessons = [
+            {**rl, "source": "remote"}
+            for rl in rc.get("lessons", [])
+            if f"{cid}/{rl['id']}" not in excluded_remote_lessons
+        ]
+        if not filtered_lessons:
+            continue
         if cid in remote_courses_map:
             existing_ids = {l["id"] for l in remote_courses_map[cid]["lessons"]}
-            for rl in rc.get("lessons", []):
+            for rl in filtered_lessons:
                 if rl["id"] not in existing_ids:
-                    remote_courses_map[cid]["lessons"].append({**rl, "source": "remote"})
+                    remote_courses_map[cid]["lessons"].append(rl)
             remote_courses_map[cid]["lessonCount"] = len(remote_courses_map[cid]["lessons"])
         else:
-            lessons = [{**rl, "source": "remote"} for rl in rc.get("lessons", [])]
             remote_courses_map[cid] = {
                 "id": cid,
                 "title": rc["title"],
-                "cover": rc["cover"],
+                "cover": filtered_lessons[0]["cover"],
                 "topicId": rc.get("topicId"),
-                "lessonCount": len(lessons),
-                "lessons": lessons,
+                "lessonCount": len(filtered_lessons),
+                "lessons": filtered_lessons,
             }
 
     remote_courses = list(remote_courses_map.values())

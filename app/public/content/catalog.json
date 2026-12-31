@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T00:01:01+07:00",
+  "generatedAt": "2027-01-01T00:21:40+07:00",
   "stats": {
     "courses": 11,
-    "lessons": 74,
-    "slides": 3139,
-    "totalSizeMB": 168.54
+    "lessons": 58,
+    "slides": 2711,
+    "totalSizeMB": 146.74
   },
   "courses": [
     {
@@ -446,22 +446,10 @@
     },
     {
       "id": "wedo2-0-official-lego-core-set-45300",
-      "title": "Bộ Chính hãng LEGO WeDo 2.0 (40 Bài)",
-      "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/cover.webp",
-      "lessonCount": 39,
+      "title": "Bộ Chính hãng LEGO WeDo 2.0 (24 Bài)",
+      "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01a-pull/cover.webp",
+      "lessonCount": 23,
       "lessons": [
-        {
-          "id": "45300-01-wobble",
-          "title": "Cơ cấu 1: Lắc lư (Wobble)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/cover.webp",
-          "slideCount": 15,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-01-wobble/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 806328,
-          "sizeMB": 0.77,
-          "source": "bundled"
-        },
         {
           "id": "45300-01a-pull",
           "title": "Robot kéo vật nặng",
@@ -472,18 +460,6 @@
           "courseId": "wedo2-0-official-lego-core-set-45300",
           "sizeBytes": 2151419,
           "sizeMB": 2.05,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-02-drive",
-          "title": "Cơ cấu 2: Truyền động xe (Drive)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-02-drive/cover.webp",
-          "slideCount": 18,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-02-drive/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1049623,
-          "sizeMB": 1.0,
           "source": "bundled"
         },
         {
@@ -499,18 +475,6 @@
           "source": "bundled"
         },
         {
-          "id": "45300-03-crank",
-          "title": "Cơ cấu 3: Tay quay (Crank)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-03-crank/cover.webp",
-          "slideCount": 15,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-03-crank/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 770004,
-          "sizeMB": 0.73,
-          "source": "bundled"
-        },
-        {
           "id": "45300-03a-earthquake",
           "title": "Máy mô phỏng động đất",
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-03a-earthquake/cover.webp",
@@ -520,18 +484,6 @@
           "courseId": "wedo2-0-official-lego-core-set-45300",
           "sizeBytes": 2199256,
           "sizeMB": 2.1,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-04-walk",
-          "title": "Cơ cấu 4: Bước đi (Walk)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-04-walk/cover.webp",
-          "slideCount": 22,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-04-walk/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1257403,
-          "sizeMB": 1.2,
           "source": "bundled"
         },
         {
@@ -547,18 +499,6 @@
           "source": "bundled"
         },
         {
-          "id": "45300-05-spin",
-          "title": "Cơ cấu 5: Xoay tròn (Spin)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-05-spin/cover.webp",
-          "slideCount": 25,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-05-spin/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1512320,
-          "sizeMB": 1.44,
-          "source": "bundled"
-        },
-        {
           "id": "45300-05a-flower",
           "title": "Hoa và côn trùng thụ phấn",
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-05a-flower/cover.webp",
@@ -568,18 +508,6 @@
           "courseId": "wedo2-0-official-lego-core-set-45300",
           "sizeBytes": 2805615,
           "sizeMB": 2.68,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-06-flex",
-          "title": "Cơ cấu 6: Gập uốn (Flex)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-06-flex/cover.webp",
-          "slideCount": 27,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-06-flex/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1601372,
-          "sizeMB": 1.53,
           "source": "bundled"
         },
         {
@@ -595,18 +523,6 @@
           "source": "bundled"
         },
         {
-          "id": "45300-07-reel",
-          "title": "Cơ cấu 7: Cuộn dây tời (Reel)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-07-reel/cover.webp",
-          "slideCount": 28,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-07-reel/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1634881,
-          "sizeMB": 1.56,
-          "source": "bundled"
-        },
-        {
           "id": "45300-7a-helicopter",
           "title": "Trực thăng cứu hộ",
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-7a-helicopter/cover.webp",
@@ -616,18 +532,6 @@
           "courseId": "wedo2-0-official-lego-core-set-45300",
           "sizeBytes": 3262996,
           "sizeMB": 3.11,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-08-lift",
-          "title": "Cơ cấu 8: Nâng hạ (Lift)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-08-lift/cover.webp",
-          "slideCount": 34,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-08-lift/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 2083251,
-          "sizeMB": 1.99,
           "source": "bundled"
         },
         {
@@ -643,18 +547,6 @@
           "source": "bundled"
         },
         {
-          "id": "45300-09-grab",
-          "title": "Cơ cấu 9: Kẹp gắp (Grab)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-09-grab/cover.webp",
-          "slideCount": 31,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-09-grab/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1344876,
-          "sizeMB": 1.28,
-          "source": "bundled"
-        },
-        {
           "id": "45300-09a-robotic-arm",
           "title": "Cánh tay robot gắp vật",
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-09a-robotic-arm/cover.webp",
@@ -667,30 +559,6 @@
           "source": "bundled"
         },
         {
-          "id": "45300-10-push",
-          "title": "Cơ cấu 10: Đẩy trượt (Push)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-10-push/cover.webp",
-          "slideCount": 34,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-10-push/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1639824,
-          "sizeMB": 1.56,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-11-revolve",
-          "title": "Cơ cấu 11: Quay trục đứng (Revolve)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-11-revolve/cover.webp",
-          "slideCount": 34,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-11-revolve/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 2061161,
-          "sizeMB": 1.97,
-          "source": "bundled"
-        },
-        {
           "id": "45300-11a-alarm-device",
           "title": "Thiết bị báo động thiên tai",
           "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-11a-alarm-device/cover.webp",
@@ -700,54 +568,6 @@
           "courseId": "wedo2-0-official-lego-core-set-45300",
           "sizeBytes": 3439762,
           "sizeMB": 3.28,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-12-steer",
-          "title": "Cơ cấu 12: Bẻ lái (Steer)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-12-steer/cover.webp",
-          "slideCount": 41,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-12-steer/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 2432799,
-          "sizeMB": 2.32,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-13-sweep",
-          "title": "Cơ cấu 13: Quét gạt (Sweep)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-13-sweep/cover.webp",
-          "slideCount": 22,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-13-sweep/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1218264,
-          "sizeMB": 1.16,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-14-motion",
-          "title": "Cơ cấu 14: Cảm biến chuyển động",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-14-motion/cover.webp",
-          "slideCount": 17,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-14-motion/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 983768,
-          "sizeMB": 0.94,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-15-tilt",
-          "title": "Cơ cấu 15: Cảm biến nghiêng",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-15-tilt/cover.webp",
-          "slideCount": 18,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-15-tilt/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 590688,
-          "sizeMB": 0.56,
           "source": "bundled"
         },
         {
@@ -772,18 +592,6 @@
           "courseId": "wedo2-0-official-lego-core-set-45300",
           "sizeBytes": 1674192,
           "sizeMB": 1.6,
-          "source": "bundled"
-        },
-        {
-          "id": "45300-16-turn",
-          "title": "Cơ cấu 16: Rẽ hướng (Turn)",
-          "cover": "courses/wedo2-0-official-lego-core-set-45300/45300-16-turn/cover.webp",
-          "slideCount": 47,
-          "hasProgramSlide": false,
-          "manifest": "courses/wedo2-0-official-lego-core-set-45300/45300-16-turn/manifest.json",
-          "courseId": "wedo2-0-official-lego-core-set-45300",
-          "sizeBytes": 1876657,
-          "sizeMB": 1.79,
           "source": "bundled"
         },
         {

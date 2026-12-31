@@ -519,3 +519,23 @@ export async function clearAllOfflineLessons(): Promise<void> {
   memoryLessons.clear();
   notifyListeners();
 }
+
+/** Remove downloaded lessons no longer listed in remote-catalog.json without lagging UI. */
+export async function pruneStaleOfflineLessons(validRemoteKeys: Set<string>): Promise<number> {
+  if (validRemoteKeys.size === 0) return 0;
+  await initOfflineStore();
+  const stale = Array.from(memoryLessons.values()).filter((rec) => !validRemoteKeys.has(rec.key));
+  if (stale.length === 0) return 0;
+
+  let removed = 0;
+  for (const rec of stale) {
+    try {
+      await removeOfflineLesson(rec.courseId, rec.lessonId);
+      removed += 1;
+    } catch {
+      // ignore individual failures and continue
+    }
+    await new Promise((r) => setTimeout(r, 80));
+  }
+  return removed;
+}

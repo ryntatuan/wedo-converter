@@ -5,6 +5,7 @@ import {
   isLessonDownloaded,
   loadOfflineAssetUrl,
   loadOfflineLessonManifest,
+  pruneStaleOfflineLessons,
 } from './offlineStore';
 
 const CONTENT_ROOT = './content';
@@ -178,6 +179,14 @@ export async function fetchCatalog(force = false): Promise<Catalog> {
     }
   } catch {
     // remote-catalog.json is optional; bundled catalog alone remains fully functional
+  }
+
+  // Defer cleanup of removed remote lessons so app startup stays instant
+  if (remoteLessonKeys.size > 0) {
+    const validKeys = new Set(remoteLessonKeys);
+    setTimeout(() => {
+      void pruneStaleOfflineLessons(validKeys);
+    }, 2500);
   }
 
   const courses = Array.from(courseMap.values()).filter((c) => c.lessons.length > 0);
