@@ -82,7 +82,6 @@ export function saveLessonProgress(
   const prev = map[key] ?? {
     currentIndex: 0,
     completed: false,
-    stars: 0,
     updatedAt: Date.now(),
   };
   const next: LessonProgress = {
@@ -99,10 +98,6 @@ export function resetLessonProgress(courseId: string, lessonId: string): void {
   const map = readMap();
   delete map[progressKey(courseId, lessonId)];
   writeMap(map, true);
-}
-
-export function countTotalStars(map: ProgressMap): number {
-  return Object.values(map).reduce((sum, item) => sum + (item.stars || 0), 0);
 }
 
 export function countCompletedLessons(map: ProgressMap): number {

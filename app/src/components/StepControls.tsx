@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Blocks,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Code2,
   Download,
   Grid2x2,
+  Heart,
   Maximize2,
   Volume2,
   VolumeX,
@@ -29,10 +29,13 @@ interface TopBarProps {
   downloadPct?: number;
   downloadError?: string;
   hasProgramSlide?: boolean;
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
   onGoToProgram?: () => void;
   onToggleFocusMode?: () => void;
   onSaveOffline?: () => void;
   onBack: () => void;
+  onGoHome?: () => void;
   onToggleMuted: () => void;
   onToggleDrawer: () => void;
 }
@@ -61,10 +64,13 @@ export function PlayerTopBar({
   downloadPct,
   downloadError,
   hasProgramSlide,
+  isFavorite = false,
+  onToggleFavorite,
   onGoToProgram,
   onToggleFocusMode,
   onSaveOffline,
   onBack,
+  onGoHome,
   onToggleMuted,
   onToggleDrawer,
 }: TopBarProps) {
@@ -81,6 +87,18 @@ export function PlayerTopBar({
           <ArrowLeft className="w-5 h-5 text-[#006cb7]" aria-hidden="true" />
           <span className="hidden sm:inline">Danh sách</span>
         </button>
+
+        {onGoHome && (
+          <button
+            type="button"
+            onClick={onGoHome}
+            aria-label="Về trang chủ WeDo Builder"
+            title="Trang chủ"
+            className="brick-btn w-11 h-11 rounded-2xl bg-white hover:bg-sky-50 border-2 border-slate-200 border-b-4 border-b-slate-300 flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          >
+            <img src="./favicon.svg" alt="" aria-hidden="true" className="w-7 h-7" />
+          </button>
+        )}
 
         <div className="min-w-0 flex items-center gap-2.5 flex-wrap">
           <h1 className="font-display text-base sm:text-xl font-extrabold text-slate-900 truncate leading-tight">
@@ -127,14 +145,24 @@ export function PlayerTopBar({
             Đang lưu {downloadPct ?? 0}%
           </span>
         )}
-        {offlineState === 'downloaded' && (
-          <span
-            title="Bài học đã được lưu offline trên máy"
-            className="min-h-[46px] px-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-extrabold text-xs hidden lg:inline-flex items-center gap-1"
+        {onToggleFavorite && (
+          <button
+            type="button"
+            onClick={onToggleFavorite}
+            aria-pressed={isFavorite}
+            aria-label={isFavorite ? 'Bỏ yêu thích bài học' : 'Thêm vào yêu thích'}
+            title={isFavorite ? 'Bỏ yêu thích' : 'Yêu thích'}
+            className={`brick-btn w-12 h-12 rounded-2xl border-2 border-b-4 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
+              isFavorite
+                ? 'bg-rose-50 hover:bg-rose-100 border-rose-300 border-b-rose-400 text-rose-600'
+                : 'bg-white hover:bg-rose-50 border-slate-200 border-b-slate-300 text-slate-600 hover:text-rose-500'
+            }`}
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-            Đã lưu offline
-          </span>
+            <Heart
+              className={`w-5 h-5 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
         )}
         <button
           type="button"

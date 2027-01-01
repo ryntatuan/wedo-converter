@@ -87,25 +87,25 @@ export function useOfflineLessons() {
     const baseUrl = resolveRemoteLessonBaseUrl(courseId, lessonId);
     if (!baseUrl) {
       downloadErrors.set(key, 'Thư viện trực tuyến hiện chưa sẵn sàng để tải.');
-      notifyDownloads();
+      notifyDownloads(true);
       return;
     }
 
     downloadErrors.delete(key);
     activeDownloads.set(key, 1);
-    notifyDownloads();
+    notifyDownloads(true);
     void requestPersistentStorage();
 
     try {
       await downloadLessonOffline(courseId, lessonId, baseUrl, (pct) => {
         activeDownloads.set(key, pct);
-        notifyDownloads();
+        notifyDownloads(false);
       });
     } catch (err: unknown) {
       downloadErrors.set(key, err instanceof Error ? err.message : 'Lỗi tải bài học offline.');
     } finally {
       activeDownloads.delete(key);
-      notifyDownloads();
+      notifyDownloads(true);
     }
   }, []);
 

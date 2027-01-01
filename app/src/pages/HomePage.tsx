@@ -4,12 +4,12 @@ import {
   CheckCircle2,
   Download,
   FolderKanban,
+  Heart,
   LayoutGrid,
   Pause,
   Play,
   Search,
   Sparkles,
-  Star,
   X,
 } from 'lucide-react';
 import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from '../types/content';
@@ -22,6 +22,7 @@ import { isR2Configured, resolveContentUrl } from '../services/contentService';
 import { isNativeApp } from '../services/nativeBridge';
 import { offlineKey } from '../services/offlineStore';
 import { useOfflineLessons } from '../hooks/useOfflineLessons';
+import { favoriteKey, useFavorites } from '../services/favoritesStore';
 import { CourseCard } from '../components/CourseCard';
 import { LessonCard } from '../components/LessonCard';
 import { SafeCoverImg } from '../components/SafeCoverImg';
@@ -36,7 +37,7 @@ interface HomePageProps {
   onMarkLessonCompleted: (course: CourseSummary, lesson: LessonSummary) => void;
 }
 
-type HomeFilter = 'all' | 'in-progress' | 'completed';
+type HomeFilter = 'all' | 'in-progress' | 'favorites';
 type GroupMode = 'topics' | 'courses';
 
 /** Cohesive WeDo Builder logo mark (matches favicon & Android launcher icon) */
@@ -60,6 +61,7 @@ function normalizeVietnamese(input: string): string {
 }
 
 const SEARCH_PAGE_SIZE = isNativeApp() ? 16 : 24;
+const FAVORITES_PAGE_SIZE = 24;
 
 export function HomePage({
   catalog,
@@ -75,6 +77,8 @@ export function HomePage({
   const [showBulkPanel, setShowBulkPanel] = useState(false);
   const [searchVisibleCount, setSearchVisibleCount] = useState(SEARCH_PAGE_SIZE);
   const searchSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [favoritesVisibleCount, setFavoritesVisibleCount] = useState(FAVORITES_PAGE_SIZE);
+  const favoritesSentinelRef = useRef<HTMLDivElement | null>(null);
   const r2Ready = isR2Configured();
 
   const {
@@ -87,6 +91,7 @@ export function HomePage({
     startBulkDownload,
     stopBulkDownload,
   } = useOfflineLessons();
+  const { favoritesMap, toggleFavorite } = useFavorites();
 
   const { allLessons, pendingRemoteLessons, pendingSizeMB, downloadedRemoteCount } = useMemo(() => {
     const all: LessonSummary[] = [];
@@ -116,17 +121,15 @@ export function HomePage({
     };
   }, [catalog.courses, downloadedMap]);
 
-  const { totalStars, completedTotal } = useMemo(() => {
-    let stars = 0;
+  const completedTotal = useMemo(() => {
     let done = 0;
     for (const l of allLessons) {
       const p = progress[progressKey(l.courseId ?? '', l.id)];
       if (isLessonCompleted(p, l.slideCount)) {
         done += 1;
-        stars += p?.stars || 1;
       }
     }
-    return { totalStars: stars, completedTotal: done };
+    return done;
   }, [allLessons, progress]);
 
   const offlineCount = useMemo(
@@ -213,17 +216,50 @@ export function HomePage({
       isLessonCompleted(progress[progressKey(l.courseId ?? group.id, l.id)], l.slideCount),
     ).length;
 
+  const favoriteItems = useMemo(() => {
+    const items: Array<{ course: CourseSummary; lesson: LessonSummary; favoritedAt: number }> = [];
+    const seen = new Set<string>();
+    for (const course of catalog.courses) {
+      for (const lesson of course.lessons) {
+        const cid = lesson.courseId ?? course.id;
+        const fKey = favoriteKey(cid, lesson.id);
+        const ts = favoritesMap[fKey];
+        if (!ts || seen.has(fKey)) continue;
+        seen.add(fKey);
+        items.push({ course, lesson, favoritedAt: ts });
+      }
+    }
+    items.sort((a, b) => b.favoritedAt - a.favoritedAt);
+    return items;
+  }, [catalog.courses, favoritesMap]);
+
+  useEffect(() => {
+    setFavoritesVisibleCount(FAVORITES_PAGE_SIZE);
+  }, [filter]);
+
+  useEffect(() => {
+    if (filter !== 'favorites' || trimmed || favoritesVisibleCount >= favoriteItems.length) return;
+    const el = favoritesSentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setFavoritesVisibleCount((n) => Math.min(favoriteItems.length, n + FAVORITES_PAGE_SIZE));
+        }
+      },
+      { rootMargin: '400px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [filter, trimmed, favoritesVisibleCount, favoriteItems.length]);
+
   const filteredGroups = useMemo(() => {
-    if (filter === 'all') return activeGroups;
-    return activeGroups.filter((group) => {
-      const hasInProgress = group.lessons.some((l) =>
+    if (filter === 'all' || filter === 'favorites') return activeGroups;
+    return activeGroups.filter((group) =>
+      group.lessons.some((l) =>
         isLessonInProgress(progress[progressKey(l.courseId ?? group.id, l.id)], l.slideCount),
-      );
-      const hasCompleted = group.lessons.some((l) =>
-        isLessonCompleted(progress[progressKey(l.courseId ?? group.id, l.id)], l.slideCount),
-      );
-      return filter === 'in-progress' ? hasInProgress : hasCompleted;
-    });
+      ),
+    );
   }, [activeGroups, filter, progress]);
 
   return (
@@ -232,7 +268,18 @@ export function HomePage({
       <header className="bg-gradient-to-br from-[#00589b] via-[#006cb7] to-[#0ea5e9] text-white shadow-lg border-b-4 border-[#00467a] pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-[max(2rem,env(safe-area-inset-left))] lg:pr-[max(2rem,env(safe-area-inset-right))] py-5 sm:py-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setFilter('all');
+                setSearchVisibleCount(SEARCH_PAGE_SIZE);
+                setFavoritesVisibleCount(FAVORITES_PAGE_SIZE);
+                window.scrollTo(0, 0);
+              }}
+              aria-label="Về trang chủ WeDo Builder"
+              className="flex items-center gap-3.5 text-left cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+            >
               <div className="w-15 h-15 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center shadow-inner shrink-0">
                 <BrickMascotSvg />
               </div>
@@ -248,7 +295,7 @@ export function HomePage({
                   {topicCourses.length} chủ đề · {catalog.stats.lessons} mô hình ({offlineCount} sẵn offline)
                 </p>
               </div>
-            </div>
+            </button>
 
             {/* Achievement Pills & Bulk Offline Download */}
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -285,13 +332,6 @@ export function HomePage({
                 </button>
               )}
 
-              <div
-                className="min-h-[44px] px-4 rounded-2xl bg-amber-300 border-b-4 border-amber-500 text-amber-950 font-extrabold text-sm flex items-center gap-2 shadow"
-                title="Số ngôi sao con đã thu thập"
-              >
-                <Star className="w-5 h-5 fill-amber-950" aria-hidden="true" />
-                <span>{totalStars} sao</span>
-              </div>
               <div
                 className="min-h-[44px] px-4 rounded-2xl bg-white/18 border-2 border-white/30 text-white font-extrabold text-sm flex items-center gap-2"
                 title="Số mô hình con đã lắp xong"
@@ -343,7 +383,13 @@ export function HomePage({
                   [
                     { id: 'all', label: 'Tất cả' },
                     { id: 'in-progress', label: 'Đang lắp dở' },
-                    { id: 'completed', label: 'Đã có sao' },
+                    {
+                      id: 'favorites',
+                      label:
+                        favoriteItems.length > 0
+                          ? `Yêu thích (${favoriteItems.length})`
+                          : 'Yêu thích',
+                    },
                   ] as const
                 ).map((tab) => {
                   const active = filter === tab.id;
@@ -353,12 +399,18 @@ export function HomePage({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setFilter(tab.id)}
-                      className={`brick-btn min-h-[44px] px-4 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer border-b-4 transition ${
+                      className={`brick-btn min-h-[44px] px-4 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer border-b-4 transition flex items-center gap-1.5 ${
                         active
                           ? 'bg-amber-300 border-amber-500 text-amber-950 shadow'
                           : 'bg-white/15 hover:bg-white/25 border-white/20 text-white'
                       }`}
                     >
+                      {tab.id === 'favorites' && (
+                        <Heart
+                          className={`w-4 h-4 ${active ? 'fill-rose-600 text-rose-600' : 'text-rose-200'}`}
+                          aria-hidden="true"
+                        />
+                      )}
                       {tab.label}
                     </button>
                   );
@@ -529,10 +581,12 @@ export function HomePage({
                         courseId={course.id}
                         progress={progress[progressKey(realCourseId, lesson.id)] ?? null}
                         isDownloaded={Boolean(downloadedMap[oKey])}
+                        isFavorite={Boolean(favoritesMap[oKey])}
                         downloadProgress={progressMap[oKey]}
                         downloadError={errorMap[oKey]}
                         onOpen={(l) => onSelectLesson(course, l)}
                         onDownloadOffline={downloadLesson}
+                        onToggleFavorite={toggleFavorite}
                       />
                     );
                   })}
@@ -546,6 +600,67 @@ export function HomePage({
                 )}
               </>
             )}
+          </>
+        ) : filter === 'favorites' ? (
+          <>
+            <div className="mb-5">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                <Heart className="w-6 h-6 text-rose-500 fill-rose-500" aria-hidden="true" />
+                Mô hình yêu thích ({favoriteItems.length})
+              </h2>
+              <p className="text-sm font-semibold text-slate-600 mt-0.5">
+                Danh sách tất cả bài học bạn đã bấm thả tim, xếp theo bài mới lưu gần đây nhất.
+              </p>
+            </div>
+
+            {favoriteItems.length === 0 ? (
+              <div className="bg-white rounded-[24px] border-[3px] border-slate-200 p-10 text-center">
+                <Heart className="w-10 h-10 text-rose-300 mx-auto mb-3" aria-hidden="true" />
+                <p className="text-base font-bold text-slate-700 mb-4">
+                  Chưa có bài học yêu thích nào. Hãy bấm nút trái tim trên mô hình bé thích để lưu vào đây nhé!
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setFilter('all')}
+                  className="brick-btn min-h-[48px] px-6 rounded-2xl bg-[#006cb7] border-b-4 border-[#00467a] text-white font-extrabold text-sm cursor-pointer"
+                >
+                  Khám phá bài học
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  {favoriteItems.slice(0, favoritesVisibleCount).map(({ course, lesson }) => {
+                    const realCourseId = lesson.courseId ?? course.id;
+                    const oKey = offlineKey(realCourseId, lesson.id);
+                    return (
+                      <LessonCard
+                        key={oKey}
+                        lesson={lesson}
+                        courseId={course.id}
+                        progress={progress[progressKey(realCourseId, lesson.id)] ?? null}
+                        isDownloaded={Boolean(downloadedMap[oKey])}
+                        isFavorite
+                        downloadProgress={progressMap[oKey]}
+                        downloadError={errorMap[oKey]}
+                        onOpen={(l) => onSelectLesson(course, l)}
+                        onDownloadOffline={downloadLesson}
+                        onToggleFavorite={toggleFavorite}
+                      />
+                    );
+                  })}
+                </div>
+                {favoritesVisibleCount < favoriteItems.length && (
+                  <div ref={favoritesSentinelRef} className="h-12 flex items-center justify-center mt-4">
+                    <span className="text-xs font-bold text-slate-500">
+                      Đang hiển thị {favoritesVisibleCount}/{favoriteItems.length} mô hình yêu thích...
+                    </span>
+                  </div>
+                )}
+              </>
+            )}
+
+            <ApkDownloadSection />
           </>
         ) : (
           <>
@@ -601,9 +716,7 @@ export function HomePage({
             {filteredGroups.length === 0 ? (
               <div className="bg-white rounded-[24px] border-[3px] border-slate-200 p-10 text-center">
                 <p className="text-base font-bold text-slate-600 mb-4">
-                  {filter === 'in-progress'
-                    ? 'Chưa có mô hình nào đang lắp dở.'
-                    : 'Con chưa hoàn thành mô hình nào — hãy chọn một chủ đề và bắt đầu nhé!'}
+                  Chưa có mô hình nào đang lắp dở.
                 </p>
                 <button
                   type="button"

@@ -160,6 +160,10 @@ export function App() {
   );
 
   const handleCourseBack = useCallback(() => goBackOrReplace('/'), [goBackOrReplace]);
+  const handleGoHome = useCallback(() => {
+    navDepthRef.current = 0;
+    setHash('/');
+  }, []);
   const handlePlayerBack = useCallback(() => {
     if (route.view === 'player' && route.returnTo === 'home') {
       goBackOrReplace('/');
@@ -224,6 +228,7 @@ export function App() {
           course={course}
           lesson={lesson}
           onBack={handlePlayerBack}
+          onGoHome={handleGoHome}
           onProgressUpdated={refreshProgress}
         />
       );
@@ -242,7 +247,6 @@ export function App() {
         saveLessonProgress(realCourseId, lesson.id, {
           currentIndex: Math.max(0, lesson.slideCount - 1),
           completed: true,
-          stars: 1,
         });
         refreshProgress();
       }}

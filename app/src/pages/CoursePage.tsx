@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Code2, HardDriveDownload, Star } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Code2, HardDriveDownload } from 'lucide-react';
 import type { CourseSummary, LessonSummary, ProgressMap } from '../types/content';
 import { isLessonCompleted, progressKey } from '../services/progressStore';
 import { getCourseTheme } from '../services/courseTheme';
@@ -7,6 +7,7 @@ import { isLessonBundled } from '../services/contentService';
 import { isNativeApp } from '../services/nativeBridge';
 import { offlineKey } from '../services/offlineStore';
 import { useOfflineLessons } from '../hooks/useOfflineLessons';
+import { useFavorites } from '../services/favoritesStore';
 import { LessonCard } from '../components/LessonCard';
 
 interface CoursePageProps {
@@ -63,6 +64,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
   }, [saveViewState]);
 
   const { downloadedMap, progressMap, errorMap, downloadLesson } = useOfflineLessons();
+  const { favoritesMap, toggleFavorite } = useFavorites();
 
   const total = course.lessons.length;
   const completed = course.lessons.filter((l) =>
@@ -137,6 +139,17 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
                 saveViewState();
                 onBack();
               }}
+              aria-label="Về trang chủ WeDo Builder"
+              className="brick-btn w-11 h-11 rounded-2xl bg-white/20 hover:bg-white/30 border-2 border-white/35 flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+            >
+              <img src="./favicon.svg" alt="" aria-hidden="true" className="w-8 h-8" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                saveViewState();
+                onBack();
+              }}
               className="brick-btn min-h-[46px] px-4 rounded-2xl bg-white/95 hover:bg-white border-b-4 border-slate-300 text-slate-900 font-extrabold text-sm flex items-center gap-1.5 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
             >
               <ArrowLeft className="w-5 h-5" aria-hidden="true" />
@@ -153,7 +166,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
           </div>
 
           <div className="min-h-[42px] inline-flex items-center gap-2 px-4 rounded-2xl bg-amber-300 border-b-4 border-amber-500 text-amber-950 text-sm font-extrabold shrink-0 shadow-sm">
-            <Star className="w-4 h-4 fill-amber-950" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             <span>
               {completed}/{total} xong
             </span>
@@ -167,7 +180,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
           {(
             [
               { id: 'all', label: `Tất cả (${total})` },
-              { id: 'offline', label: `Xem offline (${offlineReadyCount})` },
+              { id: 'offline', label: `Đã tải sẵn (${offlineReadyCount})` },
               { id: 'todo', label: 'Chưa xong' },
               { id: 'done', label: `Đã xong (${completed})` },
               ...(hasAnyProgram ? [{ id: 'program' as const, label: 'Có lập trình' }] : []),
@@ -220,6 +233,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
                     courseId={course.id}
                     progress={progress[progressKey(realCourseId, lesson.id)] ?? null}
                     isDownloaded={Boolean(downloadedMap[oKey])}
+                    isFavorite={Boolean(favoritesMap[oKey])}
                     downloadProgress={progressMap[oKey]}
                     downloadError={errorMap[oKey]}
                     onOpen={(l) => {
@@ -227,6 +241,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
                       onSelectLesson(l);
                     }}
                     onDownloadOffline={downloadLesson}
+                    onToggleFavorite={toggleFavorite}
                   />
                 );
               })}

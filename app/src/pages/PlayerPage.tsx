@@ -8,6 +8,7 @@ import {
 } from '../services/contentService';
 import { offlineKey, releaseLessonAssetUrls } from '../services/offlineStore';
 import { useOfflineLessons } from '../hooks/useOfflineLessons';
+import { useFavorites } from '../services/favoritesStore';
 import { getLessonProgress, saveLessonProgress } from '../services/progressStore';
 import {
   isMuted,
@@ -32,13 +33,22 @@ interface PlayerPageProps {
   course: CourseSummary;
   lesson: LessonSummary;
   onBack: () => void;
+  onGoHome: () => void;
   onProgressUpdated: () => void;
 }
 
-export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: PlayerPageProps) {
+export function PlayerPage({
+  course,
+  lesson,
+  onBack,
+  onGoHome,
+  onProgressUpdated,
+}: PlayerPageProps) {
   const realCourseId = lesson.courseId ?? course.id;
   const { downloadedMap, progressMap, errorMap, downloadLesson } = useOfflineLessons();
+  const { favoritesMap, toggleFavorite } = useFavorites();
   const oKey = offlineKey(realCourseId, lesson.id);
+  const isFav = Boolean(favoritesMap[oKey]);
   const bundled = isLessonBundled(realCourseId, lesson.id);
   const isDownloaded = Boolean(downloadedMap[oKey]);
   const dlPct = progressMap[oKey];
@@ -92,7 +102,6 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
           saveLessonProgress(realCourseId, lesson.id, {
             currentIndex: nextIdx,
             completed: true,
-            stars: 1,
           });
           onProgressUpdated();
         }
@@ -135,7 +144,6 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         saveLessonProgress(realCourseId, lesson.id, {
           currentIndex: clamped,
           completed: true,
-          stars: 1,
         });
         onProgressUpdated();
       } else if (clamped !== currentIndex) {
@@ -267,12 +275,15 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
           downloadPct={dlPct}
           downloadError={dlErr}
           hasProgramSlide={firstProgramIndex >= 0}
+          isFavorite={isFav}
+          onToggleFavorite={() => toggleFavorite(realCourseId, lesson.id)}
           onGoToProgram={() => {
             if (firstProgramIndex >= 0) goToIndex(firstProgramIndex, true);
           }}
           onToggleFocusMode={() => setFocusMode(true)}
           onSaveOffline={() => void downloadLesson(realCourseId, lesson.id)}
           onBack={onBack}
+          onGoHome={onGoHome}
           onToggleMuted={handleToggleMuted}
           onToggleDrawer={() => setDrawerOpen((v) => !v)}
         />

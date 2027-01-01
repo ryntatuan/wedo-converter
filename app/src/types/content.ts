@@ -65,7 +65,6 @@ export interface LessonManifest {
 export interface LessonProgress {
   currentIndex: number; // 0-based index in slides[]
   completed: boolean;
-  stars: number;
   updatedAt: number;
 }
 
