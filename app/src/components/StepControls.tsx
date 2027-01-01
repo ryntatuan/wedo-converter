@@ -35,7 +35,6 @@ interface TopBarProps {
   onToggleFocusMode?: () => void;
   onSaveOffline?: () => void;
   onBack: () => void;
-  onGoHome?: () => void;
   onToggleMuted: () => void;
   onToggleDrawer: () => void;
 }
@@ -70,7 +69,6 @@ export function PlayerTopBar({
   onToggleFocusMode,
   onSaveOffline,
   onBack,
-  onGoHome,
   onToggleMuted,
   onToggleDrawer,
 }: TopBarProps) {
@@ -87,18 +85,6 @@ export function PlayerTopBar({
           <ArrowLeft className="w-5 h-5 text-[#006cb7]" aria-hidden="true" />
           <span className="hidden sm:inline">Danh sách</span>
         </button>
-
-        {onGoHome && (
-          <button
-            type="button"
-            onClick={onGoHome}
-            aria-label="Về trang chủ WeDo Builder"
-            title="Trang chủ"
-            className="brick-btn w-11 h-11 rounded-2xl bg-white hover:bg-sky-50 border-2 border-slate-200 border-b-4 border-b-slate-300 flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
-          >
-            <img src="./favicon.svg" alt="" aria-hidden="true" className="w-7 h-7" />
-          </button>
-        )}
 
         <div className="min-w-0 flex items-center gap-2.5 flex-wrap">
           <h1 className="font-display text-base sm:text-xl font-extrabold text-slate-900 truncate leading-tight">

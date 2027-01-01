@@ -33,17 +33,10 @@ interface PlayerPageProps {
   course: CourseSummary;
   lesson: LessonSummary;
   onBack: () => void;
-  onGoHome: () => void;
   onProgressUpdated: () => void;
 }
 
-export function PlayerPage({
-  course,
-  lesson,
-  onBack,
-  onGoHome,
-  onProgressUpdated,
-}: PlayerPageProps) {
+export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: PlayerPageProps) {
   const realCourseId = lesson.courseId ?? course.id;
   const { downloadedMap, progressMap, errorMap, downloadLesson } = useOfflineLessons();
   const { favoritesMap, toggleFavorite } = useFavorites();
@@ -283,7 +276,6 @@ export function PlayerPage({
           onToggleFocusMode={() => setFocusMode(true)}
           onSaveOffline={() => void downloadLesson(realCourseId, lesson.id)}
           onBack={onBack}
-          onGoHome={onGoHome}
           onToggleMuted={handleToggleMuted}
           onToggleDrawer={() => setDrawerOpen((v) => !v)}
         />
