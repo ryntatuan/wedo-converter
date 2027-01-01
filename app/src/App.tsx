@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from './types/content';
 import { fetchCatalog } from './services/contentService';
 import { buildTopicCourses } from './services/topicCatalog';
-import { loadAllProgress } from './services/progressStore';
+import { loadAllProgress, saveLessonProgress } from './services/progressStore';
 import { enableKeepScreenAwake, registerAndroidBackHandler } from './services/nativeBridge';
 import { trimCoverAssetCache } from './services/offlineStore';
 import { HomePage } from './pages/HomePage';
@@ -14,22 +14,35 @@ type RouteState =
   | { view: 'course'; courseId: string }
   | { view: 'player'; courseId: string; lessonId: string; returnTo: 'home' | 'course' };
 
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return '';
+  }
+}
+
 function parseHash(): RouteState {
   const raw = window.location.hash.replace(/^#\/?/, '');
   const [pathPart, queryPart] = raw.split('?');
   const parts = (pathPart ?? '').split('/').filter(Boolean);
   if (parts[0] === 'course' && parts[1]) {
-    return { view: 'course', courseId: decodeURIComponent(parts[1]) };
+    const courseId = safeDecode(parts[1]);
+    if (courseId) return { view: 'course', courseId };
   }
   if (parts[0] === 'player' && parts[1] && parts[2]) {
-    const params = new URLSearchParams(queryPart ?? '');
-    const from = params.get('from') === 'home' ? 'home' : 'course';
-    return {
-      view: 'player',
-      courseId: decodeURIComponent(parts[1]),
-      lessonId: decodeURIComponent(parts[2]),
-      returnTo: from,
-    };
+    const courseId = safeDecode(parts[1]);
+    const lessonId = safeDecode(parts[2]);
+    if (courseId && lessonId) {
+      const params = new URLSearchParams(queryPart ?? '');
+      const from = params.get('from') === 'home' ? 'home' : 'course';
+      return {
+        view: 'player',
+        courseId,
+        lessonId,
+        returnTo: from,
+      };
+    }
   }
   return { view: 'home' };
 }
@@ -43,6 +56,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<ProgressMap>(() => loadAllProgress());
   const [route, setRoute] = useState<RouteState>(() => parseHash());
+  const navDepthRef = useRef(0);
 
   useEffect(() => {
     fetchCatalog()
@@ -91,14 +105,70 @@ export function App() {
 
   const topicCourses = useMemo(() => (catalog ? buildTopicCourses(catalog) : []), [catalog]);
 
-  const openCourse = (course: CourseSummary) => {
-    setHash(`/course/${encodeURIComponent(course.id)}`);
-  };
+  // Keep browser/tab title synced with active route
+  useEffect(() => {
+    if (!catalog) {
+      document.title = 'WeDo Builder — Vui học lắp ráp Robotics';
+      return;
+    }
+    if (route.view === 'course') {
+      const c =
+        topicCourses.find((x) => x.id === route.courseId) ??
+        catalog.courses.find((x) => x.id === route.courseId);
+      document.title = c ? `${c.title} — WeDo Builder` : 'WeDo Builder';
+      return;
+    }
+    if (route.view === 'player') {
+      const c =
+        topicCourses.find((x) => x.id === route.courseId) ??
+        catalog.courses.find((x) => x.id === route.courseId);
+      const l = c?.lessons.find((x) => x.id === route.lessonId);
+      document.title = l ? `${l.title} — WeDo Builder` : 'WeDo Builder';
+      return;
+    }
+    document.title = 'WeDo Builder — Vui học lắp ráp Robotics';
+  }, [catalog, route, topicCourses]);
 
-  const openLesson = (course: CourseSummary, lesson: LessonSummary, from: 'home' | 'course') => {
-    const suffix = from === 'home' ? '?from=home' : '';
-    setHash(`/player/${encodeURIComponent(course.id)}/${encodeURIComponent(lesson.id)}${suffix}`);
-  };
+  const navigateForward = useCallback((path: string) => {
+    navDepthRef.current += 1;
+    setHash(path);
+  }, []);
+
+  const goBackOrReplace = useCallback((fallbackPath: string) => {
+    if (navDepthRef.current > 0) {
+      navDepthRef.current -= 1;
+      window.history.back();
+    } else {
+      window.location.replace(`#${fallbackPath}`);
+      setRoute(parseHash());
+    }
+  }, []);
+
+  const openCourse = useCallback(
+    (course: CourseSummary) => {
+      navigateForward(`/course/${encodeURIComponent(course.id)}`);
+    },
+    [navigateForward],
+  );
+
+  const openLesson = useCallback(
+    (course: CourseSummary, lesson: LessonSummary, from: 'home' | 'course') => {
+      const suffix = from === 'home' ? '?from=home' : '';
+      navigateForward(`/player/${encodeURIComponent(course.id)}/${encodeURIComponent(lesson.id)}${suffix}`);
+    },
+    [navigateForward],
+  );
+
+  const handleCourseBack = useCallback(() => goBackOrReplace('/'), [goBackOrReplace]);
+  const handlePlayerBack = useCallback(() => {
+    if (route.view === 'player' && route.returnTo === 'home') {
+      goBackOrReplace('/');
+    } else if (route.view === 'player') {
+      goBackOrReplace(`/course/${encodeURIComponent(route.courseId)}`);
+    } else {
+      goBackOrReplace('/');
+    }
+  }, [route, goBackOrReplace]);
 
   if (error) {
     return (
@@ -132,9 +202,10 @@ export function App() {
     if (course) {
       return (
         <CoursePage
+          key={course.id}
           course={course}
           progress={progress}
-          onBack={() => setHash('/')}
+          onBack={handleCourseBack}
           onSelectLesson={(lesson) => openLesson(course, lesson, 'course')}
         />
       );
@@ -149,13 +220,10 @@ export function App() {
     if (course && lesson) {
       return (
         <PlayerPage
+          key={`${course.id}/${lesson.id}`}
           course={course}
           lesson={lesson}
-          onBack={() =>
-            route.returnTo === 'home'
-              ? setHash('/')
-              : setHash(`/course/${encodeURIComponent(course.id)}`)
-          }
+          onBack={handlePlayerBack}
           onProgressUpdated={refreshProgress}
         />
       );
@@ -169,6 +237,15 @@ export function App() {
       progress={progress}
       onSelectCourse={openCourse}
       onSelectLesson={(course, lesson) => openLesson(course, lesson, 'home')}
+      onMarkLessonCompleted={(course, lesson) => {
+        const realCourseId = lesson.courseId ?? course.id;
+        saveLessonProgress(realCourseId, lesson.id, {
+          currentIndex: Math.max(0, lesson.slideCount - 1),
+          completed: true,
+          stars: 1,
+        });
+        refreshProgress();
+      }}
     />
   );
 }

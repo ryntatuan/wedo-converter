@@ -14,9 +14,8 @@ import {
 } from 'lucide-react';
 import type { Catalog, CourseSummary, LessonSummary, ProgressMap } from '../types/content';
 import {
-  countCompletedLessons,
-  countTotalStars,
-  getLatestInProgress,
+  isLessonCompleted,
+  isLessonInProgress,
   progressKey,
 } from '../services/progressStore';
 import { isR2Configured, resolveContentUrl } from '../services/contentService';
@@ -34,6 +33,7 @@ interface HomePageProps {
   progress: ProgressMap;
   onSelectCourse: (course: CourseSummary) => void;
   onSelectLesson: (course: CourseSummary, lesson: LessonSummary) => void;
+  onMarkLessonCompleted: (course: CourseSummary, lesson: LessonSummary) => void;
 }
 
 type HomeFilter = 'all' | 'in-progress' | 'completed';
@@ -67,6 +67,7 @@ export function HomePage({
   progress,
   onSelectCourse,
   onSelectLesson,
+  onMarkLessonCompleted,
 }: HomePageProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<HomeFilter>('all');
@@ -86,9 +87,6 @@ export function HomePage({
     startBulkDownload,
     stopBulkDownload,
   } = useOfflineLessons();
-
-  const totalStars = useMemo(() => countTotalStars(progress), [progress]);
-  const completedTotal = useMemo(() => countCompletedLessons(progress), [progress]);
 
   const { allLessons, pendingRemoteLessons, pendingSizeMB, downloadedRemoteCount } = useMemo(() => {
     const all: LessonSummary[] = [];
@@ -118,6 +116,19 @@ export function HomePage({
     };
   }, [catalog.courses, downloadedMap]);
 
+  const { totalStars, completedTotal } = useMemo(() => {
+    let stars = 0;
+    let done = 0;
+    for (const l of allLessons) {
+      const p = progress[progressKey(l.courseId ?? '', l.id)];
+      if (isLessonCompleted(p, l.slideCount)) {
+        done += 1;
+        stars += p?.stars || 1;
+      }
+    }
+    return { totalStars: stars, completedTotal: done };
+  }, [allLessons, progress]);
+
   const offlineCount = useMemo(
     () =>
       allLessons.filter(
@@ -129,12 +140,22 @@ export function HomePage({
   const activeGroups = groupMode === 'topics' ? topicCourses : catalog.courses;
 
   const resumeItem = useMemo(() => {
-    const latest = getLatestInProgress(progress);
-    if (!latest) return null;
-    const course = catalog.courses.find((c) => c.id === latest.courseId);
-    const lesson = course?.lessons.find((l) => l.id === latest.lessonId);
-    if (!course || !lesson) return null;
-    return { course, lesson, progress: latest.progress };
+    let best: {
+      course: CourseSummary;
+      lesson: LessonSummary;
+      progress: ProgressMap[string];
+    } | null = null;
+    for (const course of catalog.courses) {
+      for (const lesson of course.lessons) {
+        const cid = lesson.courseId ?? course.id;
+        const p = progress[progressKey(cid, lesson.id)];
+        if (!p || !isLessonInProgress(p, lesson.slideCount)) continue;
+        if (!best || p.updatedAt > best.progress.updatedAt) {
+          best = { course, lesson, progress: p };
+        }
+      }
+    }
+    return best;
   }, [catalog, progress]);
 
   const trimmed = query.trim();
@@ -149,23 +170,27 @@ export function HomePage({
     prevFailedRef.current = bulk.failed;
   }, [bulk.failed]);
 
+  const searchIndex = useMemo(
+    () =>
+      catalog.courses.flatMap((course) => {
+        const normCourse = normalizeVietnamese(course.title);
+        return course.lessons.map((lesson) => ({
+          course,
+          lesson,
+          normCourse,
+          normLesson: normalizeVietnamese(lesson.title),
+        }));
+      }),
+    [catalog.courses],
+  );
+
   const searchResults = useMemo(() => {
     if (!normalizedQuery) return [];
-    const hits: Array<{ course: CourseSummary; lesson: LessonSummary }> = [];
-    for (const course of catalog.courses) {
-      const courseMatch = normalizeVietnamese(course.title).includes(normalizedQuery);
-      for (const lesson of course.lessons) {
-        if (courseMatch || normalizeVietnamese(lesson.title).includes(normalizedQuery)) {
-          hits.push({ course, lesson });
-        }
-      }
-    }
-    return hits;
-  }, [catalog, normalizedQuery]);
-
-  useEffect(() => {
-    setSearchVisibleCount(SEARCH_PAGE_SIZE);
-  }, [normalizedQuery]);
+    return searchIndex.filter(
+      (item) =>
+        item.normCourse.includes(normalizedQuery) || item.normLesson.includes(normalizedQuery),
+    );
+  }, [searchIndex, normalizedQuery]);
 
   useEffect(() => {
     if (!normalizedQuery || searchVisibleCount >= searchResults.length) return;
@@ -184,18 +209,18 @@ export function HomePage({
   }, [normalizedQuery, searchVisibleCount, searchResults.length]);
 
   const getGroupCompleted = (group: CourseSummary) =>
-    group.lessons.filter((l) => progress[progressKey(l.courseId ?? group.id, l.id)]?.completed)
-      .length;
+    group.lessons.filter((l) =>
+      isLessonCompleted(progress[progressKey(l.courseId ?? group.id, l.id)], l.slideCount),
+    ).length;
 
   const filteredGroups = useMemo(() => {
     if (filter === 'all') return activeGroups;
     return activeGroups.filter((group) => {
-      const hasInProgress = group.lessons.some((l) => {
-        const p = progress[progressKey(l.courseId ?? group.id, l.id)];
-        return p && !p.completed && p.currentIndex > 0;
-      });
-      const hasCompleted = group.lessons.some(
-        (l) => progress[progressKey(l.courseId ?? group.id, l.id)]?.completed,
+      const hasInProgress = group.lessons.some((l) =>
+        isLessonInProgress(progress[progressKey(l.courseId ?? group.id, l.id)], l.slideCount),
+      );
+      const hasCompleted = group.lessons.some((l) =>
+        isLessonCompleted(progress[progressKey(l.courseId ?? group.id, l.id)], l.slideCount),
       );
       return filter === 'in-progress' ? hasInProgress : hasCompleted;
     });
@@ -205,7 +230,7 @@ export function HomePage({
     <div className="min-h-full bg-stud-pattern flex flex-col">
       {/* Playful Kids Hero Banner */}
       <header className="bg-gradient-to-br from-[#00589b] via-[#006cb7] to-[#0ea5e9] text-white shadow-lg border-b-4 border-[#00467a] pt-[env(safe-area-inset-top)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col gap-4">
+        <div className="max-w-7xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-[max(2rem,env(safe-area-inset-left))] lg:pr-[max(2rem,env(safe-area-inset-right))] py-5 sm:py-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <div className="w-15 h-15 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center shadow-inner shrink-0">
@@ -289,17 +314,23 @@ export function HomePage({
               <input
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSearchVisibleCount(SEARCH_PAGE_SIZE);
+                }}
                 aria-label="Tìm tên mô hình hoặc chủ đề"
                 placeholder="Tìm khủng long, Milo, xe đua, cần cẩu..."
-                className="w-full h-12 pl-12 pr-11 rounded-2xl bg-white border-[3px] border-white/60 text-slate-900 placeholder:text-slate-400 text-sm sm:text-base font-bold shadow-sm focus:outline-none focus:ring-4 focus:ring-amber-300 transition"
+                className="w-full h-12 pl-12 pr-13 rounded-2xl bg-white border-[3px] border-white/60 text-slate-900 placeholder:text-slate-500 text-sm sm:text-base font-bold shadow-sm focus:outline-none focus:ring-4 focus:ring-amber-300 transition"
               />
               {query && (
                 <button
                   type="button"
-                  onClick={() => setQuery('')}
+                  onClick={() => {
+                    setQuery('');
+                    setSearchVisibleCount(SEARCH_PAGE_SIZE);
+                  }}
                   aria-label="Xóa từ khóa tìm kiếm"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl hover:bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -394,7 +425,7 @@ export function HomePage({
                       <button
                         type="button"
                         onClick={() => void startBulkDownload(allLessons)}
-                        className="brick-btn min-h-[44px] px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
+                        className="brick-btn min-h-[44px] px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 border-b-4 border-emerald-900 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-4 h-4" aria-hidden="true" />
                         {downloadedRemoteCount > 0 ? 'Tải tiếp phần còn lại' : 'Bắt đầu tải ngay'}
@@ -431,7 +462,7 @@ export function HomePage({
         {!trimmed && resumeItem && (
           <section
             aria-label="Tiếp tục bài đang lắp"
-            className="mb-7 rounded-[24px] bg-gradient-to-r from-emerald-500 to-teal-500 border-[3px] border-emerald-700/30 shadow-md p-4 sm:p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4"
+            className="mb-7 rounded-[24px] bg-gradient-to-r from-emerald-700 to-teal-700 border-[3px] border-emerald-900/30 shadow-md p-4 sm:p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4"
           >
             <div className="flex items-center gap-4 min-w-0 w-full sm:w-auto">
               <SafeCoverImg
@@ -455,14 +486,24 @@ export function HomePage({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onSelectLesson(resumeItem.course, resumeItem.lesson)}
-              className="brick-btn w-full sm:w-auto min-h-[48px] px-6 rounded-2xl bg-amber-300 hover:bg-amber-400 border-b-4 border-amber-600 text-amber-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
-            >
-              <Play className="w-5 h-5 fill-current" aria-hidden="true" />
-              Lắp tiếp ngay
-            </button>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => onMarkLessonCompleted(resumeItem.course, resumeItem.lesson)}
+                className="brick-btn min-h-[48px] px-4 rounded-2xl bg-white/20 hover:bg-white/30 border-2 border-white/45 text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
+              >
+                <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+                Đã lắp xong
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectLesson(resumeItem.course, resumeItem.lesson)}
+                className="brick-btn min-h-[48px] px-6 rounded-2xl bg-amber-300 hover:bg-amber-400 border-b-4 border-amber-600 text-amber-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
+              >
+                <Play className="w-5 h-5 fill-current" aria-hidden="true" />
+                Lắp tiếp ngay
+              </button>
+            </div>
           </section>
         )}
 
@@ -532,10 +573,10 @@ export function HomePage({
                   type="button"
                   aria-pressed={groupMode === 'courses'}
                   onClick={() => setGroupMode('courses')}
-                  className={`min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`min-h-[44px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
                     groupMode === 'courses'
                       ? 'bg-[#006cb7] text-white shadow'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-700 hover:text-slate-900'
                   }`}
                 >
                   <FolderKanban className="w-4 h-4" aria-hidden="true" />
@@ -545,10 +586,10 @@ export function HomePage({
                   type="button"
                   aria-pressed={groupMode === 'topics'}
                   onClick={() => setGroupMode('topics')}
-                  className={`min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`min-h-[44px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
                     groupMode === 'topics'
                       ? 'bg-[#006cb7] text-white shadow'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-700 hover:text-slate-900'
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" aria-hidden="true" />

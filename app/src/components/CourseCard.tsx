@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { CheckCircle2, ChevronRight, Layers } from 'lucide-react';
 import type { CourseSummary } from '../types/content';
 import { parseCourseAssetPath, resolveContentUrl } from '../services/contentService';
@@ -11,7 +12,7 @@ interface CourseCardProps {
   onOpen: (course: CourseSummary) => void;
 }
 
-export function CourseCard({ course, index = 0, completedCount, onOpen }: CourseCardProps) {
+export const CourseCard = memo(function CourseCard({ course, index = 0, completedCount, onOpen }: CourseCardProps) {
   const total = course.lessonCount;
   const pct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
   const isFinished = total > 0 && completedCount === total;
@@ -52,7 +53,7 @@ export function CourseCard({ course, index = 0, completedCount, onOpen }: Course
           className="w-full h-full object-contain p-3.5 group-hover:scale-105 transition-transform duration-300"
         />
         {isFinished && (
-          <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white shadow">
+          <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-700 text-white shadow">
             <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
             Hoàn thành!
           </span>
@@ -97,4 +98,4 @@ export function CourseCard({ course, index = 0, completedCount, onOpen }: Course
       </div>
     </button>
   );
-}
+});

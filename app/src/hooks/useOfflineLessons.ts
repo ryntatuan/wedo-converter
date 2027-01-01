@@ -30,6 +30,7 @@ export interface BulkDownloadState {
 const activeDownloads = new Map<string, number>();
 const downloadErrors = new Map<string, string>();
 let bulkCancelRequested = false;
+let bulkAbortController: AbortController | null = null;
 let bulkState: BulkDownloadState = {
   active: false,
   stopping: false,
@@ -93,6 +94,7 @@ export function useOfflineLessons() {
     downloadErrors.delete(key);
     activeDownloads.set(key, 1);
     notifyDownloads();
+    void requestPersistentStorage();
 
     try {
       await downloadLessonOffline(courseId, lessonId, baseUrl, (pct) => {
@@ -147,6 +149,7 @@ export function useOfflineLessons() {
     }
 
     bulkCancelRequested = false;
+    bulkAbortController = new AbortController();
     bulkState = {
       active: true,
       stopping: false,
@@ -168,19 +171,44 @@ export function useOfflineLessons() {
         notifyDownloads(true);
         return;
       }
+      if (activeDownloads.has(key)) {
+        // Avoid duplicating a lesson already downloading individually
+        return;
+      }
+
+      const neededBytes = Math.max(32 * 1024 * 1024, (item.lesson.sizeBytes ?? 0) + 16 * 1024 * 1024);
+      const itemQuota = await checkStorageQuota(neededBytes);
+      if (!itemQuota.ok) {
+        bulkCancelRequested = true;
+        bulkState = {
+          ...bulkState,
+          lastError: 'Bộ nhớ trống trên máy không đủ để tiếp tục tải.',
+        };
+        notifyDownloads(true);
+        return;
+      }
 
       bulkState = { ...bulkState, currentTitle: item.lesson.title };
       activeDownloads.set(key, 1);
       notifyDownloads(true);
 
       try {
-        await downloadLessonOffline(item.courseId, item.lesson.id, item.baseUrl, (pct) => {
-          activeDownloads.set(key, pct);
-          notifyDownloads(false);
-        });
+        await downloadLessonOffline(
+          item.courseId,
+          item.lesson.id,
+          item.baseUrl,
+          (pct) => {
+            activeDownloads.set(key, pct);
+            notifyDownloads(false);
+          },
+          bulkAbortController?.signal,
+        );
         downloadErrors.delete(key);
         bulkState = { ...bulkState, completed: bulkState.completed + 1 };
       } catch (err: unknown) {
+        if (bulkCancelRequested || (err instanceof DOMException && err.name === 'AbortError')) {
+          return;
+        }
         const msg = err instanceof Error ? err.message : 'Lỗi tải bài học';
         if (!isRetry) {
           retryQueue.push(item);
@@ -211,6 +239,7 @@ export function useOfflineLessons() {
         }
       }
     } finally {
+      bulkAbortController = null;
       bulkState = {
         ...bulkState,
         active: false,
@@ -224,8 +253,9 @@ export function useOfflineLessons() {
   const stopBulkDownload = useCallback(() => {
     if (!bulkState.active) return;
     bulkCancelRequested = true;
+    bulkAbortController?.abort();
     bulkState = { ...bulkState, stopping: true };
-    notifyDownloads();
+    notifyDownloads(true);
   }, []);
 
   const removeLesson = useCallback(async (courseId: string, lessonId: string) => {

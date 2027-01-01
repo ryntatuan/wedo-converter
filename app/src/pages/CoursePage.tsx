@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Code2, HardDriveDownload, Star } from 'lucide-react';
 import type { CourseSummary, LessonSummary, ProgressMap } from '../types/content';
-import { progressKey } from '../services/progressStore';
+import { isLessonCompleted, progressKey } from '../services/progressStore';
 import { getCourseTheme } from '../services/courseTheme';
 import { isLessonBundled } from '../services/contentService';
 import { isNativeApp } from '../services/nativeBridge';
@@ -65,8 +65,8 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
   const { downloadedMap, progressMap, errorMap, downloadLesson } = useOfflineLessons();
 
   const total = course.lessons.length;
-  const completed = course.lessons.filter(
-    (l) => progress[progressKey(l.courseId ?? course.id, l.id)]?.completed,
+  const completed = course.lessons.filter((l) =>
+    isLessonCompleted(progress[progressKey(l.courseId ?? course.id, l.id)], l.slideCount),
   ).length;
   const offlineReadyCount = useMemo(
     () =>
@@ -87,7 +87,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
     if (filter === 'all') return course.lessons;
     return course.lessons.filter((lesson) => {
       const cid = lesson.courseId ?? course.id;
-      const done = Boolean(progress[progressKey(cid, lesson.id)]?.completed);
+      const done = isLessonCompleted(progress[progressKey(cid, lesson.id)], lesson.slideCount);
       const isOff = isLessonBundled(cid, lesson.id) || Boolean(downloadedMap[offlineKey(cid, lesson.id)]);
       if (filter === 'offline') return isOff;
       if (filter === 'done') return done;
@@ -129,7 +129,7 @@ export function CoursePage({ course, progress, onBack, onSelectLesson }: CourseP
       <header
         className={`bg-gradient-to-r ${theme.headerGradient} text-white shadow-md sticky top-0 z-20 pt-[env(safe-area-inset-top)]`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-[max(2rem,env(safe-area-inset-left))] lg:pr-[max(2rem,env(safe-area-inset-right))] py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

@@ -70,7 +70,7 @@ export function PlayerTopBar({
 }: TopBarProps) {
   const badge = getKindBadge(slide);
   return (
-    <header className="min-h-[60px] sm:min-h-[68px] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-5 pt-[env(safe-area-inset-top)] bg-[#f8fbff] border-b-2 border-slate-200 flex items-center justify-between gap-2.5 shrink-0 z-30">
+    <header className="min-h-[60px] sm:min-h-[68px] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:pl-[max(1.25rem,env(safe-area-inset-left))] sm:pr-[max(1.25rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top)] bg-[#f8fbff] border-b-2 border-slate-200 flex items-center justify-between gap-2.5 shrink-0 z-30">
       <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
         <button
           type="button"
@@ -103,7 +103,7 @@ export function PlayerTopBar({
             className="brick-btn min-h-[46px] px-3.5 rounded-2xl bg-violet-100 hover:bg-violet-200 border-2 border-violet-300 border-b-4 border-b-violet-400 text-violet-900 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
           >
             <Code2 className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-            <span className="hidden md:inline">Lập trình</span>
+            <span className="hidden lg:inline">Lập trình</span>
           </button>
         )}
         {offlineState === 'remote' && onSaveOffline && (
@@ -119,7 +119,7 @@ export function PlayerTopBar({
             }`}
           >
             <Download className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden sm:inline">{downloadError ? 'Thử tải lại' : 'Lưu offline'}</span>
+            <span className="hidden lg:inline">{downloadError ? 'Thử tải lại' : 'Lưu offline'}</span>
           </button>
         )}
         {offlineState === 'downloading' && (
@@ -139,10 +139,11 @@ export function PlayerTopBar({
         <button
           type="button"
           onClick={onToggleDrawer}
+          aria-label="Chọn nhanh bước lắp ráp"
           className="brick-btn min-h-[46px] px-3.5 sm:px-4 rounded-2xl bg-[#e0f0fb] hover:bg-[#cde7fa] border-2 border-[#bae6fd] border-b-4 border-b-[#7dd3fc] text-[#00528c] font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
         >
           <Grid2x2 className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-          <span className="hidden sm:inline">Chọn bước</span>
+          <span className="hidden lg:inline">Chọn bước</span>
         </button>
         {onToggleFocusMode && (
           <button
@@ -230,7 +231,7 @@ export function PlayerBottomBar({ currentIndex, total, onOpenDrawer, onSeek }: B
   const fillPct = total > 1 ? Math.round(((displayIndex + 1) / total) * 100) : 100;
 
   return (
-    <footer className="min-h-[60px] sm:min-h-[66px] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 pb-[env(safe-area-inset-bottom)] bg-[#f8fbff] border-t-2 border-slate-200 flex items-center gap-3 sm:gap-4 shrink-0 z-30">
+    <footer className="min-h-[60px] sm:min-h-[66px] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] pb-[env(safe-area-inset-bottom)] bg-[#f8fbff] border-t-2 border-slate-200 flex items-center gap-3 sm:gap-4 shrink-0 z-30">
       <button
         type="button"
         onClick={onOpenDrawer}
@@ -325,11 +326,13 @@ function DrawerThumbImg({
   lessonId,
   relPath,
   alt,
+  observe,
 }: {
   courseId: string;
   lessonId: string;
   relPath: string;
   alt: string;
+  observe: (el: Element, cb: () => void) => () => void;
 }) {
   const initialOffline = getOfflineAssetUrl(courseId, lessonId, relPath);
   const downloaded = isLessonDownloaded(courseId, lessonId);
@@ -355,27 +358,18 @@ function DrawerThumbImg({
       });
     };
     const el = holderRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
+    if (!el) {
       loadNow();
       return () => {
         active = false;
       };
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          observer.disconnect();
-          loadNow();
-        }
-      },
-      { rootMargin: '200px' },
-    );
-    observer.observe(el);
+    const unobserve = observe(el, loadNow);
     return () => {
       active = false;
-      observer.disconnect();
+      unobserve();
     };
-  }, [courseId, lessonId, relPath, downloaded]);
+  }, [courseId, lessonId, relPath, downloaded, observe]);
 
   const src = offlineUrl ?? (downloaded ? '' : resolveLessonAssetUrl(courseId, lessonId, relPath));
 
@@ -420,10 +414,49 @@ export function ThumbnailDrawer({
   onClose,
 }: ThumbnailDrawerProps) {
   const activeRef = useRef<HTMLButtonElement | null>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const callbacksRef = useRef<Map<Element, () => void>>(new Map());
+
+  const observeThumb = (el: Element, cb: () => void) => {
+    if (typeof IntersectionObserver === 'undefined') {
+      cb();
+      return () => {};
+    }
+    if (!observerRef.current) {
+      observerRef.current = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const fn = callbacksRef.current.get(entry.target);
+            if (fn) {
+              callbacksRef.current.delete(entry.target);
+              observerRef.current?.unobserve(entry.target);
+              fn();
+            }
+          }
+        },
+        { rootMargin: '200px' },
+      );
+    }
+    callbacksRef.current.set(el, cb);
+    observerRef.current.observe(el);
+    return () => {
+      callbacksRef.current.delete(el);
+      observerRef.current?.unobserve(el);
+    };
+  };
+
+  useEffect(() => {
+    return () => {
+      observerRef.current?.disconnect();
+      observerRef.current = null;
+      callbacksRef.current.clear();
+    };
+  }, [open]);
 
   useEffect(() => {
     if (open && activeRef.current) {
-      activeRef.current.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      activeRef.current.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
     }
   }, [open, currentIndex]);
 
@@ -438,7 +471,7 @@ export function ThumbnailDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
-        className="bg-white rounded-t-[28px] border-t-4 border-[#006cb7] shadow-2xl max-h-[75dvh] flex flex-col pt-4 sm:pt-5 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+        className="bg-white rounded-t-[28px] border-t-4 border-[#006cb7] shadow-2xl max-h-[75vh] max-h-[75dvh] flex flex-col pt-4 sm:pt-5 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-3.5 shrink-0">
@@ -491,6 +524,7 @@ export function ThumbnailDrawer({
                   lessonId={lessonId}
                   relPath={s.thumb}
                   alt={label}
+                  observe={observeThumb}
                 />
                 <div
                   className={`mt-1.5 text-xs font-extrabold truncate ${

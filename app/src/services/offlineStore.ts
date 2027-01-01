@@ -285,10 +285,16 @@ async function fetchWithRetry(
   init: RequestInit,
   attempts = 3,
   timeoutMs = 15000,
+  externalSignal?: AbortSignal,
 ): Promise<Response> {
   let lastError: unknown;
   for (let i = 0; i < attempts; i += 1) {
+    if (externalSignal?.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
     const controller = new AbortController();
+    const onExternalAbort = () => controller.abort();
+    externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const res = await fetch(url, { ...init, signal: controller.signal });
@@ -297,9 +303,13 @@ async function fetchWithRetry(
       }
       lastError = new Error(`HTTP ${res.status}`);
     } catch (err) {
+      if (externalSignal?.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+      }
       lastError = err;
     } finally {
       clearTimeout(timer);
+      externalSignal?.removeEventListener('abort', onExternalAbort);
     }
     if (i < attempts - 1) {
       const delay = 400 * (i + 1) * (i + 1);
@@ -314,6 +324,7 @@ export async function downloadLessonOffline(
   lessonId: string,
   baseLessonUrl: string,
   onProgress?: (pct: number) => void,
+  signal?: AbortSignal,
 ): Promise<OfflineLessonRecord> {
   await initOfflineStore();
   const cleanBase = baseLessonUrl.replace(/\/+$/, '');
@@ -323,6 +334,8 @@ export async function downloadLessonOffline(
     `${cleanBase}/manifest.json`,
     { mode: 'cors', cache: 'no-store' },
     3,
+    15000,
+    signal,
   );
   if (!manifestRes.ok) {
     throw new Error(`Không tải được thông tin bài học (HTTP ${manifestRes.status}).`);
@@ -348,9 +361,12 @@ export async function downloadLessonOffline(
 
   async function worker(): Promise<void> {
     while (cursor < queue.length) {
+      if (signal?.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+      }
       const idx = cursor++;
       const rel = queue[idx];
-      const res = await fetchWithRetry(`${cleanBase}/${rel}`, { mode: 'cors' }, 3);
+      const res = await fetchWithRetry(`${cleanBase}/${rel}`, { mode: 'cors' }, 3, 15000, signal);
       if (!res.ok) {
         throw new Error(`Lỗi tải tệp ${rel} (HTTP ${res.status}).`);
       }
@@ -363,6 +379,11 @@ export async function downloadLessonOffline(
   }
 
   await Promise.all(Array.from({ length: Math.min(concurrency, totalCount) }, () => worker()));
+
+  if (signal?.aborted) {
+    downloadedBlobs.clear();
+    throw new DOMException('Aborted', 'AbortError');
+  }
 
   const db = await openDb();
   const record: OfflineLessonRecord = {
@@ -390,6 +411,7 @@ export async function downloadLessonOffline(
     lessonsStore.put(record);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error ?? new Error('Không thể lưu bài học vào bộ nhớ máy.'));
+    tx.onabort = () => reject(tx.error ?? new Error('Giao dịch lưu bài học bị hủy.'));
   });
 
   memoryLessons.set(record.key, record);
@@ -424,6 +446,7 @@ export async function removeOfflineLesson(courseId: string, lessonId: string): P
 
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error ?? new Error('Không thể xóa dữ liệu offline.'));
+    tx.onabort = () => reject(tx.error ?? new Error('Giao dịch xóa dữ liệu offline bị hủy.'));
   });
 
   for (const [k, url] of Array.from(memoryAssetUrls.entries())) {
@@ -509,6 +532,7 @@ export async function clearAllOfflineLessons(): Promise<void> {
     tx.objectStore(STORE_LESSONS).clear();
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error ?? new Error('Không thể xóa toàn bộ dữ liệu offline.'));
+    tx.onabort = () => reject(tx.error ?? new Error('Giao dịch xóa toàn bộ dữ liệu offline bị hủy.'));
   });
 
   for (const url of memoryAssetUrls.values()) {

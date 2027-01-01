@@ -106,11 +106,11 @@ export function SafeCoverImg({
   if (failed || !effectiveSrc) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-1.5 text-slate-400 select-none ${className}`}
+        className={`flex flex-col items-center justify-center gap-1.5 text-slate-600 select-none ${className}`}
         aria-label={alt}
       >
-        <Blocks className="w-10 h-10 text-sky-300" aria-hidden="true" />
-        <span className="text-[11px] font-bold text-slate-400">Xem trên Cloud</span>
+        <Blocks className="w-10 h-10 text-sky-400" aria-hidden="true" />
+        <span className="text-xs font-bold text-slate-600">Xem trên Cloud</span>
       </div>
     );
   }

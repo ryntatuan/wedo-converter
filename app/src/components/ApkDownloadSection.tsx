@@ -52,7 +52,7 @@ export function ApkDownloadSection() {
           href={RELEASES_PAGE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[36px] inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-600 hover:text-[#006cb7] px-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-700 hover:text-[#006cb7] px-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006cb7]"
         >
           <span>Xem trang phát hành GitHub</span>
           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

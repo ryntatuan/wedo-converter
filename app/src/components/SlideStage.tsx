@@ -4,6 +4,7 @@ import type { SlideItem } from '../types/content';
 import { resolveLessonAssetUrl } from '../services/contentService';
 import {
   ensureOfflineAssets,
+  getOfflineAssetUrl,
   isLessonDownloaded,
   pruneLessonAssetUrls,
 } from '../services/offlineStore';
@@ -37,6 +38,7 @@ export function SlideStage({
 }: SlideStageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const activeImgRef = useRef<HTMLImageElement | null>(null);
+  const resolvedOfflineRef = useRef<Set<string>>(new Set());
   const [scale, setScale] = useState(1);
   const [tx, setTx] = useState(0);
   const [ty, setTy] = useState(0);
@@ -59,6 +61,12 @@ export function SlideStage({
 
   transformRef.current = { scale, tx, ty };
 
+  const downloadedOffline = isLessonDownloaded(courseId, lessonId);
+
+  useEffect(() => {
+    resolvedOfflineRef.current.clear();
+  }, [courseId, lessonId]);
+
   const dismissHint = () => {
     if (!showHint) return;
     setShowHint(false);
@@ -71,12 +79,16 @@ export function SlideStage({
 
   const clampScale = (s: number) => Math.max(MIN_SCALE, Math.min(MAX_SCALE, s));
 
+  // Clamp pan strictly against the rendered image bounds so edges cannot drift into empty space
   const clampTranslate = (nextTx: number, nextTy: number, nextScale: number) => {
     if (nextScale <= 1.01) return { x: 0, y: 0 };
-    const el = containerRef.current;
-    if (!el) return { x: nextTx, y: nextTy };
-    const maxX = el.clientWidth * (nextScale - 1) * 0.52;
-    const maxY = el.clientHeight * (nextScale - 1) * 0.52;
+    const cont = containerRef.current;
+    if (!cont) return { x: nextTx, y: nextTy };
+    const img = activeImgRef.current;
+    const baseW = img && img.offsetWidth > 0 ? img.offsetWidth : cont.clientWidth;
+    const baseH = img && img.offsetHeight > 0 ? img.offsetHeight : cont.clientHeight;
+    const maxX = Math.max(0, (baseW * nextScale - cont.clientWidth) / 2);
+    const maxY = Math.max(0, (baseH * nextScale - cont.clientHeight) / 2);
     return {
       x: Math.max(-maxX, Math.min(maxX, nextTx)),
       y: Math.max(-maxY, Math.min(maxY, nextTy)),
@@ -110,7 +122,7 @@ export function SlideStage({
 
   // Lazily load offline IDB assets ONLY for the active window [i-1, i, i+1, i+2]
   useEffect(() => {
-    if (!isLessonDownloaded(courseId, lessonId)) return;
+    if (!downloadedOffline) return;
     const rels: string[] = [];
     for (let i = currentIndex - 1; i <= currentIndex + 2; i += 1) {
       const s = slides[i];
@@ -120,7 +132,15 @@ export function SlideStage({
 
     let active = true;
     void ensureOfflineAssets(courseId, lessonId, rels).then(() => {
-      if (active) setAssetTick((n) => n + 1);
+      if (!active) return;
+      for (const rel of rels) {
+        resolvedOfflineRef.current.add(`${courseId}/${lessonId}/${rel}`);
+      }
+      const curSlide = slides[currentIndex];
+      if (curSlide && getOfflineAssetUrl(courseId, lessonId, curSlide.image)) {
+        setFailedKey(null);
+      }
+      setAssetTick((n) => n + 1);
     });
 
     // Keep only a sliding window of ±6 slides/thumbs in RAM for long lessons
@@ -136,17 +156,19 @@ export function SlideStage({
     return () => {
       active = false;
     };
-  }, [courseId, lessonId, slides, currentIndex]);
+  }, [courseId, lessonId, slides, currentIndex, downloadedOffline]);
 
-  // Preload slide N+2 for instant navigation (network / bundled)
+  // Preload slide N+2 for instant navigation (skip network for downloaded offline lessons)
   useEffect(() => {
     const ahead = slides[currentIndex + 2];
     if (!ahead) return;
-    const url = resolveLessonAssetUrl(courseId, lessonId, ahead.image);
+    const url = downloadedOffline
+      ? getOfflineAssetUrl(courseId, lessonId, ahead.image)
+      : resolveLessonAssetUrl(courseId, lessonId, ahead.image);
     if (!url) return;
     const img = new Image();
     img.src = url;
-  }, [courseId, lessonId, slides, currentIndex, assetTick]);
+  }, [courseId, lessonId, slides, currentIndex, assetTick, downloadedOffline]);
 
   const applyScale = (nextScale: number) => {
     const s = clampScale(nextScale);
@@ -262,6 +284,18 @@ export function SlideStage({
     }
   };
 
+  // Dedicated cancel handler prevents system gestures/palm touch from flipping slides
+  const handlePointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointersRef.current.delete(e.pointerId);
+    pinchStartRef.current = null;
+    dragStartRef.current = null;
+    lastTapRef.current = 0;
+    const cur = transformRef.current;
+    if (cur.scale !== scale || cur.tx !== tx || cur.ty !== ty) {
+      commitTransform(cur.scale, cur.tx, cur.ty);
+    }
+  };
+
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
     applyScale(transformRef.current.scale + (e.deltaY < 0 ? 0.25 : -0.25));
@@ -275,8 +309,6 @@ export function SlideStage({
   const isCurrentFailed = Boolean(activeSlideKey && failedKey === activeSlideKey);
   const slideAnimClass =
     direction === 'next' ? 'slide-enter-next' : direction === 'prev' ? 'slide-enter-prev' : '';
-  // Reserve side gutters at 100% zoom so floating < > buttons never overlap LEGO details
-  const safeSidePad = scale <= 1.02 ? 'px-16 sm:px-24' : 'px-0';
 
   return (
     <div
@@ -284,9 +316,9 @@ export function SlideStage({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
       onWheel={handleWheel}
-      className={`relative w-full h-full overflow-hidden bg-white touch-none flex items-center justify-center ${safeSidePad} ${
+      className={`relative w-full h-full overflow-hidden bg-white touch-none flex items-center justify-center px-16 sm:px-24 ${
         scale > 1.02 ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
       }`}
     >
@@ -321,22 +353,41 @@ export function SlideStage({
         windowIndices.map((idx) => {
           const slide = slides[idx];
           const isCurrent = idx === currentIndex;
-          const baseUrl = resolveLessonAssetUrl(courseId, lessonId, slide.image);
-          const isOfflinePending = !baseUrl && isLessonDownloaded(courseId, lessonId);
+          const relKey = `${courseId}/${lessonId}/${slide.image}`;
+          const offlineUrl = downloadedOffline
+            ? getOfflineAssetUrl(courseId, lessonId, slide.image)
+            : null;
+          const offlineStillLoading =
+            downloadedOffline && !offlineUrl && !resolvedOfflineRef.current.has(relKey);
+
+          if (offlineStillLoading) {
+            if (!isCurrent) return null;
+            const cachedThumb = getOfflineAssetUrl(courseId, lessonId, slide.thumb);
+            return cachedThumb ? (
+              <img
+                key={`thumb-${slide.index}`}
+                src={cachedThumb}
+                alt={slide.caption || `Trang hướng dẫn ${slide.index}`}
+                width={slide.width || undefined}
+                height={slide.height || undefined}
+                className="relative z-10 max-w-full max-h-full object-contain select-none opacity-80"
+              />
+            ) : (
+              <div
+                key={`wait-${slide.index}`}
+                className="relative z-10 w-10 h-10 rounded-full border-4 border-[#006cb7]/20 border-t-[#006cb7] animate-spin"
+              />
+            );
+          }
+
+          const baseUrl = offlineUrl ?? resolveLessonAssetUrl(courseId, lessonId, slide.image);
           const src =
             retryToken > 0 && baseUrl.startsWith('http')
               ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}r=${retryToken}`
               : baseUrl;
           const keyId = `${courseId}/${lessonId}/${slide.index}`;
-          if (isOfflinePending) {
-            return isCurrent ? (
-              <div
-                key={`wait-${slide.index}`}
-                className="relative z-10 w-10 h-10 rounded-full border-4 border-[#006cb7]/20 border-t-[#006cb7] animate-spin"
-              />
-            ) : null;
-          }
           if (!src) return null;
+
           return isCurrent ? (
             <div
               key={`${slide.index}-${retryToken}`}
@@ -346,6 +397,8 @@ export function SlideStage({
                 ref={activeImgRef}
                 src={src}
                 alt={slide.caption || `Trang hướng dẫn ${slide.index}`}
+                width={slide.width || undefined}
+                height={slide.height || undefined}
                 draggable={false}
                 decoding="async"
                 onError={() => setFailedKey(keyId)}
@@ -375,7 +428,7 @@ export function SlideStage({
         <div
           onPointerDown={(e) => e.stopPropagation()}
           onPointerUp={(e) => e.stopPropagation()}
-          className="hidden sm:flex absolute bottom-4 left-4 z-20 items-center gap-2 bg-[#0f172a]/85 text-white px-3.5 py-2 rounded-2xl text-xs font-bold shadow-lg"
+          className="hidden sm:flex absolute bottom-4 left-4 z-20 items-center gap-2 bg-[#0f172a]/90 text-white pl-3.5 pr-1 py-0.5 rounded-2xl text-xs font-bold shadow-lg"
         >
           <Hand className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
           <span>Vuốt hoặc bấm mũi tên để chuyển bước · Chạm 2 lần để phóng to</span>
@@ -383,9 +436,9 @@ export function SlideStage({
             type="button"
             onClick={dismissHint}
             aria-label="Ẩn gợi ý"
-            className="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer ml-1"
+            className="w-11 h-11 rounded-xl hover:bg-white/15 flex items-center justify-center cursor-pointer"
           >
-            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       )}

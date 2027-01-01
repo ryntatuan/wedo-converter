@@ -48,10 +48,8 @@
   background-size: 24px 24px;
 }
 
-/* Claymorphism toy-box card with off-screen rendering optimization */
+/* Claymorphism toy-box card */
 .clay-card {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 320px;
   box-shadow: var(--clay-shadow);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -114,6 +112,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-bob,
+  .animate-bounce,
   .animate-spin,
   .animate-pulse,
   .slide-enter-next,

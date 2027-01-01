@@ -79,15 +79,22 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         // When reopening a completed lesson that stopped at the last page, restart from page 1
         const shouldRestart =
           Boolean(saved?.completed) && (saved?.currentIndex ?? 0) >= data.slides.length - 1;
-        if (
+        const nextIdx =
           saved &&
           !shouldRestart &&
           saved.currentIndex >= 0 &&
           saved.currentIndex < data.slides.length
-        ) {
-          setCurrentIndex(saved.currentIndex);
-        } else {
-          setCurrentIndex(0);
+            ? saved.currentIndex
+            : 0;
+        setCurrentIndex(nextIdx);
+        // Auto-complete legacy progress that was already sitting at the final slide
+        if (data.slides.length > 0 && nextIdx >= data.slides.length - 1 && !saved?.completed) {
+          saveLessonProgress(realCourseId, lesson.id, {
+            currentIndex: nextIdx,
+            completed: true,
+            stars: 1,
+          });
+          onProgressUpdated();
         }
       })
       .catch((err: unknown) => {
@@ -122,17 +129,19 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
         }
       }
       setCurrentIndex(clamped);
-      if (clamped >= total - 1) {
+      const reachedEnd = clamped >= total - 1;
+      if (reachedEnd) {
         // Quietly mark completed when reaching the last slide (no modal/confetti)
         saveLessonProgress(realCourseId, lesson.id, {
           currentIndex: clamped,
           completed: true,
           stars: 1,
         });
-      } else {
+        onProgressUpdated();
+      } else if (clamped !== currentIndex) {
         saveLessonProgress(realCourseId, lesson.id, { currentIndex: clamped });
+        onProgressUpdated();
       }
-      onProgressUpdated();
     },
     [realCourseId, lesson.id, currentIndex, total, onProgressUpdated],
   );
@@ -275,7 +284,7 @@ export function PlayerPage({ course, lesson, onBack, onProgressUpdated }: Player
             type="button"
             onClick={() => setFocusMode(false)}
             aria-label="Hiện lại thanh điều khiển"
-            className="brick-btn absolute top-3 right-3 sm:top-4 sm:right-4 z-30 min-h-[42px] px-3.5 rounded-2xl bg-white/95 hover:bg-[#e0f0fb] border-2 border-slate-200 border-b-4 border-b-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+            className="brick-btn absolute top-3 right-3 sm:top-4 sm:right-4 z-30 min-h-[44px] px-3.5 rounded-2xl bg-white/95 hover:bg-[#e0f0fb] border-2 border-slate-200 border-b-4 border-b-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
           >
             <span className="tabular-nums text-[#00528c]">
               {currentIndex + 1}/{total}

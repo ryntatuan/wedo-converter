@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   CheckCircle2,
   Cloud,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { LessonProgress, LessonSummary } from '../types/content';
 import { isLessonBundled, isR2Configured, resolveContentUrl } from '../services/contentService';
+import { isLessonCompleted, isLessonInProgress } from '../services/progressStore';
 import { SafeCoverImg } from './SafeCoverImg';
 
 interface LessonCardProps {
@@ -22,7 +24,7 @@ interface LessonCardProps {
   onDownloadOffline?: (courseId: string, lessonId: string) => void;
 }
 
-export function LessonCard({
+export const LessonCard = memo(function LessonCard({
   lesson,
   courseId,
   progress,
@@ -37,13 +39,13 @@ export function LessonCard({
   const isDownloading = typeof downloadProgress === 'number';
   const r2Ready = isR2Configured();
 
-  const isCompleted = Boolean(progress?.completed);
+  const isCompleted = isLessonCompleted(progress, lesson.slideCount);
   const currentStep = progress ? Math.min(progress.currentIndex + 1, lesson.slideCount) : 0;
-  const isInProgress = !isCompleted && currentStep > 1;
+  const isInProgress = isLessonInProgress(progress, lesson.slideCount);
   const pct =
     isCompleted
       ? 100
-      : currentStep > 0 && lesson.slideCount > 0
+      : isInProgress && lesson.slideCount > 0
         ? Math.round((currentStep / lesson.slideCount) * 100)
         : 0;
 
@@ -72,7 +74,7 @@ export function LessonCard({
               Đã xong
             </span>
           ) : isInProgress ? (
-            <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white shadow-sm">
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-700 text-white shadow-sm">
               Đang lắp: {currentStep}/{lesson.slideCount}
             </span>
           ) : null}
@@ -86,18 +88,18 @@ export function LessonCard({
 
           {/* Availability badge (Bundled / Downloaded Offline / Cloud MB) */}
           {bundled ? (
-            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs">
-              <CheckCircle2 className="w-3 h-3 text-emerald-600" aria-hidden="true" />
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-900 border border-emerald-200 shadow-xs">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
               Có sẵn
             </span>
           ) : isDownloaded ? (
-            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-50 text-sky-800 border border-sky-200 shadow-xs">
-              <CheckCircle2 className="w-3 h-3 text-sky-600" aria-hidden="true" />
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-50 text-sky-900 border border-sky-200 shadow-xs">
+              <CheckCircle2 className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" />
               Đã tải offline
             </span>
           ) : (
-            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100/95 text-slate-700 border border-slate-200 shadow-xs">
-              <Cloud className="w-3 h-3 text-[#006cb7]" aria-hidden="true" />
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100/95 text-slate-800 border border-slate-200 shadow-xs">
+              <Cloud className="w-3.5 h-3.5 text-[#006cb7]" aria-hidden="true" />
               {lesson.sizeMB ? `Cloud · ${lesson.sizeMB.toFixed(1)} MB` : 'Cloud'}
             </span>
           )}
@@ -131,7 +133,7 @@ export function LessonCard({
 
         {isDownloading && (
           <div className="space-y-1">
-            <div className="flex items-center justify-between text-[11px] font-extrabold text-[#006cb7]">
+            <div className="flex items-center justify-between text-xs font-extrabold text-[#00528c]">
               <span>Đang tải về máy...</span>
               <span>{downloadProgress}%</span>
             </div>
@@ -145,7 +147,7 @@ export function LessonCard({
         )}
 
         {downloadError && !isDownloading && (
-          <p className="text-[11px] font-bold text-rose-600 line-clamp-2">{downloadError}</p>
+          <p className="text-xs font-bold text-rose-700 line-clamp-2">{downloadError}</p>
         )}
 
         <div className="flex items-center gap-2">
@@ -156,7 +158,7 @@ export function LessonCard({
               isCompleted
                 ? 'bg-amber-300 border-amber-500 text-amber-950 hover:bg-amber-400'
                 : isInProgress
-                  ? 'bg-emerald-500 border-emerald-700 text-white hover:bg-emerald-600'
+                  ? 'bg-emerald-700 border-emerald-900 text-white hover:bg-emerald-800'
                   : 'bg-[#e0f0fb] border-[#93c5fd] text-[#00528c] hover:bg-[#006cb7] hover:border-[#00467a] hover:text-white'
             }`}
           >
@@ -180,4 +182,4 @@ export function LessonCard({
       </div>
     </div>
   );
-}
+});
